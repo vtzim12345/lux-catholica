@@ -49,6 +49,12 @@ module.exports = async (req, res) => {
       const j = await yt('search', { part: 'snippet', type: 'video', q: termo, maxResults: '24', safeSearch: 'strict', videoEmbeddable: 'true', relevanceLanguage: 'pt', regionCode: 'BR' });
       return responde(200, { videos: j.items.map(i => video(i.id.videoId, i.snippet)) }, 86400);
     }
+    if (q.modo === 'dia' && termo.length >= 3 && termo.length <= 80) {
+      const j = await yt('search', { part: 'snippet', type: 'video', q: termo + ' católico significado', maxResults: '25', safeSearch: 'strict', videoEmbeddable: 'true', relevanceLanguage: 'pt', regionCode: 'BR' });
+      const confiavel = /can[çc][ãa]o nova|vatican|paulo ricardo|aparecida|a12|shalom|cnbb|cl[ée]ofas|felipe aquino|evangelizar|rede vida|s[ée]culo 21/i;
+      const todos = j.items.map(i => video(i.id.videoId, i.snippet));
+      return responde(200, { videos: [...todos.filter(v => confiavel.test(v.canal)), ...todos.filter(v => !confiavel.test(v.canal))].slice(0, 4) }, 43200);
+    }
     return responde(400, { erro: 'pedido' });
   } catch (e) {
     console.error('youtube', e.status, e.motivo, e.message);

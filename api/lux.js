@@ -86,6 +86,9 @@ async function redige(preferida, msgs) {
   return null;
 }
 
+const material = fontes => fontes.map((f, i) => `[${i + 1}] ${f.catolica ? '(fonte católica) ' : '(fonte geral) '}${f.titulo}\n${f.texto}`).join('\n\n') || '(nenhuma fonte encontrada)';
+const publicas = fontes => fontes.map(({ titulo, url, catolica }) => ({ titulo, url, catolica: !!catolica }));
+
 const usos = new Map(); // freio simples por IP (vale por instância do servidor)
 function demais(ip) {
   const agora = Date.now(), l = (usos.get(ip) || []).filter(t => agora - t < 60000);
@@ -97,9 +100,19 @@ function demais(ip) {
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   const diz = (s, c) => res.status(s).json(c);
-  if (req.method !== 'POST') return diz(405, { erro: 'método' });
+  const dia = req.method === 'GET' ? limpa(req.query?.dia) : '';
+  if (req.method !== 'POST' && !dia) return diz(405, { erro: 'método' });
   if (req.headers['sec-fetch-site'] && req.headers['sec-fetch-site'] !== 'same-origin') return diz(403, { erro: 'origem' });
   if (demais(String(req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || '').split(',')[0])) return diz(429, { erro: 'calma' });
+  // Explicação da festa do dia: fica em cache na borda para não gastar a cota a cada visita.
+  if (dia) {
+    if (dia.length < 3 || dia.length > 160) return diz(400, { erro: 'pergunta' });
+    const fontes = await buscar(dia.replace(/,.*$/, ''));
+    const r = await redige('gemini', [{ role: 'user', content: `FONTES:\n${material(fontes)}\n\nPERGUNTA: Explique em detalhes a celebração católica "${dia}": o que se celebra, a história, o sentido e como vivê-la hoje. Use uns 250 a 350 palavras, em parágrafos curtos, sem citar números de fontes.` }]);
+    if (!r) return diz(502, { erro: 'ia' });
+    res.setHeader('Cache-Control', 'public, max-age=600, s-maxage=43200');
+    return diz(200, { ...r, fontes: publicas(fontes) });
+  }
   let b = req.body;
   try { if (typeof b === 'string') b = JSON.parse(b); } catch { b = null; }
   const q = limpa(b?.q);
@@ -108,8 +121,7 @@ module.exports = async (req, res) => {
     .map(m => ({ role: m.role, content: String(m.content).slice(0, 1500) }));
   const anterior = hist.filter(m => m.role === 'user').pop();
   const fontes = await buscar(anterior && q.split(' ').length < 5 ? (anterior.content + ' ' + q).slice(0, 200) : q);
-  const material = fontes.map((f, i) => `[${i + 1}] ${f.catolica ? '(fonte católica) ' : '(fonte geral) '}${f.titulo}\n${f.texto}`).join('\n\n') || '(nenhuma fonte encontrada)';
-  const r = await redige(b.ia, [...hist, { role: 'user', content: `FONTES:\n${material}\n\nPERGUNTA: ${q}` }]);
+  const r = await redige(b.ia, [...hist, { role: 'user', content: `FONTES:\n${material(fontes)}\n\nPERGUNTA: ${q}` }]);
   if (!r) return diz(502, { erro: 'ia' });
-  return diz(200, { ...r, fontes: fontes.map(({ titulo, url, catolica }) => ({ titulo, url, catolica: !!catolica })) });
+  return diz(200, { ...r, fontes: publicas(fontes) });
 };

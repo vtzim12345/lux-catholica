@@ -6,7 +6,7 @@ const SUGESTOES=['O que é a Eucaristia?','Quem foi Santo Agostinho?','Como se r
 const formata=(t,fontes)=>esc(t).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/^#{1,4}\s*(.+)$/gm,'<b>$1</b>').replace(/^[*-]\s+/gm,'• ')
   .replace(/\[(\d)\]/g,(m,n)=>fontes[n-1]?`<a target="_blank" rel="noopener" href="${esc(fontes[n-1].url)}">[${n}]</a>`:m);
 const balao=m=>m.role==='user'?`<div class="lx-m lx-eu"><p>${esc(m.content)}</p></div>`
-  :`<div class="lx-m card"><div class="lx-t">${formata(m.content,m.fontes||[])}</div>${m.fontes?.length?`<details><summary>Fontes consultadas</summary><ol>${m.fontes.map(f=>`<li><a target="_blank" rel="noopener" href="${esc(f.url)}">${esc(f.titulo)}</a>${f.catolica?' <span class="tag">católica</span>':''}</li>`).join('')}</ol></details>`:''}<p class="mini">Gerado por IA (${esc(m.ia||'')}). Pode conter erros.</p></div>`;
+  :`<div class="lx-m card"><div class="lx-t">${formata(m.content,m.fontes||[])}</div><div class="lx-fontes">${m.fontes?.length?'<b>Fontes na web</b>'+m.fontes.map((f,i)=>`<a class="btn2" target="_blank" rel="noopener" href="${esc(f.url)}"><span>[${i+1}] ${esc(f.titulo)}${f.catolica?' <span class="tag">católica</span>':''}</span><span aria-hidden="true">↗</span></a>`).join(''):'<span class="mini">Nenhuma fonte na web foi encontrada para esta pergunta.</span>'}${m.q?`<a class="btn2" target="_blank" rel="noopener" href="https://duckduckgo.com/?q=${encodeURIComponent(m.q)}"><span>Pesquisar esta pergunta na web</span><span aria-hidden="true">↗</span></a>`:''}</div><p class="mini">Gerado por IA (${esc(m.ia||'')}). Pode conter erros.</p></div>`;
 const ERROS={calma:'Muitas perguntas em pouco tempo. Espere um minuto.',pergunta:'Escreva uma pergunta de 3 a 500 caracteres.',ia:'As IAs não responderam agora (talvez o limite gratuito do dia). Tente mais tarde.'};
 
 window.LCA=function(el){
@@ -23,13 +23,14 @@ window.LCA=function(el){
     const r=await fetch('/api/lux',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q,ia,hist:antes})}).catch(()=>null);
     const j=r&&await r.json().catch(()=>null);ocupado=false;
     if(!$('lx-c'))return;$('lx-b').disabled=false;
-    if(r&&r.ok&&j){hist.push({role:'user',content:q},{role:'assistant',content:j.texto,fontes:j.fontes,ia:j.ia});$('lx-q').value='';desenha();const u=$('lx-c').lastElementChild;u.scrollIntoView({block:'start',behavior:'smooth'})}
+    if(r&&r.ok&&j){hist.push({role:'user',content:q},{role:'assistant',content:j.texto,fontes:j.fontes,ia:j.ia,q});$('lx-q').value='';desenha();const u=$('lx-c').lastElementChild;u.scrollIntoView({block:'start',behavior:'smooth'})}
     else{desenha(`<p class="vazio" role="alert">${ERROS[j&&j.erro]||'Não foi possível falar com a Lux AI. Verifique a conexão.'}</p>`)}
   }
   $('lx-f').onsubmit=e=>{e.preventDefault();pergunta($('lx-q').value)};
   $('lx-q').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&matchMedia('(pointer:fine)').matches){e.preventDefault();pergunta($('lx-q').value)}};
   $('lx-s').onclick=e=>{const b=e.target.closest('button');if(b)pergunta(b.textContent)};
   $('lx-n').onclick=()=>{hist.length=0;desenha()};
+  $('lx-ia').value=LuxTema.ler('lux-ia')||'gemini';$('lx-ia').onchange=e=>LuxTema.define('lux-ia',e.target.value);
   desenha();
 };
 })();

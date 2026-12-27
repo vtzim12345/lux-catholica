@@ -275,7 +275,7 @@ $('gs').oninput=async e=>{const q=norm(e.target.value);if(q.length<2){$('gr').hi
 const antigoClique=$('gr').onclick;$('gr').onclick=e=>{const a=e.target.closest('a');if(!a)return;if(a.dataset.i!=null)antigoClique(e);else{$('gr').hidden=true;$('gs').value=''}};
 
 /* ───── roteador ───── */
-const R={luxai:el=>{window.LCA(el);return 'Lux AI'},oracoes,novenas,tercos,misericordia,saobento,horas,tempos,sacramentos,latim,cursos,documentos,ordens,historia,papa,meudia,favoritos,santos,calendario,fontes,rosario};
+const R={configuracoes:el=>{window.LCC(el);return 'Configurações'},luxai:el=>{window.LCA(el);return 'Lux AI'},oracoes,novenas,tercos,misericordia,saobento,horas,tempos,sacramentos,latim,cursos,documentos,ordens,historia,papa,meudia,favoritos,santos,calendario,fontes,rosario};
 let vez=0,chaveAnt='';
 async function abrir(k){const minha=++vez,sec_=$(k);if(!sec_)return;
   const chave=k+location.search;if(chave!==chaveAnt){chaveAnt=chave;sec_.classList.remove('entrando');void sec_.offsetWidth;sec_.classList.add('entrando');clearTimeout(sec_._t);sec_._t=setTimeout(()=>sec_.classList.remove('entrando'),900)}
