@@ -51,6 +51,6 @@ O tema escuro passou a usar azul profundo com ouro. O claro mantém o bege da Lu
 - A Liturgia das Horas é um guia; o texto oficial não foi incluído.
 - Não vieram do Novus: assistente de IA, memória, contas e personalização (exigem servidor).
 - As imagens do acervo (21 MB) só ficam disponíveis sem internet depois de vistas uma vez.
-- O endereço nas tags de SEO é `lux-catholica.vercel.app`. Se o oficial for outro, rode `node tools/set-domain.mjs https://seu-endereco` e depois `node tools/montar.mjs`.
+- O endereço nas tags de SEO é `lux-catholica-y94o.vercel.app`. Para trocar, edite `velho` em `tools/set-domain.mjs` para o endereço atual, rode `node tools/set-domain.mjs https://seu-endereco` e depois `node tools/montar.mjs`.
 - O `sitemap.xml` lista as seções, não cada ficha individual (`?id=`).
 - Os conteúdos do Novus não trazem licença própria; a Lux é GPL-3.0. Vale decidir se esses textos entram sob a mesma licença.

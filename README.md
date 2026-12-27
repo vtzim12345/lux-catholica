@@ -19,7 +19,7 @@ vercel --prod
 ```
 
 ## Depois de publicar
-1. **Domínio**: o projeto usa `https://lux-catholica.vercel.app` como endereço de exemplo nas tags de SEO, no `sitemap.xml` e no `robots.txt`. Troque pelo seu endereço real: `node tools/set-domain.mjs https://seu-endereco.vercel.app` e publique de novo.
+1. **Domínio**: as tags de SEO, o `sitemap.xml` e o `robots.txt` usam `https://lux-catholica-y94o.vercel.app`. Se o endereço oficial mudar, atualize `velho` em `tools/set-domain.mjs`, rode `node tools/set-domain.mjs https://seu-endereco.vercel.app` e publique de novo.
 2. **Contato**: abra `config.js` e preencha `email:"voce@exemplo.com"`. O e-mail aparece em *Fontes e créditos*.
 3. **Google**: no Search Console, cadastre o site e envie `/sitemap.xml`.
 4. **Aplicativo**: o site é um PWA. No celular, o navegador oferece "Adicionar à tela inicial", e depois da primeira visita ele funciona sem internet.
