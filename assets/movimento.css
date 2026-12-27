@@ -115,3 +115,19 @@ a.card{display:block;text-decoration:none;color:var(--ink)}a.btn2{text-decoratio
 /* contraste: rótulos pequenos usam o tom escuro (no tema escuro ele já é claro) */
 .fx dt,.tile small,.gr small,#gr small{color:var(--ter)}
 .verse small{color:var(--ter)}
+
+/* Videoaulas */
+.vd{display:flex;flex-direction:column;gap:.45rem}
+.vd h3{font-size:1rem;margin:0}
+.vd .acoes{margin-top:auto}
+.vd-img{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:10px;overflow:hidden;cursor:pointer;background:#000}
+.vd-img img{width:100%;height:100%;object-fit:cover;display:block}
+.vd-img span{position:absolute;inset:0;margin:auto;width:3rem;height:3rem;display:grid;place-items:center;border-radius:50%;background:rgba(10,14,30,.72);color:#f3d58a}
+.vd-dlg{width:min(900px,94vw);max-height:92vh;border:1px solid var(--ouro-fio);border-radius:16px;padding:1rem;background:#12162a;color:#f2ead8}
+.vd-dlg::backdrop{background:rgba(5,7,16,.8)}
+.vd-dlg a{color:#f3d58a}
+.vd-tela{aspect-ratio:16/9;margin-top:.7rem}
+.vd-tela iframe{width:100%;height:100%;border:0;border-radius:10px}
+#vd-f{justify-content:center}
+.campo{font:inherit;padding:.55rem .9rem;border-radius:999px;border:1px solid var(--ouro-fio);background:transparent;color:inherit;min-width:min(22rem,80vw)}
+.vd-dlg .btn2{color:#f2ead8}
