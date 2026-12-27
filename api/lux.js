@@ -1,5 +1,6 @@
 // Lux AI: busca fontes (Wikipédia e DuckDuckGo) e redige a resposta com Gemini ou Groq.
 // As chaves ficam nas variáveis GEMINI_API_KEY e GROQ_API_KEY da Vercel.
+const { leituraDe, dataValida } = require('./_leitura');
 const UA = { 'User-Agent': 'LuxCatholica/1.0 (https://lux-catholica-y94o.vercel.app)' };
 const SISTEMA = `Você é a Lux AI, assistente do site católico Lux Catholica. Responda em português do Brasil (ou no idioma da pergunta), com clareza e brevidade: no máximo uns 250 palavras.
 - Explique a fé conforme o ensinamento da Igreja Católica. Não invente citações, parágrafos do Catecismo, versículos, datas nem documentos; na dúvida, diga que não sabe.
@@ -101,9 +102,20 @@ module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   const diz = (s, c) => res.status(s).json(c);
   const dia = req.method === 'GET' ? limpa(req.query?.dia) : '';
-  if (req.method !== 'POST' && !dia) return diz(405, { erro: 'método' });
+  const leitura = req.method === 'GET' ? limpa(req.query?.leitura) : '';
+  if (req.method !== 'POST' && !dia && !leitura) return diz(405, { erro: 'método' });
   if (req.headers['sec-fetch-site'] && req.headers['sec-fetch-site'] !== 'same-origin') return diz(403, { erro: 'origem' });
   if (demais(String(req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || '').split(',')[0])) return diz(429, { erro: 'calma' });
+  if (leitura) {
+    if (!dataValida(leitura)) return diz(400, { erro: 'pergunta' });
+    const l = await leituraDe(leitura).catch(() => null);
+    if (!l || !l.leituras.length) return diz(502, { erro: 'fonte' });
+    const corpo = l.leituras.map(x => `${x.tipo} (${x.ref}): ${x.versos.map(v => v.t).join(' ').slice(0, 2500)}`).join('\n\n');
+    const r = await redige('gemini', [{ role: 'user', content: `LEITURAS DE ${l.titulo}:\n${corpo}\n\nPERGUNTA: Com base somente nessas leituras, escreva três partes com os títulos **Resumo**, **Meditação** (com uma pergunta para a pessoa) e **Oração**. Uns 300 palavras no total, sem citar números de fontes.` }]);
+    if (!r) return diz(502, { erro: 'ia' });
+    res.setHeader('Cache-Control', 'public, max-age=600, s-maxage=21600');
+    return diz(200, r);
+  }
   // Explicação da festa do dia: fica em cache na borda para não gastar a cota a cada visita.
   if (dia) {
     if (dia.length < 3 || dia.length > 160) return diz(400, { erro: 'pergunta' });
