@@ -2,7 +2,7 @@
 
 Site católico em português: mapa de milagres, aparições marianas (com atlas de 80 registros), 72 curas reconhecidas de Lourdes, milagres eucarísticos, calendário litúrgico 2026–2030, 625 santos, Leitura do dia, Terço e Rosário com bolinhas, orações, exame de consciência, catequese, **Bíblia Sagrada completa (73 livros, com busca)**, índice do Catecismo, História da Salvação, linha do tempo, estudos, acervo e arte sacra.
 
-É um **site estático** (HTML, CSS e JavaScript puros). Não precisa de servidor, banco de dados nem etapa de build.
+É um **site estático** (HTML, CSS e JavaScript puros). Não precisa de servidor nem de banco de dados, e publica sem etapa de build. Ao editar, rode `node tools/montar.mjs` (veja `NOVUS_MIGRACAO.md`).
 
 ## Publicar na Vercel
 
@@ -36,6 +36,8 @@ vercel.json                                   URLs limpas, cache e cabeçalhos d
 ```
 
 ## Testes realizados
+Após a migração do Novus: 912 páginas e fichas percorridas sem erros de script; links e referências bíblicas conferidos; busca, favoritos, progresso, celular (390 px) e uso offline; axe-core (WCAG A/AA) sem violações em 41 páginas nos dois temas. Os itens abaixo são dos testes anteriores.
+
 Execução em navegador real (Chromium), com um servidor local que imita a Vercel (URLs limpas, cabeçalhos e CSP): 20 páginas abrem direto pela URL; navegação com o botão voltar; **73 livros e 1.334 capítulos da Bíblia abrem**; busca na Bíblia; Leitura do dia → Bíblia; Catecismo; Terço; PWA e uso offline; página 404; ausência de erros de console e de violações de CSP; telas de 390 px sem rolagem lateral; auditoria de acessibilidade axe-core sem violações nos temas claro e escuro.
 
 ## Limitações conhecidas
