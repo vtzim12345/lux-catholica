@@ -34,12 +34,30 @@ function referencias(texto) {
   return achados;
 }
 
-async function leituraDe(data) {
-  const [a, m, d] = data.split('-');
-  const url = `https://liturgia.cancaonova.com/pb/?sDia=${+d}&sMes=${+m}&sAno=${a}`;
+const BASE = 'https://liturgia.cancaonova.com/pb/';
+async function pagina(url) {
   const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; LuxCatholica/1.0; +https://lux-catholica-y94o.vercel.app)' }, signal: AbortSignal.timeout(9000) });
   if (!r.ok) throw new Error('cancaonova ' + r.status);
-  const html = await r.text();
+  return r.text();
+}
+// O endereço de cada dia muda com o nome da celebração: vem do calendário do mês.
+function linkDoDia(html, a, m, d) {
+  for (const x of html.matchAll(/href=["'](https:\/\/liturgia\.cancaonova\.com\/pb\/liturgia\/[a-z0-9-]+\/\?[^"']+)["']/g)) {
+    const u = x[1].replace(/&#0?38;|&amp;/g, '&'), q = new URL(u).searchParams;
+    if (+q.get('sDia') === d && +q.get('sMes') === m && +q.get('sAno') === a) return u;
+  }
+  return null;
+}
+const hojeNoBrasil = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date());
+
+async function leituraDe(data) {
+  const [a, m, d] = data.split('-').map(Number);
+  let url = BASE, html;
+  if (data !== hojeNoBrasil()) {
+    url = linkDoDia(await pagina(`${BASE}liturgia/?sDia=${d}&sMes=${m}&sAno=${a}`), a, m, d);
+    if (!url) return { data, titulo: '', url: BASE, leituras: [] };
+  }
+  html = await pagina(url);
   const h1 = html.match(/<h1[^>]*class="[^"]*entry-title[^"]*"[^>]*>([\s\S]*?)<\/h1>/i) || html.match(/<title>([\s\S]*?)<\/title>/i);
   const titulo = simples(h1?.[1] || '').replace(/\s*[-|–]\s*(Liturgia Diária|Canção Nova).*$/i, '').trim();
   return { data, titulo, url, leituras: referencias(simples(html)) };
