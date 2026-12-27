@@ -131,3 +131,15 @@ a.card{display:block;text-decoration:none;color:var(--ink)}a.btn2{text-decoratio
 #vd-f{justify-content:center}
 .campo{font:inherit;padding:.55rem .9rem;border-radius:999px;border:1px solid var(--ouro-fio);background:transparent;color:inherit;min-width:min(22rem,80vw)}
 .vd-dlg .btn2{color:#f2ead8}
+
+/* Lux AI */
+#lx-c{display:flex;flex-direction:column;gap:.8rem}
+.lx-t{white-space:pre-wrap;overflow-wrap:anywhere}
+.lx-eu{align-self:flex-end;max-width:85%;border:1px solid var(--ouro-fio);border-radius:14px;padding:0 1rem;overflow-wrap:anywhere}
+#lx-f{display:flex;flex-direction:column;gap:.5rem;margin-top:1rem}
+#lx-f textarea{width:100%;box-sizing:border-box;border-radius:14px;min-width:0;resize:vertical}
+#lx-ia{min-width:0}
+/* No toque, campos com 16px evitam o zoom automático do iPhone. */
+@media (pointer:coarse){input,select,textarea{font-size:max(16px,1em)!important}}
+/* Telas de 320px: os três botões do topo precisam caber. */
+@media (max-width:359px){.brand{font-size:.85rem!important;gap:.3rem!important;letter-spacing:0!important}#mv,#th2,#mb{padding-left:.55rem!important;padding-right:.55rem!important;margin-left:0!important;min-width:0!important}header nav,header .bar,header>div{gap:.35rem!important;padding-left:.6rem!important;padding-right:.6rem!important}}
