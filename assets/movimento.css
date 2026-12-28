@@ -277,3 +277,21 @@ button#hs:hover{box-shadow:0 0 0 3px var(--ouro-brilho)}
 .ct details{margin-top:.7rem;font-size:.85rem}
 .ct-erro:empty{display:none}
 .ct-aviso{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);width:max-content;max-width:calc(100% - 2rem);display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:center;background:var(--card);color:var(--ink);border:1px solid var(--ouro-fio);border-radius:16px;padding:.7rem 1rem;box-shadow:var(--sh);z-index:60}
+/* Português / latim */
+.bl-op{display:inline-flex;gap:.2rem;padding:.2rem;margin:.6rem 0;border:1px solid var(--ouro-fio);border-radius:99px;flex-wrap:wrap}
+.bl-op button{font:600 .8rem Inter,sans-serif;border:0;border-radius:99px;padding:.45rem .85rem;background:transparent;color:var(--mut);cursor:pointer}
+.bl-op button[aria-pressed=true]{background:var(--ter);color:var(--card)}
+.bl[data-modo=pt]>.bl-c>.bl-la,.bl[data-modo=la]>.bl-c>.bl-pt{display:none}
+.bl[data-modo="2"]>.bl-c{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1.2rem}
+.bl-la{font-style:italic}.bl-la .mini{font-style:normal}
+.bl-c>div{min-width:0;overflow-wrap:anywhere}
+/* Liturgia das Horas e cursos */
+.lh h3{color:var(--ter);font-size:1.02rem;margin:1.5rem 0 .3rem;border-bottom:1px solid var(--ouro-fio);padding-bottom:.25rem}
+.lh sup{color:var(--mut);margin-right:.15rem}
+.vid{position:relative;aspect-ratio:16/9;margin:.6rem 0;border-radius:14px;overflow:hidden;border:1px solid var(--ouro-fio);background:#000}
+.vid button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;height:100%;display:block;position:relative}
+.vid button:focus-visible{outline:3px solid var(--gold2);outline-offset:-3px}
+.vid img{width:100%;height:100%;object-fit:cover;opacity:.75}
+.vid button span{position:absolute;inset:auto .6rem .6rem .6rem;background:rgba(0,0,0,.75);color:#fff;border-radius:10px;padding:.5rem .7rem;font:600 .85rem Inter,sans-serif}
+.vid iframe{width:100%;height:100%;border:0}
+.bvs-la{display:block;font-style:italic;color:var(--mut)}

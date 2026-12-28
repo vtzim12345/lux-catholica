@@ -9,11 +9,11 @@ const PAGINAS=JSON.parse(rd('tools/paginas.json'));
 const dados=fs.readdirSync(path.join(root,'assets/dados')).sort();
 const dv=h(dados.map(f=>rd('assets/dados/'+f)).join(''));
 wr('assets/versao.js',`window.DV='${dv}';\n`);
-const ASSETS=['style.css','movimento.css','tema.js','map.js','extra.js','data.js','santos-img.js','versao.js','videos.js','luxai.js','firebase-config.js','conta.js','config-pagina.js','mural.js','leitura-dia.js','app.js','conteudo.js'];
+const ASSETS=['style.css','movimento.css','tema.js','map.js','extra.js','data.js','santos-img.js','versao.js','videos.js','latim-uso.js','luxai.js','firebase-config.js','conta.js','config-pagina.js','mural.js','leitura-dia.js','app.js','conteudo.js'];
 const ver=Object.fromEntries(ASSETS.map(f=>[f,h(rd('assets/'+f))]));
 
 let base=rd('index.html');
-for(const f of ASSETS)base=base.replace(new RegExp(`/assets/${f.replace('.','\\.')}(\\?v=\\w+)?"`,'g'),`/assets/${f}?v=${ver[f]}"`);
+for(const f of ASSETS)base=base.replace(new RegExp(`/assets/${f.replace('.','\\.')}(\\?v=[\\w-]+)?"`,'g'),`/assets/${f}?v=${ver[f]}"`);
 wr('index.html',base);
 const site=base.match(/<link rel="canonical" href="([^"]+?)\/?">/)[1];
 const esc=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');

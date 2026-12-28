@@ -13,7 +13,7 @@ http.createServer(async (req, res) => {
   try {
     if (u.pathname.startsWith('/api/')) {
       const name = u.pathname.slice('/api/'.length);
-      if (!['lux', 'youtube'].includes(name)) { res.writeHead(404).end(); return; }
+      if (!['lux', 'youtube', 'leitura'].includes(name)) { res.writeHead(404).end(); return; }
       req.query = Object.fromEntries(u.searchParams);
       if (req.method === 'POST') {
         const chunks = []; let size = 0;

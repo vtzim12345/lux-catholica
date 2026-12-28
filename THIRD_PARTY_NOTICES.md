@@ -21,3 +21,6 @@ Marian Atlas, Miraculous Miracles, Find a Saint e miracolieucaristici.org têm d
 
 ## Acervo de imagens e conteúdo do Novus AI
 Imagens em `assets/img/acervo`: Wikimedia Commons, domínio público ou licença livre; autor, licença e origem de cada uma aparecem junto à imagem e em /fontes (dados em `assets/dados/imagens.json`). Textos do Novus AI: escritos com auxílio de IA a partir das fontes indicadas, sem revisão eclesiástica.
+
+## Vulgata Clementina (assets/vulgata/)
+Texto latino em domínio público, convertido de `lat-clementine.usfx.xml` do repositório github.com/seven1m/open-bibles.

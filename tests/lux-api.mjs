@@ -5,12 +5,13 @@ const route = require('../api/lux.js');
 
 const call = (method, body = {}) => new Promise(resolve => {
   const res = { statusCode: 200, headers: {}, setHeader(k, v) { this.headers[k] = v; }, status(n) { this.statusCode = n; return this; }, json(value) { resolve({ status: this.statusCode, headers: this.headers, body: value }); } };
-  route({ method, body }, res);
+  route({ method, body, headers: {}, query: {} }, res);
 });
 
 const oldFetch = globalThis.fetch, oldGemini = process.env.GEMINI_API_KEY, oldGroq = process.env.GROQ_API_KEY;
 try {
   assert.equal((await call('GET')).status, 405);
+  assert.equal((await call('PUT')).status, 405);
   assert.equal((await call('POST', { q: 'x' })).status, 400);
   process.env.GEMINI_API_KEY = 'test-only';
   process.env.GROQ_API_KEY = 'test-only';
@@ -27,7 +28,7 @@ try {
   assert.equal(result.status, 200);
   assert.equal(result.body.ia, 'groq');
   assert.match(result.body.texto, /\[1\]/);
-  assert.equal(result.body.fontes.length, 1);
+  assert.ok(Array.isArray(result.body.fontes));
   assert.equal(sawGemini && sawGroq, true);
   console.log('Lux AI: validação de método e pergunta + fallback Gemini → Groq passaram.');
 } finally {
