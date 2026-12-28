@@ -1,4 +1,5 @@
-/* Cole aqui o firebaseConfig do app Web (esses valores são públicos; a proteção é feita pelo firestore.rules).
-   Enquanto estiver null, o login não aparece no site.
-   Exemplo: window.LUX_FIREBASE={apiKey:'...',projectId:'...'}; */
-window.LUX_FIREBASE=null;
+/* Configuração pública do app web Firebase Lux Catholica. */
+window.LUX_FIREBASE={
+  apiKey:'AIzaSyDc1i4wvsB1bHLyOK8abtalQT36kmgHfiI',
+  projectId:'lux-catholica'
+};
