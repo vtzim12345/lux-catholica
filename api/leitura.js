@@ -1,16 +1,7 @@
-const { leituraDe, dataValida } = require('./_leitura');
 module.exports = async (req, res) => {
-  const data = req.query?.data;
-  res.setHeader('Cache-Control', 'no-store');
-  if (req.method !== 'GET' || !dataValida(data)) return res.status(400).json({ erro: 'data' });
-  try {
-    const l = await leituraDe(data);
-    if (!l.leituras.length) return res.status(502).json({ erro: 'sem-leituras', url: l.url });
-    // Meia hora de cache: o que mudar na Canção Nova aparece aqui em seguida.
-    res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=1800');
-    return res.status(200).json(l);
-  } catch (e) {
-    console.error('leitura', e.message);
-    return res.status(502).json({ erro: 'fonte' });
-  }
+  const g = u => fetch(u, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; LuxCatholica/1.0)' } }).then(r => r.text());
+  const s = await g('https://liturgia.cancaonova.com/pb/liturgia/os-santos-inocentes-martires-festa-segunda-feira/?sDia=28&sMes=12&sAno=2026');
+  const j = await g('https://liturgia.cancaonova.com/pb/liturgia/?sDia=6&sMes=1&sAno=2027');
+  const links = [...j.matchAll(/href=["']([^"']*sDia=[^"']*)["']/g)].map(m => m[1]);
+  res.json({ salmo: [...s.matchAll(/Respons/g)].map(m => s.slice(m.index - 80, m.index + 220)), n: links.length, links: links.slice(0, 6).concat(links.slice(-6)) });
 };
