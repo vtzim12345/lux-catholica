@@ -60,8 +60,9 @@ A pesquisa tenta primeiro domínios católicos (Vaticano, Vatican News, CNBB, Ca
 
 ## Conta e Firebase
 
-`assets/conta.js` já contém conta opcional por e-mail/senha, recuperação, sincronização REST do Firestore e exclusão da conta. Esses fluxos ficam ocultos enquanto `assets/firebase-config.js` mantiver `window.LUX_FIREBASE=null`. Preencha `apiKey` e `projectId` com o app Web do projeto Firebase. Esses valores do app Web são públicos; as chaves Gemini, Groq e YouTube são segredos do servidor.
+`assets/conta.js` já contém conta opcional por e-mail/senha, recuperação, sincronização REST do Firestore e exclusão da conta. A configuração pública do app Web `Lux Catholica Web` já está em `assets/firebase-config.js`. Esses valores do app Web são públicos; as chaves Gemini, Groq e YouTube são segredos do servidor.
 
-As regras `firestore.rules` isolam os documentos por UID em `/usuarios/{uid}`. Elas e os fluxos de conta ainda precisam ser publicados e testados num projeto Firebase real. Esta implementação não oferece autenticação Google ou Apple. Para esses provedores, habilite-os no Firebase e implemente a troca de credenciais OAuth antes de anunciar suporte.
+As regras `firestore.rules` isolam os documentos por UID em `/usuarios/{uid}` e foram publicadas no Firestore do projeto. E-mail/senha, recuperação e sync REST estão habilitados. Google e Apple aparecem habilitados no Console, mas o site ainda não implementa esses fluxos OAuth.
 
 O texto de consentimento e privacidade existente descreve o armazenamento de dados no Firebase. A sincronização abrange somente as entradas `lux-*` do armazenamento local (exceto a chave da leitura diária), não todos os dados listados no pedido original. Revise essa lista e a política de privacidade para refletir o uso real antes da ativação pública.
+
