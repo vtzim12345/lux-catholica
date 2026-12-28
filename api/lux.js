@@ -13,7 +13,7 @@ const SISTEMA = `Você é a Lux AI, assistente do site católico Lux Catholica. 
 
 const limpa = s => String(s || '').replace(/\s+/g, ' ').trim();
 const json = async (url, opc = {}) => {
-  const r = await fetch(url, { ...opc, signal: AbortSignal.timeout(opc.prazo || 6000) });
+  const r = await fetch(url, { ...opc, signal: AbortSignal.timeout(opc.prazo || 4500) });
   const j = await r.json().catch(() => null);
   if (!r.ok || !j) throw new Error(r.status + ' ' + limpa(j?.error?.message || j?.error).slice(0, 200));
   return j;
@@ -33,7 +33,7 @@ async function site([dominio, nome], q) {
 }
 // O Vatican News não tem busca aberta: só as notícias recentes do feed.
 async function vaticano(q) {
-  const r = await fetch('https://www.vaticannews.va/pt.rss.xml', { headers: UA, signal: AbortSignal.timeout(6000) });
+  const r = await fetch('https://www.vaticannews.va/pt.rss.xml', { headers: UA, signal: AbortSignal.timeout(4500) });
   if (!r.ok) throw new Error('rss ' + r.status);
   const palavras = semAcento(chaves(q)).split(' ').filter(p => p.length > 3);
   const campo = (x, c) => texto((x.match(new RegExp(`<${c}[^>]*>([\\s\\S]*?)</${c}>`)) || [])[1]);
