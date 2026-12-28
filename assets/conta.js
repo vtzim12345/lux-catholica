@@ -2,6 +2,7 @@
 (function(){
 'use strict';
 const SESSAO='luxsync-sessao',BASE='luxsync-base',DONO='luxsync-dono';
+const PRIMEIRA='lux-conta-primeira-visita-v1';
 const cfg=()=>window.LUX_FIREBASE&&window.LUX_FIREBASE.apiKey&&window.LUX_FIREBASE.projectId?window.LUX_FIREBASE:null;
 const ler=(k,p)=>{try{return JSON.parse(localStorage.getItem(k))??p}catch(e){return p}};
 const grava=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -75,7 +76,7 @@ async function entra(acao,email,senha){
     apagaLocal();grava(BASE,null);
   }
   sessao={uid:j.localId,email:j.email,id:j.idToken,renova:j.refreshToken,ate:Date.now()+j.expiresIn*1000};
-  grava(SESSAO,sessao);grava(DONO,sessao.uid);estado='Sincronizando…';desenha();await sincroniza();
+  grava(SESSAO,sessao);grava(DONO,sessao.uid);localStorage.setItem(PRIMEIRA,'1');estado='Sincronizando…';desenha();await sincroniza();
 }
 function sai(apagar){sessao=null;grava(SESSAO,null);estado='';if(apagar){apagaLocal();grava(BASE,null);grava(DONO,null);window.LuxTema&&LuxTema.aplica();location.reload()}else desenha()}
 async function exclui(senha){
@@ -114,8 +115,64 @@ function desenha(){
 }
 window.LuxConta={monta(el){alvo=el;desenha()},junta};
 
+function primeiraVisita(){
+  if(!cfg()||sessao||localStorage.getItem(PRIMEIRA))return;
+  const d=document.createElement('dialog');d.className='ct-welcome';d.setAttribute('aria-labelledby','ct-welcome-title');
+  d.innerHTML=`<style>
+    .ct-welcome{position:fixed;inset:0;z-index:10000;box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:1rem;border:0;display:grid;place-items:center;background:rgba(22,15,9,.82);overflow:auto}
+    .ct-welcome-card{box-sizing:border-box;width:min(100%,520px);max-height:calc(100dvh - 2rem);overflow:auto;padding:clamp(1.2rem,5vw,2rem);border:1px solid var(--gold2,#b98a24);border-radius:20px;background:var(--card,#fff);color:var(--ink,#211a12);box-shadow:0 24px 80px #0008}
+    .ct-welcome-card h1{margin:.2rem 0 .5rem;text-align:center;font:700 clamp(1.55rem,5vw,2rem) 'Playfair Display',Georgia,serif;color:var(--ter,#7b4a22)}
+    .ct-welcome-mark{text-align:center;color:var(--gold2,#b98a24);font-size:1.7rem}
+    .ct-welcome-intro{text-align:center;margin:.3rem 0 1.2rem;color:var(--mut,#665d52);line-height:1.5}
+    .ct-welcome-card label{display:block;margin:.75rem 0;font-size:.9rem;font-weight:600}
+    .ct-welcome-card input[type=email],.ct-welcome-card input[type=password]{box-sizing:border-box;width:100%;margin-top:.3rem;padding:.8rem .85rem;border:1px solid var(--line,#cfc5b5);border-radius:10px;background:var(--bg,#fff);color:var(--ink,#211a12);font:inherit}
+    .ct-welcome-consent{display:flex!important;align-items:flex-start;gap:.65rem;font-weight:400!important;line-height:1.45}
+    .ct-welcome-consent input{margin:.15rem 0 0;accent-color:var(--ter,#7b4a22)}
+    .ct-welcome-actions{display:grid;gap:.6rem;margin-top:1rem}
+    .ct-welcome-actions button,.ct-welcome-link,.ct-welcome-skip{min-height:46px;border-radius:999px;padding:.7rem 1rem;font:600 .95rem Inter,Arial,sans-serif;cursor:pointer}
+    .ct-welcome-actions button{border:1px solid var(--ter,#7b4a22);background:var(--ter,#7b4a22);color:#fff}
+    .ct-welcome-actions button[type=submit][value=signUp]{background:var(--card,#fff);color:var(--ter,#7b4a22)}
+    .ct-welcome-link,.ct-welcome-skip{display:block;margin:.55rem auto 0;border:0;background:transparent;color:var(--ter,#7b4a22);text-decoration:underline}
+    .ct-welcome-skip{font-weight:500;color:var(--mut,#665d52)}
+    .ct-welcome-status{min-height:1.3em;margin:.65rem 0;color:var(--ter,#7b4a22);font-size:.9rem}
+    .ct-welcome-card details{margin-top:.8rem;font-size:.88rem}
+    .ct-welcome-card details p{line-height:1.5;color:var(--mut,#665d52)}
+    @media(prefers-reduced-motion:no-preference){.ct-welcome-card{animation:ct-welcome-in .22s ease-out}@keyframes ct-welcome-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+  </style>
+  <section class="ct-welcome-card">
+    <div class="ct-welcome-mark" aria-hidden="true">✝</div>
+    <h1 id="ct-welcome-title">Bem-vindo à Lux Catholica</h1>
+    <p class="ct-welcome-intro">Entre para vincular sua conta e sincronizar seus dados entre aparelhos, ou crie uma conta. Você também pode continuar sem conta.</p>
+    <form id="ct-welcome-form">
+      <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+      <label>Senha<input type="password" name="senha" autocomplete="current-password" minlength="6" required></label>
+      <label class="ct-welcome-consent"><input type="checkbox" name="ok">Para criar a conta, concordo em guardar na nuvem os dados descritos na política de privacidade.</label>
+      <div class="ct-welcome-actions"><button type="submit" value="signInWithPassword">Vincular conta existente</button><button type="submit" value="signUp">Criar conta</button></div>
+      <button class="ct-welcome-link" type="button" data-welcome="senha">Esqueci a senha</button>
+      <p class="ct-welcome-status" role="status" aria-live="polite"></p>
+    </form>
+    ${PRIVACIDADE}
+    <button class="ct-welcome-skip" type="button" data-welcome="seguir">Continuar sem conta</button>
+  </section>`;
+  const fechar=()=>{localStorage.setItem(PRIMEIRA,'1');d.remove()};
+  const status=d.querySelector('.ct-welcome-status'),f=d.querySelector('#ct-welcome-form');
+  d.addEventListener('click',e=>{
+    const ac=e.target.closest('[data-welcome]')?.dataset.welcome;
+    if(ac==='seguir'){fechar();return}
+    if(ac==='senha'){const email=f.email.value.trim();if(!email){status.textContent='Digite seu e-mail primeiro.';f.email.focus();return}
+      status.textContent='';auth('sendOobCode',{requestType:'PASSWORD_RESET',email}).then(()=>{status.textContent='Se houver uma conta, o link para trocar a senha foi enviado.'}).catch(x=>{status.textContent=MSG[x.codigo]||'Não foi possível enviar o link. Tente de novo.'})}
+  });
+  f.onsubmit=async e=>{e.preventDefault();const ac=e.submitter?.value||'signInWithPassword';status.textContent='';
+    if(ac==='signUp'&&!f.ok.checked){status.textContent='Marque a concordância para criar a conta.';return}
+    try{await entra(ac,f.email.value.trim(),f.senha.value);if(sessao)d.remove()}
+    catch(x){status.textContent=MSG[x.codigo]||'Não foi possível concluir. Confira os dados e tente de novo.'}
+  };
+  document.body.appendChild(d);d.showModal();requestAnimationFrame(()=>f.email.focus());
+  d.addEventListener('cancel',e=>{e.preventDefault();fechar()});
+}
+
 if(typeof document!=='undefined'&&cfg()){
-  addEventListener('DOMContentLoaded',()=>sessao&&sincroniza());
+  addEventListener('DOMContentLoaded',()=>{if(sessao)sincroniza();else primeiraVisita()});
   document.addEventListener('visibilitychange',()=>sessao&&sincroniza());
   setInterval(()=>{if(sessao&&document.visibilityState==='visible'&&JSON.stringify(junta({},minhas(),{}))!==JSON.stringify(junta({},ler(BASE,{}),{})))sincroniza()},20000);
 }
