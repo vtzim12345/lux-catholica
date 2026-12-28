@@ -217,3 +217,7 @@ button#hs:hover{box-shadow:0 0 0 3px var(--ouro-brilho)}
 /* Texto grande em telas estreitas: nada pode empurrar a página para o lado. */
 @media (max-width:420px){:root[data-fonte] .brand{font-size:.8rem!important;letter-spacing:0!important}:root[data-fonte] :is(#cfg,#th2,#mb){padding-left:.45rem!important;padding-right:.45rem!important;min-width:0!important;margin-left:0!important}:root[data-fonte] header,:root[data-fonte] .top{gap:.3rem!important;padding-left:.5rem!important;padding-right:.5rem!important}}
 #st{max-width:100%;box-sizing:border-box}
+
+/* Liturgia do dia */
+.lt{margin-bottom:.8rem}.lt h4{margin:0 0 .5rem;font-size:1.05rem}.lt p{margin:0}.lt sup{color:var(--ter);font-size:.68em}
+#lt-hoje{margin-bottom:1.5rem}
