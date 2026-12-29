@@ -87,6 +87,33 @@ async function novenas(el,q){const [d,im,t]=await todos('devocoes','imagens','tr
     $('nf').onclick=()=>{prog=prog.includes(dia)?prog.filter(i=>i!==dia):[...prog,dia];gravar('novena-'+n.id,prog);ver()}};
   $('nd').onclick=e=>{const b=e.target.closest('button');if(b){dia=+b.dataset.d;ver()}};ver();return n.name}
 
+/* ───── JEJUNS E QUARESMAS ───── */
+const citar=([ab,c,a,b])=>`${ab} ${c},${a}${b>a?'-'+b:''}`;
+const AVISO_J='Explicações escritas com auxílio de inteligência artificial, ainda sem revisão eclesiástica nem médica. O texto bíblico é o da tradução do Pe. Matos Soares, com o latim da Vulgata.';
+const cuidados=r=>`<div class="aviso" role="note"><div><p><b>Antes de jejuar.</b> ${esc(r.saude)}</p><p>${esc(r.conselho)}</p></div></div>`;
+async function jejuns(el,q){const [d,b]=await Promise.all([dados('jejuns'),json('/assets/biblia.json')]);const id=q.get('id');
+  if(!id){el.innerHTML=`<div class="folha">${cuidados(d.regra)}<details><summary>O que a Igreja pede</summary>${ul(d.regra.obriga)}</details></div><div class="grid">${d.jejuns.map(j=>card('/jejuns?id='+j.id,j.nome,j.resumo,j.refs.length?chip(citar(j.refs[0])):chip('Devocional'))).join('')}${card('/quaresmas?id=sao-miguel','Jejum da Quaresma de São Miguel','Devoção de 15 de agosto a 29 de setembro, com oração e penitência.',chip('Quaresma'))}</div>${aviso(AVISO_J)}`;return}
+  const j=d.jejuns.find(x=>x.id===id);if(!j)return naoAchei(el,'/jejuns');
+  const textos=await Promise.all(j.refs.map(([ab,c,a,f])=>trecho(b.findIndex(x=>x[1]===ab),c,a,f)));
+  el.innerHTML=`<div class="folha">${volta('/jejuns','Todos os jejuns')}<article class="card"><h2 aria-level="2">${esc(j.nome)}</h2><p>${esc(j.resumo)}</p><div class="acoes">${favBtn('/jejuns?id='+j.id,j.nome,'Jejum')}</div>${j.nota?`<p><b>${esc(j.nota)}</b></p>`:''}${sec('O relato',par(j.historia))}${textos.map((t,i)=>`<h3 aria-level="3">${esc(citar(j.refs[i]))}</h3>${duploH(t.pt,t.la)}`).join('')}${sec('O sentido',par(j.sentido))}${sec('Como viver hoje',ul(j.viver))}${j.cuidado?`<p class="aviso" role="note"><span><b>Atenção.</b> ${esc(j.cuidado)}</span></p>`:''}</article>${cuidados(d.regra)}${aviso(AVISO_J)}</div>`;window.LuxLatim.abrir(el);return j.nome}
+/* Próximo período (ou o que está em curso) de uma quaresma. */
+function epoca(x){const h=hojeISO(),y=+h.slice(0,4);for(const a of [y-1,y,y+1]){const data=r=>r.tipo==='fixa'?`${a}-${pad(r.mes)}-${pad(r.dia)}`:somar(pascoa(a),r.dias);const ini=data(x.inicio),fim=data(x.fim);if(fim>=h){const dias=[];for(let s=ini;s<=fim;s=somar(s,1))if(x.comDomingos||new Date(utc(s)).getUTCDay()!==0)dias.push(s);return{ini,fim,dias,curso:ini<=h,faltam:Math.max(0,entre(h,ini))}}}}
+const situacao=e=>e.curso?`Em curso até ${br(e.fim)}`:`Começa em ${br(e.ini)} (${e.faltam} dia${e.faltam>1?'s':''})`;
+async function quaresmas(el,q){const [d,o]=await todos('jejuns','oracoes');const id=q.get('id');
+  if(!id){el.innerHTML=`<div class="folha">${aviso('Só a Quaresma antes da Páscoa é tempo litúrgico de toda a Igreja. As demais são devoções voluntárias. Os roteiros foram escritos com auxílio de IA, ainda sem revisão eclesiástica.')}</div><div class="grid">${d.quaresmas.map(x=>card('/quaresmas?id='+x.id,x.nome,x.resumo,chip(situacao(epoca(x))))).join('')}</div>`;return}
+  const x=d.quaresmas.find(y=>y.id===id);if(!x)return naoAchei(el,'/quaresmas');
+  const e=epoca(x),n=e.dias.length,chave='quaresma-'+x.id,hoje=e.dias.indexOf(hojeISO());
+  let prog=ler(chave,[]).filter(i=>i<n),dia=hoje>=0?hoje:Math.max(0,[...Array(n).keys()].find(i=>!prog.includes(i))??0);
+  const oracao=oid=>{const p=o.lista.find(y=>y.id===oid);return p?`<h3 aria-level="3">${esc(p.title)}</h3>${window.LuxLatim.bloco(par(p.body),p.latin,'oracao:'+p.id)}`:''};
+  el.innerHTML=`<div class="folha">${volta('/quaresmas','Todas as quaresmas')}<article class="card"><h2 aria-level="2">${esc(x.nome)}</h2><p>${chip(x.periodo)}${chip(situacao(e))}</p><div class="acoes">${favBtn('/quaresmas?id='+x.id,x.nome,'Quaresma')}</div>${sec('Origem',par(x.origem))}${sec('Como fazer',ul(x.como))}${x.nota?`<p class="mini">${esc(x.nota)}</p>`:''}</article>${cuidados(d.regra)}<div class="dia" id="qd" role="group" aria-label="dias da quaresma"></div><article class="card" id="qc"></article><div class="acoes"><button type="button" class="btn2" id="qz">Recomeçar a contagem</button><a class="btn2" href="/jejuns">Ver os jejuns</a></div></div>`;
+  const ver=()=>{const s=x.semanas[Math.min(x.semanas.length-1,Math.floor(dia*x.semanas.length/n))];
+    $('qd').innerHTML=[...Array(n).keys()].map(i=>`<button type="button" data-d="${i}" class="${i===dia?'on':prog.includes(i)?'feito':''}" aria-label="dia ${i+1}${prog.includes(i)?', rezado':''}">${i+1}</button>`).join('');
+    $('qc').innerHTML=`<span class="tag">${dia+1}º dia de ${n}</span><h2 aria-level="2">${esc(s.titulo)}</h2>${x.id==='sao-miguel'?oracao('sao-miguel'):''}<p>${bbib(s.ref)}</p><p>${esc(s.reflexao)}</p>${sec('Gesto',par(s.gesto))}${oracao('pai-nosso')}<div class="acoes"><button type="button" class="btn" id="qf">${prog.includes(dia)?'✓ Rezado':'Marcar como rezado'}</button></div><p class="mini">${prog.length} de ${n} dias rezados. Conta só a oração, e fica neste aparelho.</p>`;
+    window.LuxLatim.abrir($('qc'));
+    $('qf').onclick=()=>{prog=prog.includes(dia)?prog.filter(i=>i!==dia):[...prog,dia];gravar(chave,prog);ver()}};
+  $('qd').onclick=ev=>{const b=ev.target.closest('button');if(b){dia=+b.dataset.d;ver()}};
+  $('qz').onclick=()=>{if(confirm('Apagar as marcações desta quaresma?')){prog=[];dia=0;gravar(chave,prog);ver()}};ver();return x.nome}
+
 /* ───── TERÇOS DEVOCIONAIS ───── */
 function textoPasso(t,p,lib){
   if(p.oracao==='anuncio'){const g=t.structure.grupos[p.grupo];return{titulo:`${p.grupo+1}ª ${t.structure.nomeGrupo}: ${g.titulo}`,pt:g.meditacao+(g.pedido?'\n\nPedimos: '+g.pedido:''),ref:g.referencia}}
@@ -291,7 +318,7 @@ async function rosario(el){const d=await dados('devocoes');const s=d.sobreRosari
 
 /* ───── busca geral ───── */
 let extraIdx=null;
-function indice(){return extraIdx||(extraIdx=todos('oracoes','devocoes','santos','tradicao','historia','papas','liturgia','formacao').then(([o,d,s,t,h,p,l,f])=>{const x=[];const a=(n,tipo,href)=>x.push([norm(n),n,tipo,href]);
+function indice(){return extraIdx||(extraIdx=todos('oracoes','devocoes','santos','tradicao','historia','papas','liturgia','formacao','jejuns').then(([o,d,s,t,h,p,l,f,j])=>{const x=[];const a=(n,tipo,href)=>x.push([norm(n),n,tipo,href]);j.jejuns.forEach(i=>a(i.nome,'Jejum','/jejuns?id='+i.id));j.quaresmas.forEach(i=>a(i.nome,'Quaresma','/quaresmas?id='+i.id));
   o.lista.forEach(i=>a(i.title,'Oração','/oracoes?id='+i.id));d.novenas.forEach(i=>a(i.name,'Novena','/novenas?id='+i.id));d.tercos.forEach(i=>a(i.name,'Terço','/tercos?id='+i.id));s.lista.forEach(i=>a(i.name,'Santo','/santos?id='+i.id));t.institutos.forEach(i=>a(i.commonName||i.name,'Instituto','/ordens?id='+i.id));h.eventos.forEach(i=>a(i.title,'História','/historia?evento='+i.id));p.pontifices.forEach(i=>a(i.name,'Papa','/papa?id='+i.id));l.sacramentos.forEach(i=>a(i.name,'Sacramento','/sacramentos?id='+i.id));l.celebracoes.forEach(i=>a(i.name,'Liturgia','/tempos?id='+i.id));f.cursos.forEach(i=>a(i.titulo,'Curso','/cursos?id='+i.slug));return x}).catch(e=>{extraIdx=null;return[]}))}
 $('gs').oninput=async e=>{const q=norm(e.target.value);if(q.length<2){$('gr').hidden=true;return}const x=await indice();if(norm($('gs').value)!==q)return;
   const antigos=GI.filter(i=>i[0].includes(q)&&i[2]!=='Oração').map(i=>[i[0],i[1],i[2],'/'+i[3],GI.indexOf(i)]);const r=[...x.filter(i=>i[0].includes(q)),...antigos].sort((a,b)=>b[0].startsWith(q)-a[0].startsWith(q)).slice(0,12);
@@ -299,7 +326,7 @@ $('gs').oninput=async e=>{const q=norm(e.target.value);if(q.length<2){$('gr').hi
 const antigoClique=$('gr').onclick;$('gr').onclick=e=>{const a=e.target.closest('a');if(!a)return;if(a.dataset.i!=null)antigoClique(e);else{$('gr').hidden=true;$('gs').value=''}};
 
 /* ───── roteador ───── */
-const R={configuracoes:el=>{window.LCC(el);return 'Configurações'},luxai:el=>{window.LCA(el);return 'Lux AI'},oracoes,novenas,tercos,misericordia,saobento,horas,tempos,sacramentos,latim,cursos,documentos,ordens,historia,papa,meudia,favoritos,santos,calendario,fontes,rosario};
+const R={configuracoes:el=>{window.LCC(el);return 'Configurações'},luxai:el=>{window.LCA(el);return 'Lux AI'},oracoes,novenas,jejuns,quaresmas,tercos,misericordia,saobento,horas,tempos,sacramentos,latim,cursos,documentos,ordens,historia,papa,meudia,favoritos,santos,calendario,fontes,rosario};
 let vez=0,chaveAnt='';
 async function abrir(k){const minha=++vez,sec_=$(k);if(!sec_)return;
   const chave=k+location.search;if(chave!==chaveAnt){chaveAnt=chave;sec_.classList.remove('entrando');void sec_.offsetWidth;sec_.classList.add('entrando');clearTimeout(sec_._t);sec_._t=setTimeout(()=>sec_.classList.remove('entrando'),900)}
