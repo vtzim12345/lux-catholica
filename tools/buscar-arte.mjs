@@ -40,6 +40,8 @@ const acervo=rd('assets/dados/imagens.json').ligas;
 const PAPA='Q19546';
 for(const p of rd('assets/dados/papas.json').pontifices){if(G.papas[p.id])continue;await tenta('papa '+p.id,async()=>{
   const tit=p.id==='pedro'?['São Pedro']:['Papa '+p.name,p.name,'Antipapa '+p.name,'São '+p.name,'Santo '+p.name];
+  const ach=await api(WP('pt'),{action:'query',list:'search',srsearch:'Papa '+p.name,srlimit:'8'});const num=s=>(s.match(/\b[IVXL]+\b/)||[''])[0];
+  tit.push(...(ach.query?.search||[]).map(x=>x.title).filter(x=>num(x)===num(p.name)&&x.includes(p.name.split(' ')[0].slice(0,4))));
   for(const t of tit){const a=await artigo('pt',t,true);if(!a?.q)continue;const d=await wikidata(a.q);if(!d.cargos.includes(PAPA))continue;
     const frases=a.texto.split('\n').filter(x=>x.trim().length>40).join(' ').replace(/\s*\([^()]*(\([^()]*\))?[^()]*\)/,'').split(/(?<=[a-zà-ú0-9\)”"]{3}\.)\s+(?=[A-ZÀ-Ú])/);
     let texto='';for(const f of frases){if(texto&&(texto+f).length>600)break;texto+=(texto?' ':'')+f}
@@ -55,7 +57,7 @@ for(const [id,t] of Object.entries(FUND)){if(G.fundadores[id])continue;await ten
 
 /* Obras e artistas */
 const {obras,artistas}=rd('tools/arte.json');
-for(const o of obras){if(G.obras[o.id])continue;await tenta('obra '+o.id,async()=>{let r=null;if(o.wiki){const a=await artigo(/Santuário/.test(o.wiki)?'pt':'en',o.wiki);if(a?.img)r=await arquivo([a.img],300)}
+for(const o of obras){if(G.obras[o.id])continue;await tenta('obra '+o.id,async()=>{let r=null;if(o.wiki){const [,l,n]=o.wiki.match(/^(?:(\w\w):)?(.+)$/);const a=await artigo(l||(/Santuário/.test(n)?'pt':'en'),n);if(a?.img)r=await arquivo([a.img],300)}
   r||=await busca(o.busca,300);if(!r)throw new Error('sem imagem livre');G.obras[o.id]={img:await guarda(r,'obra-'+o.id)}});salva()}
 for(const x of artistas){if(G.artistas[x.id])continue;await tenta('artista '+x.id,async()=>{const a=await artigo('en',x.wiki);if(!a?.q)throw new Error('sem verbete');const d=await wikidata(a.q);
   if(d.morte===null||d.morte>=1839)return;const r=await arquivo([d.p18,a.img],200);if(r)G.artistas[x.id]={img:await guarda(r,'artista-'+x.id)}});salva()}
