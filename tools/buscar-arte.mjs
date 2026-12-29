@@ -31,6 +31,7 @@ async function busca(txt,min){const l=await info({generator:'search',gsrnamespac
 async function guarda(r,nome){const url=r.i.thumburl;const ext=/\.png(\?|$)/i.test(url)?'png':'jpg';const src=`/${pasta}/${nome}.${ext}`;
   fs.writeFileSync(path.join(root,src),Buffer.from(await (await pega(url)).arrayBuffer()));await pausa(400);
   return{src,autor:r.autor,lic:r.lic,url:r.i.descriptionurl,arquivo:r.nome}}
+for(const v of Object.values(G.papas))v.texto=v.texto.replace(/\s*;\s*\([^()]*(\([^()]*\))?[^()]*\)/,'');
 const salva=()=>fs.writeFileSync(path.join(root,saida),JSON.stringify(G));
 const falhas=[];const tenta=async(n,f)=>{try{await f()}catch(e){falhas.push(n+': '+e.message)}};
 
@@ -59,7 +60,8 @@ for(const [id,t] of Object.entries(FUND)){if(G.fundadores[id])continue;await ten
 const {obras,artistas}=rd('tools/arte.json');
 for(const o of obras){if(G.obras[o.id])continue;await tenta('obra '+o.id,async()=>{let r=null;if(o.wiki){const [,l,n]=o.wiki.match(/^(?:(\w\w):)?(.+)$/);const a=await artigo(l||(/Santuário/.test(n)?'pt':'en'),n);if(a?.img)r=await arquivo([a.img],300)}
   r||=await busca(o.busca,300);if(!r)throw new Error('sem imagem livre');G.obras[o.id]={img:await guarda(r,'obra-'+o.id)}});salva()}
-for(const x of artistas){if(G.artistas[x.id])continue;await tenta('artista '+x.id,async()=>{const a=await artigo('en',x.wiki);if(!a?.q)throw new Error('sem verbete');const d=await wikidata(a.q);
+const SEM_RETRATO=['latour','ataide','aleijadinho']; /* não há retrato autêntico */
+for(const x of artistas){if(G.artistas[x.id]||SEM_RETRATO.includes(x.id))continue;await tenta('artista '+x.id,async()=>{const a=await artigo('en',x.wiki);if(!a?.q)throw new Error('sem verbete');const d=await wikidata(a.q);
   if(d.morte===null||d.morte>=1839)return;const r=await arquivo([d.p18,a.img],200);if(r)G.artistas[x.id]={img:await guarda(r,'artista-'+x.id)}});salva()}
 
 salva();
