@@ -1,0 +1,653 @@
+{
+ "obras": [
+  {
+   "id": "maesta-de-santa-trinita-cimabue",
+   "artista": "cimabue",
+   "titulo": "Maestà de Santa Trinita",
+   "data": "c. 1290",
+   "local": "Uffizi, Florença",
+   "wiki": "Santa Trinita Maestà",
+   "busca": "Cimabue Maesta Santa Trinita Uffizi",
+   "desc": "A Virgem em trono apresenta o Menino, cercada de anjos e profetas."
+  },
+  {
+   "id": "a-maesta-duccio",
+   "artista": "duccio",
+   "titulo": "A Maestà",
+   "data": "1308–1311",
+   "local": "Museo dell’Opera del Duomo, Siena",
+   "wiki": "Maestà (Duccio)",
+   "busca": "Duccio Maesta Siena",
+   "desc": "Grande retábulo da Mãe de Deus, levado em procissão até a catedral."
+  },
+  {
+   "id": "lamentacao-sobre-cristo-morto-giotto",
+   "artista": "giotto",
+   "titulo": "Lamentação sobre Cristo morto",
+   "data": "c. 1305",
+   "local": "Capela Scrovegni, Pádua",
+   "wiki": "Lamentation (Giotto)",
+   "busca": "Giotto Lamentation Scrovegni",
+   "desc": "Maria, discípulos e anjos choram sobre o corpo do Senhor."
+  },
+  {
+   "id": "natividade-giotto",
+   "artista": "giotto",
+   "titulo": "Natividade",
+   "data": "c. 1305",
+   "local": "Capela Scrovegni, Pádua",
+   "wiki": "Nativity of Jesus (Giotto)",
+   "busca": "Giotto Nativity Scrovegni",
+   "desc": "O nascimento de Jesus contado com simplicidade e ternura."
+  },
+  {
+   "id": "icone-da-trindade-rublev",
+   "artista": "rublev",
+   "titulo": "Ícone da Trindade",
+   "data": "c. 1411–1427",
+   "local": "Galeria Tretyakov, Moscou",
+   "wiki": "Trinity (Andrei Rublev)",
+   "busca": "Rublev Trinity icon",
+   "desc": "Três anjos à mesa de Abraão, contemplados como figura da Santíssima Trindade."
+  },
+  {
+   "id": "anunciacao-de-cortona-angelico",
+   "artista": "angelico",
+   "titulo": "Anunciação de Cortona",
+   "data": "c. 1434",
+   "local": "Museu Diocesano, Cortona",
+   "wiki": "Annunciation of Cortona",
+   "busca": "Fra Angelico Annunciation Cortona",
+   "desc": "O anjo saúda Maria, que acolhe a Palavra de Deus."
+  },
+  {
+   "id": "coroacao-da-virgem-angelico",
+   "artista": "angelico",
+   "titulo": "Coroação da Virgem",
+   "data": "c. 1435",
+   "local": "Uffizi ou Louvre",
+   "wiki": "Coronation of the Virgin (Fra Angelico, Louvre)",
+   "busca": "Fra Angelico Coronation of the Virgin Louvre",
+   "desc": "Cristo coroa sua Mãe diante dos santos."
+  },
+  {
+   "id": "a-santissima-trindade-masaccio",
+   "artista": "masaccio",
+   "titulo": "A Santíssima Trindade",
+   "data": "c. 1427",
+   "local": "Santa Maria Novella, Florença",
+   "wiki": "Holy Trinity (Masaccio)",
+   "busca": "Masaccio Holy Trinity",
+   "desc": "O Pai sustenta a cruz do Filho, com a pomba do Espírito Santo."
+  },
+  {
+   "id": "retabulo-do-cordeiro-mistico-vaneyck",
+   "artista": "vaneyck",
+   "titulo": "Retábulo do Cordeiro Místico",
+   "data": "1432",
+   "local": "Catedral de São Bavo, Gante",
+   "wiki": "Ghent Altarpiece",
+   "busca": "Ghent Altarpiece open",
+   "desc": "Os santos adoram o Cordeiro de Deus, como no Apocalipse."
+  },
+  {
+   "id": "descida-da-cruz-weyden",
+   "artista": "weyden",
+   "titulo": "Descida da Cruz",
+   "data": "c. 1435",
+   "local": "Museu do Prado, Madri",
+   "wiki": "The Descent from the Cross (van der Weyden)",
+   "busca": "Weyden Descent from the Cross Prado",
+   "desc": "Maria desfalece na mesma linha do corpo do Filho: compaixão."
+  },
+  {
+   "id": "o-juizo-final-memling",
+   "artista": "memling",
+   "titulo": "O Juízo Final",
+   "data": "c. 1470",
+   "local": "Museu Nacional, Gdansk",
+   "wiki": "The Last Judgment (Memling)",
+   "busca": "Memling Last Judgment Gdansk",
+   "desc": "Cristo juiz, com São Miguel pesando as almas."
+  },
+  {
+   "id": "madona-do-magnificat-botticelli",
+   "artista": "botticelli",
+   "titulo": "Madona do Magnificat",
+   "data": "c. 1483",
+   "local": "Uffizi, Florença",
+   "wiki": "Madonna of the Magnificat",
+   "busca": "Botticelli Madonna del Magnificat",
+   "desc": "Maria escreve o seu cântico de louvor com o Menino no colo."
+  },
+  {
+   "id": "a-ultima-ceia-leonardo",
+   "artista": "leonardo",
+   "titulo": "A Última Ceia",
+   "data": "c. 1495–1498",
+   "local": "Santa Maria delle Grazie, Milão",
+   "wiki": "The Last Supper (Leonardo)",
+   "busca": "Leonardo Last Supper",
+   "desc": "O instante em que Jesus anuncia a traição."
+  },
+  {
+   "id": "a-virgem-dos-rochedos-leonardo",
+   "artista": "leonardo",
+   "titulo": "A Virgem dos Rochedos",
+   "data": "c. 1483–1486",
+   "local": "Louvre, Paris",
+   "wiki": "Virgin of the Rocks",
+   "busca": "Leonardo Virgin of the Rocks Louvre",
+   "desc": "Maria, o Menino, São João e um anjo entre rochas."
+  },
+  {
+   "id": "adoracao-da-santissima-trindade-durer",
+   "artista": "durer",
+   "titulo": "Adoração da Santíssima Trindade",
+   "data": "1511",
+   "local": "Kunsthistorisches Museum, Viena",
+   "wiki": "Landauer Altarpiece",
+   "busca": "Durer Landauer altar Adoration of the Trinity",
+   "desc": "A Igreja do céu e da terra reunida diante da Trindade."
+  },
+  {
+   "id": "maos-em-oracao-durer",
+   "artista": "durer",
+   "titulo": "Mãos em oração",
+   "data": "1508",
+   "local": "Albertina, Viena",
+   "wiki": "Praying Hands (Dürer)",
+   "busca": "Durer Praying Hands",
+   "desc": "Um desenho preparatório que se tornou símbolo da oração."
+  },
+  {
+   "id": "retabulo-de-isenheim-grunewald",
+   "artista": "grunewald",
+   "titulo": "Retábulo de Isenheim",
+   "data": "c. 1512–1516",
+   "local": "Museu Unterlinden, Colmar",
+   "wiki": "Isenheim Altarpiece",
+   "busca": "Isenheim Altarpiece crucifixion",
+   "desc": "Cristo chagado, pintado para um hospital: ele sofre com os doentes."
+  },
+  {
+   "id": "pieta-michelangelo",
+   "artista": "michelangelo",
+   "titulo": "Pietà",
+   "data": "1498–1499",
+   "local": "Basílica de São Pedro",
+   "wiki": "Pietà (Michelangelo)",
+   "busca": "Michelangelo Pieta Saint Peter",
+   "desc": "A Mãe jovem sustenta o Filho morto."
+  },
+  {
+   "id": "a-criacao-de-adao-michelangelo",
+   "artista": "michelangelo",
+   "titulo": "A Criação de Adão",
+   "data": "c. 1511",
+   "local": "Capela Sistina",
+   "wiki": "The Creation of Adam",
+   "busca": "Michelangelo Creation of Adam",
+   "desc": "Deus dá a vida ao primeiro homem."
+  },
+  {
+   "id": "o-juizo-final-michelangelo",
+   "artista": "michelangelo",
+   "titulo": "O Juízo Final",
+   "data": "1536–1541",
+   "local": "Capela Sistina",
+   "wiki": "The Last Judgment (Michelangelo)",
+   "busca": "Michelangelo Last Judgment Sistine",
+   "desc": "Cristo volta para julgar vivos e mortos."
+  },
+  {
+   "id": "madona-sistina-rafael",
+   "artista": "rafael",
+   "titulo": "Madona Sistina",
+   "data": "c. 1512",
+   "local": "Galeria dos Antigos Mestres, Dresden",
+   "wiki": "Sistine Madonna",
+   "busca": "Raphael Sistine Madonna",
+   "desc": "Maria avança sobre as nuvens trazendo o Menino."
+  },
+  {
+   "id": "a-transfiguracao-rafael",
+   "artista": "rafael",
+   "titulo": "A Transfiguração",
+   "data": "1516–1520",
+   "local": "Museus Vaticanos",
+   "wiki": "Transfiguration (Raphael)",
+   "busca": "Raphael Transfiguration",
+   "desc": "A glória de Cristo no alto, a aflição humana embaixo."
+  },
+  {
+   "id": "assuncao-da-virgem-ticiano",
+   "artista": "ticiano",
+   "titulo": "Assunção da Virgem",
+   "data": "1516–1518",
+   "local": "Basílica dos Frari, Veneza",
+   "wiki": "Assumption of the Virgin (Titian)",
+   "busca": "Titian Assumption Frari",
+   "desc": "Maria é elevada ao céu diante dos apóstolos."
+  },
+  {
+   "id": "a-crucifixao-tintoretto",
+   "artista": "tintoretto",
+   "titulo": "A Crucifixão",
+   "data": "1565",
+   "local": "Scuola di San Rocco, Veneza",
+   "wiki": "The Crucifixion (Tintoretto)",
+   "busca": "Tintoretto Crucifixion San Rocco",
+   "desc": "O Calvário como um grande acontecimento que envolve a todos."
+  },
+  {
+   "id": "o-enterro-do-conde-de-orgaz-elgreco",
+   "artista": "elgreco",
+   "titulo": "O Enterro do Conde de Orgaz",
+   "data": "1586–1588",
+   "local": "Igreja de São Tomé, Toledo",
+   "wiki": "The Burial of the Count of Orgaz",
+   "busca": "El Greco Burial Count Orgaz",
+   "desc": "Santo Estêvão e Santo Agostinho sepultam o conde enquanto a alma sobe."
+  },
+  {
+   "id": "o-espolio-elgreco",
+   "artista": "elgreco",
+   "titulo": "O Espólio",
+   "data": "1577–1579",
+   "local": "Catedral de Toledo",
+   "wiki": "The Disrobing of Christ",
+   "busca": "El Greco Disrobing of Christ",
+   "desc": "Cristo, de túnica vermelha, antes de ser crucificado."
+  },
+  {
+   "id": "a-vocacao-de-sao-mateus-caravaggio",
+   "artista": "caravaggio",
+   "titulo": "A Vocação de São Mateus",
+   "data": "1599–1600",
+   "local": "São Luís dos Franceses, Roma",
+   "wiki": "The Calling of Saint Matthew",
+   "busca": "Caravaggio Calling of Saint Matthew",
+   "desc": "A luz acompanha o gesto de Jesus que chama."
+  },
+  {
+   "id": "o-sepultamento-de-cristo-caravaggio",
+   "artista": "caravaggio",
+   "titulo": "O Sepultamento de Cristo",
+   "data": "1603–1604",
+   "local": "Museus Vaticanos",
+   "wiki": "The Entombment of Christ (Caravaggio)",
+   "busca": "Caravaggio Entombment of Christ",
+   "desc": "O peso do corpo de Cristo posto no sepulcro."
+  },
+  {
+   "id": "conversao-de-sao-paulo-caravaggio",
+   "artista": "caravaggio",
+   "titulo": "Conversão de São Paulo",
+   "data": "c. 1601",
+   "local": "Santa Maria del Popolo, Roma",
+   "wiki": "Conversion on the Way to Damascus",
+   "busca": "Caravaggio Conversion on the Way to Damascus",
+   "desc": "Paulo caído, de braços abertos para a luz."
+  },
+  {
+   "id": "a-elevacao-da-cruz-rubens",
+   "artista": "rubens",
+   "titulo": "A Elevação da Cruz",
+   "data": "1610–1611",
+   "local": "Catedral de Antuérpia",
+   "wiki": "The Elevation of the Cross (Rubens)",
+   "busca": "Rubens Elevation of the Cross Antwerp",
+   "desc": "O esforço dos homens que erguem a cruz."
+  },
+  {
+   "id": "sao-miguel-arcanjo-reni",
+   "artista": "reni",
+   "titulo": "São Miguel Arcanjo",
+   "data": "c. 1635",
+   "local": "Santa Maria della Concezione, Roma",
+   "wiki": "",
+   "busca": "Guido Reni Archangel Michael",
+   "desc": "O arcanjo vence o mal."
+  },
+  {
+   "id": "extase-de-santa-teresa-bernini",
+   "artista": "bernini",
+   "titulo": "Êxtase de Santa Teresa",
+   "data": "1647–1652",
+   "local": "Santa Maria della Vittoria, Roma",
+   "wiki": "Ecstasy of Saint Teresa",
+   "busca": "Bernini Ecstasy of Saint Teresa",
+   "desc": "A experiência mística narrada por Santa Teresa, em mármore."
+  },
+  {
+   "id": "cristo-crucificado-velazquez",
+   "artista": "velazquez",
+   "titulo": "Cristo Crucificado",
+   "data": "c. 1632",
+   "local": "Museu do Prado, Madri",
+   "wiki": "Christ Crucified (Velázquez)",
+   "busca": "Velazquez Christ Crucified Prado",
+   "desc": "Silêncio e serenidade sobre fundo escuro."
+  },
+  {
+   "id": "coroacao-da-virgem-velazquez",
+   "artista": "velazquez",
+   "titulo": "Coroação da Virgem",
+   "data": "c. 1635–1644",
+   "local": "Museu do Prado, Madri",
+   "wiki": "Coronation of the Virgin (Velázquez)",
+   "busca": "Velazquez Coronation of the Virgin",
+   "desc": "A Trindade coroa Maria."
+  },
+  {
+   "id": "agnus-dei-zurbaran",
+   "artista": "zurbaran",
+   "titulo": "Agnus Dei",
+   "data": "c. 1635–1640",
+   "local": "Museu do Prado, Madri",
+   "wiki": "Agnus Dei (Zurbarán)",
+   "busca": "Zurbaran Agnus Dei Prado",
+   "desc": "O cordeiro amarrado, imagem do sacrifício de Cristo."
+  },
+  {
+   "id": "imaculada-conceicao-dos-veneraveis-murillo",
+   "artista": "murillo",
+   "titulo": "Imaculada Conceição dos Veneráveis",
+   "data": "c. 1678",
+   "local": "Museu do Prado, Madri",
+   "wiki": "The Immaculate Conception of Los Venerables",
+   "busca": "Murillo Immaculate Conception Venerables",
+   "desc": "Maria sobre a lua, envolta em anjos."
+  },
+  {
+   "id": "sagrada-familia-do-passarinho-murillo",
+   "artista": "murillo",
+   "titulo": "Sagrada Família do passarinho",
+   "data": "c. 1650",
+   "local": "Museu do Prado, Madri",
+   "wiki": "The Holy Family with a Little Bird",
+   "busca": "Murillo Holy Family with a little bird",
+   "desc": "Um momento doméstico da Sagrada Família."
+  },
+  {
+   "id": "a-volta-do-filho-prodigo-rembrandt",
+   "artista": "rembrandt",
+   "titulo": "A Volta do Filho Pródigo",
+   "data": "c. 1668",
+   "local": "Museu Hermitage, São Petersburgo",
+   "wiki": "The Return of the Prodigal Son (Rembrandt)",
+   "busca": "Rembrandt Return of the Prodigal Son",
+   "desc": "As mãos do pai acolhem o filho ajoelhado."
+  },
+  {
+   "id": "sao-jose-carpinteiro-latour",
+   "artista": "latour",
+   "titulo": "São José Carpinteiro",
+   "data": "c. 1642",
+   "local": "Louvre, Paris",
+   "wiki": "Joseph the Carpenter",
+   "busca": "Georges de La Tour Joseph the carpenter",
+   "desc": "O Menino ilumina o trabalho de José."
+  },
+  {
+   "id": "a-imaculada-conceicao-tiepolo",
+   "artista": "tiepolo",
+   "titulo": "A Imaculada Conceição",
+   "data": "1767–1769",
+   "local": "Museu do Prado, Madri",
+   "wiki": "",
+   "busca": "Tiepolo Immaculate Conception Prado",
+   "desc": "Maria, cheia de graça, pisa a serpente."
+  },
+  {
+   "id": "os-profetas-de-congonhas-aleijadinho",
+   "artista": "aleijadinho",
+   "titulo": "Os Profetas de Congonhas",
+   "data": "1800–1805",
+   "local": "Santuário do Bom Jesus de Matosinhos, Congonhas",
+   "wiki": "Santuário do Bom Jesus de Matosinhos",
+   "busca": "Aleijadinho profetas Congonhas",
+   "desc": "Doze profetas em pedra-sabão diante do santuário."
+  },
+  {
+   "id": "assuncao-de-nossa-senhora-teto-ataide",
+   "artista": "ataide",
+   "titulo": "Assunção de Nossa Senhora (teto)",
+   "data": "1801–1812",
+   "local": "Igreja de São Francisco de Assis, Ouro Preto",
+   "wiki": "",
+   "busca": "Ataide teto Igreja Sao Francisco de Assis Ouro Preto",
+   "desc": "A Virgem entre anjos músicos, com traços brasileiros."
+  },
+  {
+   "id": "o-angelus-millet",
+   "artista": "millet",
+   "titulo": "O Ângelus",
+   "data": "1857–1859",
+   "local": "Museu d’Orsay, Paris",
+   "wiki": "The Angelus (painting)",
+   "busca": "Millet Angelus",
+   "desc": "Um casal de camponeses interrompe o trabalho para rezar."
+  }
+ ],
+ "artistas": [
+  {
+   "id": "cimabue",
+   "nome": "Cimabue",
+   "datas": "c. 1240–1302",
+   "wiki": "Cimabue",
+   "sobre": "Pintor florentino que começou a dar volume e humanidade às figuras, ainda dentro da tradição bizantina."
+  },
+  {
+   "id": "duccio",
+   "nome": "Duccio di Buoninsegna",
+   "datas": "c. 1255–1319",
+   "wiki": "Duccio",
+   "sobre": "Mestre de Siena, de cores delicadas e narrativas cheias de detalhes."
+  },
+  {
+   "id": "giotto",
+   "nome": "Giotto di Bondone",
+   "datas": "c. 1267–1337",
+   "wiki": "Giotto",
+   "sobre": "Renovou a pintura com figuras de peso, emoção e espaço reais."
+  },
+  {
+   "id": "rublev",
+   "nome": "Santo André Rublev",
+   "datas": "c. 1360–c. 1430",
+   "wiki": "Andrei Rublev",
+   "sobre": "Monge e iconógrafo russo, venerado como santo na Igreja Ortodoxa."
+  },
+  {
+   "id": "angelico",
+   "nome": "Beato Fra Angelico",
+   "datas": "c. 1395–1455",
+   "wiki": "Fra Angelico",
+   "sobre": "Frade dominicano; pintava como oração. Foi beatificado e é padroeiro dos artistas."
+  },
+  {
+   "id": "masaccio",
+   "nome": "Masaccio",
+   "datas": "1401–1428",
+   "wiki": "Masaccio",
+   "sobre": "Em poucos anos de vida, ensinou a perspectiva à pintura florentina."
+  },
+  {
+   "id": "vaneyck",
+   "nome": "Jan van Eyck",
+   "datas": "c. 1390–1441",
+   "wiki": "Jan van Eyck",
+   "sobre": "Pintor flamengo que levou a técnica a óleo a uma precisão admirável."
+  },
+  {
+   "id": "weyden",
+   "nome": "Rogier van der Weyden",
+   "datas": "c. 1400–1464",
+   "wiki": "Rogier van der Weyden",
+   "sobre": "Mestre flamengo da emoção contida e do desenho claro."
+  },
+  {
+   "id": "memling",
+   "nome": "Hans Memling",
+   "datas": "c. 1430–1494",
+   "wiki": "Hans Memling",
+   "sobre": "Pintor de Bruges, de Virgens serenas e grandes retábulos."
+  },
+  {
+   "id": "botticelli",
+   "nome": "Sandro Botticelli",
+   "datas": "1445–1510",
+   "wiki": "Sandro Botticelli",
+   "sobre": "Florentino de linhas elegantes, autor de muitas Madonas."
+  },
+  {
+   "id": "leonardo",
+   "nome": "Leonardo da Vinci",
+   "datas": "1452–1519",
+   "wiki": "Leonardo da Vinci",
+   "sobre": "Pintor, inventor e estudioso da natureza."
+  },
+  {
+   "id": "durer",
+   "nome": "Albrecht Dürer",
+   "datas": "1471–1528",
+   "wiki": "Albrecht Dürer",
+   "sobre": "Grande pintor e gravador alemão."
+  },
+  {
+   "id": "grunewald",
+   "nome": "Matthias Grünewald",
+   "datas": "c. 1470–1528",
+   "wiki": "Matthias Grünewald",
+   "sobre": "Pintor alemão de força dramática, voltado ao sofrimento redentor."
+  },
+  {
+   "id": "michelangelo",
+   "nome": "Michelangelo Buonarroti",
+   "datas": "1475–1564",
+   "wiki": "Michelangelo",
+   "sobre": "Escultor, pintor e arquiteto; trabalhou na nova Basílica de São Pedro."
+  },
+  {
+   "id": "rafael",
+   "nome": "Rafael Sanzio",
+   "datas": "1483–1520",
+   "wiki": "Raphael",
+   "sobre": "Mestre da harmonia; pintou as salas do Vaticano."
+  },
+  {
+   "id": "ticiano",
+   "nome": "Ticiano",
+   "datas": "c. 1488–1576",
+   "wiki": "Titian",
+   "sobre": "O grande colorista de Veneza."
+  },
+  {
+   "id": "tintoretto",
+   "nome": "Tintoretto",
+   "datas": "1518–1594",
+   "wiki": "Tintoretto",
+   "sobre": "Veneziano de composições movimentadas e luz teatral."
+  },
+  {
+   "id": "elgreco",
+   "nome": "El Greco",
+   "datas": "1541–1614",
+   "wiki": "El Greco",
+   "sobre": "Nascido em Creta, pintou em Toledo figuras alongadas e luminosas."
+  },
+  {
+   "id": "caravaggio",
+   "nome": "Caravaggio",
+   "datas": "1571–1610",
+   "wiki": "Caravaggio",
+   "sobre": "Usou o contraste de luz e sombra para mostrar o Evangelho entre gente comum."
+  },
+  {
+   "id": "rubens",
+   "nome": "Peter Paul Rubens",
+   "datas": "1577–1640",
+   "wiki": "Peter Paul Rubens",
+   "sobre": "Mestre do barroco flamengo, católico fervoroso."
+  },
+  {
+   "id": "reni",
+   "nome": "Guido Reni",
+   "datas": "1575–1642",
+   "wiki": "Guido Reni",
+   "sobre": "Pintor de Bolonha, de beleza ideal e devota."
+  },
+  {
+   "id": "bernini",
+   "nome": "Gian Lorenzo Bernini",
+   "datas": "1598–1680",
+   "wiki": "Gian Lorenzo Bernini",
+   "sobre": "Escultor e arquiteto do barroco romano, autor da colunata de São Pedro."
+  },
+  {
+   "id": "velazquez",
+   "nome": "Diego Velázquez",
+   "datas": "1599–1660",
+   "wiki": "Diego Velázquez",
+   "sobre": "Pintor da corte espanhola, de sobriedade e verdade."
+  },
+  {
+   "id": "zurbaran",
+   "nome": "Francisco de Zurbarán",
+   "datas": "1598–1664",
+   "wiki": "Francisco de Zurbarán",
+   "sobre": "Pintor espanhol da vida monástica e do recolhimento."
+  },
+  {
+   "id": "murillo",
+   "nome": "Bartolomé Esteban Murillo",
+   "datas": "1617–1682",
+   "wiki": "Bartolomé Esteban Murillo",
+   "sobre": "Sevilhano de doçura popular, célebre pelas Imaculadas."
+  },
+  {
+   "id": "rembrandt",
+   "nome": "Rembrandt van Rijn",
+   "datas": "1606–1669",
+   "wiki": "Rembrandt",
+   "sobre": "Holandês de tradição protestante, leitor profundo da Bíblia."
+  },
+  {
+   "id": "latour",
+   "nome": "Georges de La Tour",
+   "datas": "1593–1652",
+   "wiki": "Georges de La Tour",
+   "sobre": "Francês das cenas à luz de vela."
+  },
+  {
+   "id": "tiepolo",
+   "nome": "Giovanni Battista Tiepolo",
+   "datas": "1696–1770",
+   "wiki": "Giovanni Battista Tiepolo",
+   "sobre": "Veneziano de céus claros e grandes afrescos."
+  },
+  {
+   "id": "aleijadinho",
+   "nome": "Aleijadinho",
+   "datas": "c. 1738–1814",
+   "wiki": "Aleijadinho",
+   "sobre": "Antônio Francisco Lisboa, escultor e arquiteto de Minas Gerais, apesar de grave doença."
+  },
+  {
+   "id": "ataide",
+   "nome": "Mestre Ataíde",
+   "datas": "1762–1830",
+   "wiki": "Mestre Ataíde",
+   "sobre": "Manuel da Costa Ataíde, pintor do barroco mineiro."
+  },
+  {
+   "id": "millet",
+   "nome": "Jean-François Millet",
+   "datas": "1814–1875",
+   "wiki": "Jean-François Millet",
+   "sobre": "Francês que pintou a dignidade do trabalho no campo."
+  }
+ ]
+}
