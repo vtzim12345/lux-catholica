@@ -40,7 +40,8 @@ const acervo=rd('assets/dados/imagens.json').ligas;
 /* Papas */
 const PAPA='Q19546';
 for(const p of rd('assets/dados/papas.json').pontifices){if(G.papas[p.id])continue;await tenta('papa '+p.id,async()=>{
-  const tit=p.id==='pedro'?['São Pedro']:['Papa '+p.name,p.name,'Antipapa '+p.name,'São '+p.name,'Santo '+p.name];
+  const OUTRO={'milciades':'Papa Melquíades','adeodato-i':'Papa Deusdedit'}[p.id];
+  const tit=p.id==='pedro'?['São Pedro']:[...(OUTRO?[OUTRO]:[]),'Papa '+p.name,p.name,'Antipapa '+p.name,'São '+p.name,'Santo '+p.name];
   const ach=await api(WP('pt'),{action:'query',list:'search',srsearch:'Papa '+p.name,srlimit:'8'});const num=s=>(s.match(/\b[IVXL]+\b/)||[''])[0];
   tit.push(...(ach.query?.search||[]).map(x=>x.title).filter(x=>num(x)===num(p.name)&&x.includes(p.name.split(' ')[0].slice(0,4))));
   for(const t of tit){const a=await artigo('pt',t,true);if(!a?.q)continue;const d=await wikidata(a.q);if(!d.cargos.includes(PAPA))continue;
