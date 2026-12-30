@@ -17,6 +17,7 @@ for(const p of P){if(!/^(santo|beato)$/.test(p.recognition)||extra.some(e=>e.id=
   if(g)img[nome]=g;else if(a)img[nome]={src:`/assets/img/acervo/${id}.webp`,autor:a.a||a.t,lic:a.l,url:a.o}}
 for(const s of N.santos){if(tem.includes(norm(s.nome)))continue;
   linhas.push([s.nome,s.tipo,s.resumo,s.festa,s.nasc,s.morte,'','Igreja Católica','','','',s.url]);if(s.img){const {src,autor,lic,url}=s.img;img[s.nome]={src,autor,lic,url}}}
+Object.assign(img,js('tools/imagens-obras.json'));
 fs.writeFileSync(new URL('../assets/santos-mais.js',import.meta.url),`// Gerado por tools/santos-mais.mjs. Papas santos e beatos (resumos escritos com IA) e outros santos (Wikipédia, CC BY-SA 4.0).
 (()=>{const D=window.DATA,I=${JSON.stringify(img)};
 D.SAN.push(...${JSON.stringify(linhas)});Object.assign(D.SCRED,I);
