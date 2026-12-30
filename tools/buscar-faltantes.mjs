@@ -38,15 +38,21 @@ async function dados(q){if(!q)return{};const {entities}=await api(WD,{action:'wb
   return{nasc:ano('P569'),morte:ano('P570'),p18:c.P18?.[0]?.mainsnak?.datavalue?.value,nomes:Object.values(e.labels||{}).map(x=>x.value)}}
 const salva=()=>fs.writeFileSync(path.join(root,saida),JSON.stringify(G));
 const falhas=[];let n=0;
+const RECUSADOS=new Set(rd('tools/faltantes-recusados.json'));
+const FOTO=/photo|foto|portrait of .* \(19|20\d\d\)/i;
+async function outras(q,o){if(!q)return null;const {entities}=await api(WD,{action:'wbgetentities',ids:q,props:'claims|sitelinks'});const e=entities[q]||{};
+  const tenta=async nome=>{if(!nome||RECUSADOS.has(nome.replace(/_/g,' ')))return null;const r=await porNome(nome,o);return r&&!RECUSADOS.has(r.nome)?r:null};
+  for(const l of ['it','en','es','fr','de','pl','la','nl','ru']){const t=e.sitelinks?.[l+'wiki']?.title;if(!t)continue;
+    const j=await api(`https://${l}.wikipedia.org/w/api.php`,{action:'query',titles:t,prop:'pageimages',piprop:'name',pilicense:'free'});const r=await tenta(j.query?.pages?.[0]?.pageimage);if(r)return r}
+  const lista=[];const cat=e.claims?.P373?.[0]?.mainsnak?.datavalue?.value;
+  if(cat)lista.push(...await info({generator:'categorymembers',gcmtitle:'Category:'+cat,gcmtype:'file',gcmlimit:'30'}));
+  lista.push(...await info({generator:'search',gsrnamespace:'6',gsrsearch:'haswbstatement:P180='+q,gsrlimit:'15'}));
+  for(const p of lista){const r=serve(p,o);if(r&&!RECUSADOS.has(r.nome))return r}return null}
 for(const a of rd('tools/faltantes.json')){const chave=a.grupo+':'+a.id;if(G[chave])continue;
   try{const v=await verbete(a),d=await dados(v.q);const nomes=[...new Set([a.nome.replace(/^(São|Santo|Santa|Beato) /,''),...(d.nomes||[])])];
     const anos=(a.datas.match(/\b1[0-9]{3}\b/g)||[]).map(Number);
     const moderno=(d.morte??0)>=1839||(d.nasc??0)>=1780||anos.some(x=>x>=1839)||(a.grupo!=='santos'&&d.morte==null);
-    const base={nomes,arte:moderno,exigirNome:false};
-    let r=await porNome(d.p18,base)||await porNome(v.img,base);
-    if(!r){const o={nomes,arte:moderno,exigirNome:true};const en=d.nomes?.[1]||nomes[0];
-      const consultas=a.grupo==='papas'?[`${en} mosaic San Paolo fuori le mura`,`${en} statue`,`${nomes[0]} painting`]:moderno?[`${en} statue`,`${nomes[0]} estátua`,`${en} stained glass`,`${en} painting`,`${en} mosaic`]:[en,nomes[0],`${nomes[0]} statue`];
-      for(const q of consultas){r=await busca(q,o);if(r)break}}
+    const r=await outras(v.q,{nomes,arte:moderno,exigirNome:false});
     if(r)G[chave]={...(await guarda(r,slug(a.grupo+'-'+a.id))),moderno};else falhas.push(chave+(moderno?' (moderno)':''))
   }catch(e){falhas.push(chave+': '+e.message)}
   if(++n%20===0){salva();console.log(n,'processados')}}
