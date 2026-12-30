@@ -58,7 +58,7 @@ for(const [id,t] of Object.entries(FUND)){if(G.fundadores[id])continue;await ten
   if(d.morte===null||d.morte===undefined||d.morte>=1839)return;const r=await arquivo([d.p18,a.img],250);if(r)G.fundadores[id]={img:await guarda(r,'fundador-'+id)}});salva()}
 
 /* Obras e artistas */
-const {obras,artistas}=rd('tools/arte.json');
+const {obras,artistas}=rd('assets/dados/arte.json');
 for(const o of obras){if(G.obras[o.id])continue;await tenta('obra '+o.id,async()=>{let r=null;if(o.wiki){const [,l,n]=o.wiki.match(/^(?:(\w\w):)?(.+)$/);const a=await artigo(l||(/Santuário/.test(n)?'pt':'en'),n);if(a?.img)r=await arquivo([a.img],300)}
   r||=await busca(o.busca,300);if(!r)throw new Error('sem imagem livre');G.obras[o.id]={img:await guarda(r,'obra-'+o.id)}});salva()}
 const SEM_RETRATO=['latour','ataide','aleijadinho']; /* não há retrato autêntico */

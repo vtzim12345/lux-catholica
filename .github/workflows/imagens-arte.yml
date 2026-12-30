@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [arte-imagens]
-    paths: ['tools/buscar-arte.mjs','tools/arte.json','.github/workflows/imagens-arte.yml']
+    paths: ['tools/buscar-arte.mjs','assets/dados/arte.json','.github/workflows/imagens-arte.yml']
 permissions:
   contents: write
 jobs:
