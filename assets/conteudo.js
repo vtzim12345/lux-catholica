@@ -123,6 +123,14 @@ async function quaresmas(el,q){const [d,o]=await todos('jejuns','oracoes');const
   $('qd').onclick=ev=>{const b=ev.target.closest('button');if(b){dia=+b.dataset.d;ver()}};
   $('qz').onclick=()=>{if(confirm('Apagar as marcações desta quaresma?')){prog=[];dia=0;gravar(chave,prog);ver()}};ver();return x.nome}
 
+/* ───── DEVOÇÕES ───── */
+async function devocoes(el,q){const [d,o]=await todos('praticas','oracoes');const id=q.get('id');
+  const nota=aviso('Devoções particulares ajudam a rezar, mas não são obrigação nem substituem a Missa e os sacramentos. Os textos explicativos foram escritos com auxílio de IA, sem revisão eclesiástica.');
+  if(!id){el.innerHTML=`<div class="folha">${nota}</div><div class="grid">${d.map(x=>card('/devocoes?id='+x.id,x.nome,x.resumo,chip(x.quando))).join('')}${card('/tercos','Terços devocionais','Misericórdia, São Miguel, São José, Sete Dores e outros.',chip('Contas'))}${card('/novenas','Novenas','Nove dias de oração para as festas do ano.',chip('9 dias'))}</div>`;return}
+  const x=d.find(y=>y.id===id);if(!x)return naoAchei(el,'/devocoes');
+  const orac=x.oracoes.map(i=>o.lista.find(p=>p.id===i)).filter(Boolean);
+  el.innerHTML=`<div class="folha">${volta('/devocoes','Todas as devoções')}<article class="card"><h2 aria-level="2">${esc(x.nome)}</h2><p>${chip(x.quando)}</p><p>${esc(x.resumo)}</p><div class="acoes">${favBtn('/devocoes?id='+x.id,x.nome,'Devoção')}</div>${sec('Origem',par(x.origem))}${sec('Como fazer',ul(x.como))}${x.passos.map(p=>`<h3 aria-level="3">${esc(p.titulo)}</h3><p>${esc(p.texto)}</p>`).join('')}${x.nota?`<p class="aviso" role="note"><span>${esc(x.nota)}</span></p>`:''}</article>${orac.map(p=>`<article class="card"><h2 aria-level="2">${esc(p.title)}</h2>${window.LuxLatim.bloco(par(p.body),p.latin,'oracao:'+p.id)}</article>`).join('')}${nota}</div>`;window.LuxLatim.abrir(el);return x.nome}
+
 /* ───── TERÇOS DEVOCIONAIS ───── */
 function textoPasso(t,p,lib){
   if(p.oracao==='anuncio'){const g=t.structure.grupos[p.grupo];return{titulo:`${p.grupo+1}ª ${t.structure.nomeGrupo}: ${g.titulo}`,pt:g.meditacao+(g.pedido?'\n\nPedimos: '+g.pedido:''),ref:g.referencia}}
@@ -328,7 +336,7 @@ async function rosario(el){const d=await dados('devocoes');const s=d.sobreRosari
   histRosario()}
 
 /* ───── ARTE SACRA ───── */
-async function arte(){const [[a]]=await Promise.all([todos('arte'),galeria()]);
+async function arte(el){const [[a]]=await Promise.all([todos('arte'),galeria()]);el.innerHTML='';
   const nomes=Object.fromEntries(a.artistas.map(x=>[x.id,x]));
   const foto=(o,cls)=>{const im=GAL.obras?.[o.id]?.img;return im?`<button type="button" class="obra-img ${cls||''}" data-obra="${o.id}" aria-label="ampliar ${esc(o.titulo)}"><img src="${esc(im.src)}" alt="${esc(o.titulo+', de '+nomes[o.artista].nome)}" loading="lazy"></button>`:''};
   $('art').innerHTML=a.obras.map(o=>`<article class="card">${foto(o)}<h3 aria-level="2">${esc(o.titulo)}</h3><p><b>${esc(nomes[o.artista].nome)}</b> · ${esc(o.data)}</p><p class="mini">${esc(o.local)}</p><p>${esc(o.desc)}</p>${GAL.obras?.[o.id]?`<p class="credito">${creditoG(GAL.obras[o.id].img)}</p>`:''}</article>`).join('');
@@ -338,7 +346,7 @@ async function arte(){const [[a]]=await Promise.all([todos('arte'),galeria()]);
 
 /* ───── busca geral ───── */
 let extraIdx=null;
-function indice(){return extraIdx||(extraIdx=todos('oracoes','devocoes','santos','tradicao','historia','papas','liturgia','formacao','jejuns').then(([o,d,s,t,h,p,l,f,j])=>{const x=[];const a=(n,tipo,href)=>x.push([norm(n),n,tipo,href]);j.jejuns.forEach(i=>a(i.nome,'Jejum','/jejuns?id='+i.id));j.quaresmas.forEach(i=>a(i.nome,'Quaresma','/quaresmas?id='+i.id));
+function indice(){return extraIdx||(extraIdx=todos('oracoes','devocoes','santos','tradicao','historia','papas','liturgia','formacao','jejuns','praticas').then(([o,d,s,t,h,p,l,f,j,pr])=>{const x=[];const a=(n,tipo,href)=>x.push([norm(n),n,tipo,href]);pr.forEach(i=>a(i.nome,'Devoção','/devocoes?id='+i.id));j.jejuns.forEach(i=>a(i.nome,'Jejum','/jejuns?id='+i.id));j.quaresmas.forEach(i=>a(i.nome,'Quaresma','/quaresmas?id='+i.id));
   o.lista.forEach(i=>a(i.title,'Oração','/oracoes?id='+i.id));d.novenas.forEach(i=>a(i.name,'Novena','/novenas?id='+i.id));d.tercos.forEach(i=>a(i.name,'Terço','/tercos?id='+i.id));s.lista.forEach(i=>a(i.name,'Santo','/santos?id='+i.id));t.institutos.forEach(i=>a(i.commonName||i.name,'Instituto','/ordens?id='+i.id));h.eventos.forEach(i=>a(i.title,'História','/historia?evento='+i.id));p.pontifices.forEach(i=>a(i.name,'Papa','/papa?id='+i.id));l.sacramentos.forEach(i=>a(i.name,'Sacramento','/sacramentos?id='+i.id));l.celebracoes.forEach(i=>a(i.name,'Liturgia','/tempos?id='+i.id));f.cursos.forEach(i=>a(i.titulo,'Curso','/cursos?id='+i.slug));return x}).catch(e=>{extraIdx=null;return[]}))}
 $('gs').oninput=async e=>{const q=norm(e.target.value);if(q.length<2){$('gr').hidden=true;return}const x=await indice();if(norm($('gs').value)!==q)return;
   const antigos=GI.filter(i=>i[0].includes(q)&&i[2]!=='Oração').map(i=>[i[0],i[1],i[2],'/'+i[3],GI.indexOf(i)]);const r=[...x.filter(i=>i[0].includes(q)),...antigos].sort((a,b)=>b[0].startsWith(q)-a[0].startsWith(q)).slice(0,12);
@@ -346,7 +354,7 @@ $('gs').oninput=async e=>{const q=norm(e.target.value);if(q.length<2){$('gr').hi
 const antigoClique=$('gr').onclick;$('gr').onclick=e=>{const a=e.target.closest('a');if(!a)return;if(a.dataset.i!=null)antigoClique(e);else{$('gr').hidden=true;$('gs').value=''}};
 
 /* ───── roteador ───── */
-const R={configuracoes:el=>{window.LCC(el);return 'Configurações'},luxai:el=>{window.LCA(el);return 'Lux AI'},oracoes,novenas,jejuns,quaresmas,tercos,misericordia,saobento,horas,tempos,sacramentos,latim,cursos,documentos,ordens,historia,papa,meudia,favoritos,santos,calendario,fontes,rosario,arte};
+const R={configuracoes:el=>{window.LCC(el);return 'Configurações'},luxai:el=>{window.LCA(el);return 'Lux AI'},oracoes,novenas,jejuns,quaresmas,devocoes,tercos,misericordia,saobento,horas,tempos,sacramentos,latim,cursos,documentos,ordens,historia,papa,meudia,favoritos,santos,calendario,fontes,rosario,arte};
 let vez=0,chaveAnt='';
 async function abrir(k){const minha=++vez,sec_=$(k);if(!sec_)return;
   const chave=k+location.search;if(chave!==chaveAnt){chaveAnt=chave;sec_.classList.remove('entrando');void sec_.offsetWidth;sec_.classList.add('entrando');clearTimeout(sec_._t);sec_._t=setTimeout(()=>sec_.classList.remove('entrando'),900)}
