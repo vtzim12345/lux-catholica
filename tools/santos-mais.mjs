@@ -12,7 +12,7 @@ for(const p of P){if(!/^(santo|beato)$/.test(p.recognition)||extra.some(e=>e.id=
   if(tem.some(x=>x===`papa ${v}`||x.startsWith(`${v}, papa`)||(numerado&&new RegExp(`^(papa |sao |santo |beato )?${v}($|,| magno)`).test(x))))continue;
   const nome=`${p.recognition==='beato'?'Beato':/^[AEIOUÉÍH]/i.test(base)?'Santo':'São'} ${base}, papa`;
   let t=p.summary+(p.biography?' '+p.biography.split('\n')[0]:'');if(t.length>600)t=t.slice(0,600).replace(/[^.!?]*$/,'').trim()||p.summary;
-  linhas.push([nome,p.recognition==='beato'?'Beato':'Santo Papa',t,'',p.birthLabel||'',p.deathLabel||'','','Igreja Católica','','','','']);
+  linhas.push([nome,p.recognition==='beato'?'Beato':'Santo Papa',t,'',p.birthLabel||'',p.deathLabel||'','','Igreja Católica','','','','','ia']);
   const g=G.papas[p.id]?.img,id=IM.ligas['papa:'+p.id]?.[0],a=id&&IM.imagens[id];
   if(g)img[nome]=g;else if(a)img[nome]={src:`/assets/img/acervo/${id}.webp`,autor:a.a||a.t,lic:a.l,url:a.o}}
 for(const s of N.santos){if(tem.includes(norm(s.nome)))continue;
