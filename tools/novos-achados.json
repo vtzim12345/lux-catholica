@@ -230,7 +230,12 @@
    "nasc": "1844",
    "morte": "1879",
    "url": "https://pt.wikipedia.org/wiki/Bernadette_Soubirous",
-   "img": null
+   "img": {
+    "src": "/assets/img/faltantes/santos-santa-bernadette-soubirous.webp",
+    "autor": "Richard Mayer",
+    "lic": "CC BY 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Hl._Bernadette_-_panoramio.jpg"
+   }
   },
   {
    "nome": "Santa Gema Galgani",
