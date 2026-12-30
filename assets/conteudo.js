@@ -170,15 +170,60 @@ async function trecho(livro,cap,de,ate){const [b,v]=await Promise.all([json('/as
 const duplo=(pt,la)=>window.LuxLatim.bloco(pt,la);
 /* Como bloco(), mas com o latim já em HTML. */
 const duploH=(pt,la)=>window.LuxLatim.bloco(pt,'',null).replace('<div class="bl-la" lang="la"></div>',()=>`<div class="bl-la" lang="la">${la}</div>`);
-async function roteiro(box,hora,lib){const d=await dados('horas'),h=d.horas[hora.id],par=window.LuxLatim.par;
+/* Dia litúrgico no Brasil: tempo, semana do saltério (1 a 4) e celebrações com salmos próprios. */
+function diaLit(iso){const ano=+iso.slice(0,4),dia=s=>new Date(s+'T12:00:00Z').getUTCDay(),domDe=s=>somar(s,-dia(s));
+  const adv=a=>{const n=`${a}-11-27`;return somar(n,(7-dia(n))%7)},domEntre=(mes,d)=>{const n=`${ano}-${mes}-${d}`;return somar(n,(7-dia(n))%7)};
+  const E=pascoa(ano),epif=domEntre('01','02'),bat=+epif.slice(8)>=7?somar(epif,1):somar(epif,7),a1=adv(ano),dom=domDe(iso),sem=(ini)=>Math.floor(entre(ini,dom)/7);
+  const md=iso.slice(5),de=n=>somar(E,n),r={dia:dia(iso),tempo:'comum',festa:'',oitava:'',triduo:false};let n;
+  if(md>='12-25'){r.tempo='natal';r.oitava='natal';n=sem(a1)+1}
+  else if(iso>=a1){r.tempo='advento';n=sem(a1)+1}
+  else if(iso<=bat){r.tempo='natal';n=sem(adv(ano-1))+1;if(md==='01-01')r.oitava='natal'}
+  else if(iso<de(-46)){n=sem(domDe(bat))+1}
+  else if(iso<de(0)){r.tempo='quaresma';n=iso<de(-42)?4:sem(de(-42))+1;r.triduo=iso>=de(-3)}
+  else if(iso<=de(49)){r.tempo='pascoa';n=sem(de(0))+1;if(iso<=de(6))r.oitava='pascoa'}
+  else n=34-Math.round(entre(dom,somar(a1,-7))/7);
+  r.semana=((n-1)%4+4)%4+1;
+  const fixas={'01-01':'Santa Maria, Mãe de Deus','03-19':'São José','03-25':'Anunciação do Senhor','06-24':'Nascimento de São João Batista','10-12':'Nossa Senhora Aparecida','12-08':'Imaculada Conceição','12-25':'Natal do Senhor'};
+  const moveis={[epif]:'Epifania do Senhor',[bat]:'Batismo do Senhor',[de(42)]:'Ascensão do Senhor',[de(49)]:'Pentecostes',[de(56)]:'Santíssima Trindade',[de(60)]:'Corpus Christi',[de(68)]:'Sagrado Coração de Jesus',[domEntre('06','28')]:'São Pedro e São Paulo',[domEntre('08','15')]:'Assunção de Nossa Senhora',[domEntre('11','01')]:'Todos os Santos',[somar(a1,-7)]:'Cristo Rei'};
+  r.festa=moveis[iso]||fixas[md]||'';
+  if(r.tempo==='natal'&&md>='12-26'&&r.dia===0||md==='12-30'&&dia(`${ano}-12-25`)===0)r.festa='Sagrada Família';
+  return r}
+const TEMPO={advento:'Advento',natal:'Tempo do Natal',quaresma:'Quaresma',pascoa:'Tempo Pascal',comum:'Tempo Comum'},DIAS=['dom','seg','ter','qua','qui','sex','sab'];
+/* Salmos e cânticos do dia; devolve itens:null quando a celebração tem textos próprios. */
+function salmodia(S,id,iso){const d=diaLit(iso),k={oficio:'o',laudes:'l',media:'m',vesperas:'v'}[id],forte=d.tempo!=='comum';
+  const nome=d.festa||(d.oitava==='natal'?'Oitava do Natal':d.oitava==='pascoa'?'Oitava da Páscoa':'');
+  const base={d,nome,rotulo:`${nome?nome+' · ':''}${TEMPO[d.tempo]}`};
+  if(d.triduo)return{...base,itens:null};
+  if(id==='laudes'&&iso===somar(pascoa(+iso.slice(0,4)),-46))return{...base,itens:null};
+  if(id==='vesperas'){
+    const am=somar(iso,1),a=diaLit(am);
+    if(d.dia===6&&!d.oitava&&!d.festa)return a.festa?{...base,itens:null}:{...base,itens:S[a.semana].dom.i,nota:`I Vésperas do domingo (semana ${a.semana} do saltério)`};
+    if(d.festa==='Sagrada Família'||iso.endsWith('12-31'))return{...base,itens:null};
+    if(d.oitava==='natal'){return{...base,itens:[S[1].dom.v[0],S[4].dom.i[1],S[1].seg.natal],nota:'Salmos do Natal'}}
+    if(d.oitava==='pascoa')return{...base,itens:S[1].dom.v,nota:'Salmos do Domingo de Páscoa'};
+    if(d.festa||(a.festa&&am.slice(5)!=='01-01'))return{...base,itens:null}}
+  if(d.festa||d.oitava){
+    if(id==='laudes'||(id==='media'&&d.oitava==='pascoa'))return{...base,itens:S[1].dom[k],nota:'Salmos do domingo da 1ª semana, como nas festas'};
+    if(id==='oficio')return{...base,itens:null}}
+  const x=S[d.semana][DIAS[d.dia]];let itens=x[k]||x[forte?'s':'c'];
+  if(id==='oficio'&&!x.o)itens=x[forte?'s':'c'];
+  else if(id==='oficio'&&x.s&&!forte)itens=x.c;
+  if(id==='vesperas'&&d.dia===0&&d.tempo==='quaresma')itens=[itens[0],itens[1],S[1].dom.quaresma];
+  return{...base,itens,nota:`Semana ${d.semana} do saltério`}}
+async function roteiro(box,hora,lib){const [d,S]=await Promise.all([dados('horas'),dados('salterio')]),h=d.horas[hora.id],par=window.LuxLatim.par;
   const t=(x)=>duplo(par(x.pt),x.la),ora=id=>{const o=lib[id];return o?duplo(par(o.body),o.latin):''},sec3=(n,c)=>c?`<h3 aria-level="3">${n}</h3>${c}`:'';
-  const salmos=h.salmos||h.salmosPorDia[new Date().getDay()];
-  const [sl,le]=await Promise.all([Promise.all(salmos.map(s=>trecho(22,s.n,s.de,s.ate))),trecho(h.leitura.livro,h.leitura.cap,h.leitura.de,h.leitura.ate)]);
-  const gl=lib['gloria-ao-pai'];
-  box.innerHTML=`<article class="card lh"><h2 aria-level="2">Rezar ${esc(hora.nome)} agora</h2><p class="mini">Roteiro para rezar em casa. Os salmos e leituras são uma seleção fixa, não os do ofício oficial de hoje. A meditação${h.preces?' e as preces foram escritas':' foi escrita'} com IA, sem revisão eclesiástica.</p>
+  const hoje=hojeISO(),sm=salmodia(S,hora.id==='completas'?'laudes':hora.id,hoje),gl=lib['gloria-ao-pai'],gloria=gl?duplo(par(gl.body),gl.latin):'';
+  let itens=sm.itens;
+  if(hora.id==='completas'){const i=sm.d.festa?0:new Date().getDay();itens=h.salmosPorDia[i].map(x=>({t:`Salmo ${x.n>9?`${x.n+1} (${x.n})`:x.n}${x.de>1&&x.ate<999?`, ${x.de}-${x.ate}`:''}`,p:[{l:22,c:x.n,v:[[x.de,x.ate]]}],s:1}))}
+  else if(hora.id==='oficio'&&itens)itens=[{t:'Invitatório — Salmo 95 (94)',p:[{l:22,c:94,v:[[1,999]]}],s:1},...itens];
+  const texto=async it=>{const r=[];for(const p of it.p)for(const [de,ate] of p.v)r.push(await trecho(p.l,p.c,de,ate));return{pt:r.map(x=>x.pt).join(''),la:r.map(x=>x.la).join('')}};
+  const [tx,le]=await Promise.all([Promise.all((itens||[]).map(texto)),trecho(h.leitura.livro,h.leitura.cap,h.leitura.de,h.leitura.ate)]);
+  const data=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+  const salmos=itens?itens.map((s,i)=>sec3(esc(s.t),duploH(tx[i].pt,tx[i].la)+(s.s?gloria:''))).join(''):`<p class="aviso" role="note"><span>Nesta celebração os salmos desta hora são próprios. Reze-os pela edição oficial indicada no alto da página.</span></p>`;
+  box.innerHTML=`<article class="card lh"><h2 aria-level="2">Rezar ${esc(hora.nome)} agora</h2><p><b>${esc(data)}</b> · ${esc(sm.rotulo)}${itens&&sm.nota&&hora.id!=='completas'?` · ${esc(sm.nota)}`:''}</p><p class="mini">Os salmos e cânticos seguem o saltério de quatro semanas, na tradução do Pe. Matos Soares, sem as antífonas. Em festas de santos pode haver textos próprios. A leitura breve, o responsório e as orações deste roteiro são fixos, de devoção, e não os do ofício de hoje. A meditação${h.preces?' e as preces foram escritas':' foi escrita'} com IA, sem revisão eclesiástica.</p>
 ${sec3('Invocação inicial',t(h.abertura||d.abertura))}${h.exame?sec3('Exame de consciência',t(h.exame)+ora('confiteor-antigo')):''}
 ${hora.hino&&lib[hora.hino]?sec3('Hino — '+esc(lib[hora.hino].title),ora(hora.hino)):''}
-${salmos.map((s,i)=>sec3(`Salmo ${s.n}${s.de>1&&s.ate<999?`, ${s.de}-${s.ate}`:''}`,duploH(sl[i].pt,sl[i].la)+(gl?duplo(par(gl.body),gl.latin):''))).join('')}
+${salmos}
 ${sec3('Leitura breve — '+esc(h.leitura.ref),duploH(le.pt,le.la))}${sec3('Meditação',`<p>${esc(h.meditacao)}</p>`)}${sec3('Responsório',t(h.responsorio))}
 ${hora.cantico?sec3(esc(hora.cantico.nome),ora(hora.cantico.oracao)):''}${h.preces?sec3('Preces',t(h.preces))+sec3('Pai-Nosso',ora('pai-nosso')):''}
 ${sec3('Oração final',t(h.oracao))}${h.bencao?sec3('Bênção',t(h.bencao)):''}${h.antifona?sec3('Antífona de Nossa Senhora',ora(h.antifona)):''}</article>`;}
@@ -186,7 +231,7 @@ async function horas(el,q){const [l,o,t]=await todos('liturgia','oracoes','tradi
   const atual=[...l.horas].filter(x=>x.de&&h>=x.de).sort((a,b)=>b.de-a.de)[0]||l.horas.find(x=>x.id==='completas');
   const sel=l.horas.find(x=>x.id===q.get('id'))||atual;const pg=t.paginas.find(p=>p.id==='liturgia-das-horas');
   const liga=(id,r)=>lib[id]?`<a class="btn2" href="/oracoes?id=${id}">${esc(r||lib[id].title)}</a>`:'';
-  el.innerHTML=`<div class="folha">${aviso('Este é um guia de estrutura, não o texto oficial. Para rezar o ofício completo do dia, use o livro da Liturgia das Horas ou um aplicativo aprovado pela sua conferência episcopal.')}<nav class="chips sub" aria-label="horas">${l.horas.map(x=>`<a class="btn2${x.id===sel.id?' on':''}" href="/horas?id=${x.id}">${esc(x.nome)}${x.id===atual.id?' · agora':''}</a>`).join('')}</nav><article class="card"><h2 aria-level="2">${esc(sel.nome)}</h2><p class="lat-t">${esc(sel.latim)}</p>${chip(sel.quando)}<p>${esc(sel.texto)}</p><p><b>Salmos:</b> ${esc(sel.salmos)}</p>${sel.id==='completas'?`<p><b>Salmo de hoje nas Completas:</b> <button type="button" class="btn2" data-bib="${esc(l.salmos[new Date().getDay()])}">${esc(l.salmos[new Date().getDay()])}</button></p>`:''}<div class="acoes">${liga(sel.hino,'Hino')}${sel.cantico?liga(sel.cantico.oracao,sel.cantico.nome):''}</div></article><div id="lh-r" aria-live="polite"><p class="vazio" role="status">Preparando o roteiro…</p></div><h2 aria-level="2">A ordem de uma hora</h2><ol>${l.partes.map(p=>`<li>${esc(p)}</li>`).join('')}</ol>${pg.secoes.map(s=>`<details><summary>${esc(s.titulo)}</summary>${txt(s.texto)}</details>`).join('')}${refs([l.iglh,...pg.refs])}</div>`;
+  el.innerHTML=`<div class="folha">${`<p class="aviso" role="note"><span>O texto oficial completo do dia (antífonas, leituras e orações) é o da CNBB, publicado no livro da Liturgia das Horas e no aplicativo <a href="https://apps.apple.com/br/app/id366297822" target="_blank" rel="noopener">iLiturgia (iPhone e iPad)</a>, em coedição com as Edições CNBB. Aqui você reza os salmos do saltério para o dia, com um roteiro de apoio.</span></p>`}<nav class="chips sub" aria-label="horas">${l.horas.map(x=>`<a class="btn2${x.id===sel.id?' on':''}" href="/horas?id=${x.id}">${esc(x.nome)}${x.id===atual.id?' · agora':''}</a>`).join('')}</nav><article class="card"><h2 aria-level="2">${esc(sel.nome)}</h2><p class="lat-t">${esc(sel.latim)}</p>${chip(sel.quando)}<p>${esc(sel.texto)}</p><div class="acoes">${liga(sel.hino,'Hino')}${sel.cantico?liga(sel.cantico.oracao,sel.cantico.nome):''}</div></article><div id="lh-r" aria-live="polite"><p class="vazio" role="status">Preparando o roteiro…</p></div><h2 aria-level="2">A ordem de uma hora</h2><ol>${l.partes.map(p=>`<li>${esc(p)}</li>`).join('')}</ol>${pg.secoes.map(s=>`<details><summary>${esc(s.titulo)}</summary>${txt(s.texto)}</details>`).join('')}${refs([l.iglh,...pg.refs])}</div>`;
   roteiro($('lh-r'),sel,lib).catch(()=>{const b=$('lh-r');if(b)b.innerHTML='<p class="vazio">Não foi possível carregar o roteiro agora. Tente recarregar a página.</p>'})}
 
 /* ───── ANO LITÚRGICO ───── */
