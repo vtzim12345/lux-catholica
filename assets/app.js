@@ -237,7 +237,7 @@ function bshow(i,c,a,b){bI=i;bC=c;const bk=BIB[i],ch=bk[3][c-1];if(!ch)return;$(
 const modo=window.LuxLatim?LuxLatim.modo():'pt',lat=modo==='pt'?null:VULG[i];
 if(modo!=='pt'&&!lat){vulgata(i).then(()=>{if(bI===i&&bC===c)bshow(i,c,a,b)},()=>{$('bmsg').textContent='Não foi possível carregar o texto latino.'})}
 $('bvs').innerHTML=`<h3 aria-level="2" style="font-size:1.4rem">${esc(bk[0])} ${c}</h3>`+ch.map((v,k)=>{const [n,t]=bvt(v,k),l=lat&&lat[c-1]&&lat[c-1][n-1];return `<p class="vs${a&&n>=a&&n<=(b||a)?' hl':''}" data-v="${n}" tabindex="0" role="button" title="Toque para copiar"><sup>${n}</sup>${modo==='la'&&l?`<span lang="la">${esc(l)}</span>`:esc(t)}${modo==='2'&&l?`<span class="bvs-la" lang="la">${esc(l)}</span>`:''}</p>`}).join('');
-const h=$('bvs').querySelector('.hl');if(h&&h.scrollIntoView)h.scrollIntoView({behavior:'smooth',block:'center'})}
+document.dispatchEvent(new Event('lux-biblia'));const h=$('bvs').querySelector('.hl');if(h&&h.scrollIntoView)h.scrollIntoView({behavior:'smooth',block:'center'})}
 const VULG={};const vulgata=i=>fetch(`/assets/vulgata/${i}.json?v=1`).then(r=>{if(!r.ok)throw new Error('http');return r.json()}).then(j=>VULG[i]=j);
 document.addEventListener('lux-idioma',()=>{const b=$('bling');if(b)b.innerHTML=LuxLatim.botoes();if(bReady&&$('bvs').querySelector('.vs'))bshow(bI,bC)});
 function fillCh(i){const n=BIB[i][3].length,cur=$('bch').dataset.b;if(cur==i)return;$('bch').dataset.b=i;$('bch').innerHTML=Array.from({length:n},(_,k)=>`<option value="${k+1}">${k+1}</option>`).join('')}
