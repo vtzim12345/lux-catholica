@@ -9,7 +9,7 @@ const PAGINAS=JSON.parse(rd('tools/paginas.json'));
 const dados=fs.readdirSync(path.join(root,'assets/dados')).sort();
 const dv=h(dados.map(f=>rd('assets/dados/'+f)).join(''));
 wr('assets/versao.js',`window.DV='${dv}';\n`);
-const ASSETS=['style.css','movimento.css','tema.js','map.js','extra.js','data.js','santos-img.js','santos-mais.js','versao.js','videos.js','latim-uso.js','luxai.js','firebase-config.js','conta.js','config-pagina.js','mural.js','leitura-dia.js','app.js','conteudo.js','biblia-leitor.js'];
+const ASSETS=['style.css','movimento.css','tema.js','map.js','extra.js','data.js','santos-img.js','santos-mais.js','biblioteca.js','versao.js','videos.js','latim-uso.js','luxai.js','firebase-config.js','conta.js','config-pagina.js','mural.js','leitura-dia.js','app.js','conteudo.js','biblia-leitor.js'];
 const ver=Object.fromEntries(ASSETS.map(f=>[f,h(rd('assets/'+f))]));
 
 let base=rd('index.html');
