@@ -65,7 +65,7 @@ const PAPEIS=[['liso','Liso'],['pautado','Pautado'],['moldura','Com moldura'],['
 const MARGENS={estreita:'.7rem',media:'clamp(1rem,5vw,2.6rem)',larga:'clamp(1.8rem,9vw,4.5rem)'};
 let fontesWeb=false;
 function carregarFontes(){if(fontesWeb)return;fontesWeb=true;const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=EB+Garamond&family=Merriweather&family=Crimson+Pro&family=Libre+Baskerville&family=Atkinson+Hyperlegible&family=UnifrakturMaguntia&display=swap';l.onload=()=>document.fonts?.ready.then(refazer);document.head.append(l)}
-function remover(){if(!L)return;const {el,volta}=L;L=null;el.remove();document.body.classList.remove('bk-aberto');removeEventListener('resize',refazer);document.removeEventListener('keydown',tecla);if(volta?.isConnected)volta.focus()}
+function remover(){if(!L)return;const {el,volta,b,cap}=L;L=null;el.remove();document.body.classList.remove('bk-aberto');removeEventListener('resize',refazer);document.removeEventListener('keydown',tecla);if(volta?.isConnected)volta.focus();b?.aoFechar?.(cap)}
 /* Ao fechar depois de ler, pergunta se a pessoa quer guardar a leitura. */
 function fechar(){if(L?.c&&L.viradas>=2&&!L.perguntou){quadroFim(true);return}remover()}
 function moldura(titulo,miolo){
@@ -79,15 +79,21 @@ function folhear(id){
   el.dataset.tema=cfg().tema;
 }
 async function abrir(id){
+  if(id.startsWith('bib-')){window.LCBiblia?.(+id.slice(4));return}
   if(!dados.livros.some(b=>b.id===id&&b.tipo==='texto'))return;
   let x;try{x=await livro(id)}catch(e){alert('Não foi possível abrir o livro. Verifique a conexão.');return}
-  const {b,c}=x,pos=ler('lux-livro-'+id,{c:0,f:0});carregarFontes();
+  montarLeitor(x.b,x.c,ler('lux-livro-'+id,{c:0,f:0}));
+}
+/* Serve para os livros da biblioteca e para os livros da Bíblia (montados na hora). */
+function montarLeitor(b,c,pos){
+  const id=b.id;carregarFontes();
   const el=moldura(b.titulo,`<div class="bk-topo"><button data-fechar>× Fechar</button><select aria-label="Capítulo">${c.map((k,i)=>`<option value="${i}">${esc(k.t)}</option>`).join('')}</select>${b.lingua==='la'?'<button data-trad aria-pressed="false" title="Traduzir para português">PT</button>':''}<button data-fim title="Guardar a leitura" aria-label="Guardar a leitura">✓</button><button data-aa aria-expanded="false" aria-label="Ajustes">Aa</button></div>
   <div class="bk-ajustes" hidden></div><div class="bk-aviso" role="status" hidden></div><div class="bk-mesa"><div class="bk-folha"><div class="bk-caixa"><div class="bk-fluxo"></div></div></div></div>
   <div class="bk-rodape"><div class="bk-linha"><div class="bk-trilho" aria-hidden="true"><i></i></div><input type="range" min="0" max="1000" step="1" aria-label="Linha do tempo da leitura"><output hidden></output></div>
   <div class="bk-pe"><button data-ant aria-label="Página anterior">‹</button><span role="status"></span><button data-seg aria-label="Próxima página">›</button></div></div>`);
   const tam=c.map(k=>k.b.reduce((a,x)=>a+x[1].length,0)),total=tam.reduce((a,x)=>a+x,0),antes=tam.map((_,i)=>tam.slice(0,i).reduce((a,x)=>a+x,0));
   Object.assign(L,{id,b,c,cap:Math.min(pos.c,c.length-1),pag:0,n:1,tam,total,antes,viradas:0,trad:false,textos:ler('lux-trad-'+id+'-'+b.v,{})});
+  el.classList.toggle('bk-biblia',b.biblia!==undefined);
   const $e=s=>el.querySelector(s);
   $e('.bk-trilho').insertAdjacentHTML('beforeend',c.length>1?antes.slice(1).map(a=>`<b style="left:${a/total*100}%"></b>`).join(''):'');
   $e('select').onchange=e=>capitulo(+e.target.value,0);
@@ -103,6 +109,9 @@ async function abrir(id){
   const mesa=$e('.bk-mesa');let x0=null,y0=0;
   mesa.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY});
   mesa.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;
+    const toque=Math.abs(dx)<8&&Math.abs(dy)<8,meio=(()=>{const r=mesa.getBoundingClientRect(),p=(e.clientX-r.left)/r.width;return p>.2&&p<.8})();
+    if(L.el.querySelector('.bk-marca')){semMarca();return}
+    const vs=toque&&meio&&e.target.closest('.bk-vs');if(vs){marcar(vs);return}
     if(!$e('.bk-ajustes').hidden){$e('[data-aa]').click();return}
     if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))virar(dx<0?1:-1);
     else if(cfg().modo!=='rolagem'&&Math.abs(dx)<8&&Math.abs(dy)<8&&!String(getSelection())){const r=mesa.getBoundingClientRect(),p=(e.clientX-r.left)/r.width;if(p<.25)virar(-1);else if(p>.75)virar(1)}});
@@ -134,11 +143,25 @@ function aplicar(){
 /* Trechos de cerca de 2.200 letras: a mesma divisão é usada pelo servidor de tradução. */
 function trechos(bl){const t=[];for(let i=0;i<bl.length;){let j=i,s=0;while(j<bl.length&&(j===i||s+bl[j][1].length<=2200)){s+=bl[j][1].length;j++}t.push([i,j]);i=j}return t}
 function pintar(){
-  const k=L.c[L.cap],html=([tp,x],q)=>tp==='h'?`<h3 data-q="${q}">${esc(x)}</h3>`:`<p data-q="${q}">${esc(x)}</p>`;
+  semMarca();
+  const k=L.c[L.cap],g=ler('lux-grifos',{}),html=([tp,x,n,la],q)=>tp==='h'?`<h3 data-q="${q}">${esc(x)}</h3>`:n===undefined?`<p data-q="${q}">${esc(x)}</p>`:`<p data-q="${q}" data-v="${n}" class="bk-vs ${g[chaveV(n)]?'g-'+esc(g[chaveV(n)]):''}"><sup>${n}</sup> ${esc(x)}${la?`<span class="bk-la" lang="la">${esc(la)}</span>`:''}</p>`;
   const fl=L.el.querySelector('.bk-fluxo');fl.lang=L.b.lingua==='la'&&!L.trad?'la':'pt-BR';
   fl.innerHTML=`<h2 data-q="0">${esc(k.t)}</h2>`+(L.trad?'<p class="bk-nota">Tradução automática por IA. Pode conter erros e não passou por revisão da Igreja.</p>'
     +trechos(k.b).map(([i,j])=>{const pt=L.textos[L.cap+':'+i];return pt?pt.map(x=>html(['p',x],i)).join(''):k.b.slice(i,j).map(x=>html(x,i).replace('<p ','<p class="bk-pend" lang="la" ').replace('<h3 ','<h3 class="bk-pend" ')).join('')}).join('')
     :k.b.map((x,i)=>html(x,i)).join(''));
+}
+const chaveV=n=>`${L.b.biblia}:${L.cap+1}:${n}`;
+function semMarca(){L?.el.querySelector('.bk-marca')?.remove()}
+/* Tocar num versículo abre as cores de grifo (os mesmos grifos da seção Bíblia). */
+function marcar(p){
+  const n=+p.dataset.v,m=document.createElement('div');m.className='bk-marca';
+  const ref=`${L.b.titulo} ${L.cap+1},${n}`;
+  m.innerHTML=`<b>${esc(ref)}</b>${[['am','Amarelo'],['vd','Verde'],['az','Azul'],['rs','Rosa']].map(([c,t])=>`<button class="g-${c}" data-cor="${c}" aria-label="Grifar em ${t.toLowerCase()}" title="${t}"></button>`).join('')}<button data-cor="">Tirar</button><button data-copiar>Copiar</button>`;
+  L.el.append(m);
+  m.onclick=e=>{const bt=e.target.closest('button');if(!bt)return;
+    if(bt.dataset.cor!==undefined){const g=ler('lux-grifos',{}),k=chaveV(n);bt.dataset.cor?g[k]=bt.dataset.cor:delete g[k];gravar('lux-grifos',g);
+      L.el.querySelectorAll(`.bk-vs[data-v="${n}"]`).forEach(x=>{x.className='bk-vs'+(bt.dataset.cor?' g-'+bt.dataset.cor:'')});semMarca()}
+    else{const t=p.cloneNode(true);t.querySelector('sup')?.remove();navigator.clipboard?.writeText(`${t.textContent.trim()}\n(${ref})`).then(()=>{bt.textContent='Copiado ✓';setTimeout(semMarca,900)},()=>{bt.textContent='Não copiou'})}};
 }
 function capitulo(i,f){L.cap=i;L.el.querySelector('select').value=i;pintar();medir(f)}
 const colunas=()=>cfg().modo==='dupla'&&L.el.querySelector('.bk-mesa').clientWidth>=700?2:1;
@@ -170,7 +193,7 @@ function indicar(){
 }
 /* As folhas animadas são cópias da página; a verdadeira já está na posição nova. */
 function virar(d){
-  if(!L?.c)return;
+  if(!L?.c)return;semMarca();
   const alvo=L.pag+d;if(alvo<0&&!L.cap)return;
   if(alvo>=L.n&&L.cap===L.c.length-1){quadroFim(false);return}
   L.viradas++;
@@ -245,12 +268,13 @@ async function traduzir(){
 /* ───── quadro ao terminar a leitura ───── */
 function quadroFim(saindo){
   if(L.el.querySelector('.bk-fim'))return;L.perguntou=true;
-  const {b,c,cap,id}=L,href='/biblioteca?ler='+id,fav=ler('lux-favoritos',[]).some(f=>f.h===href),volta=document.activeElement;
+  const {b,c,cap,id}=L,href=b.href||'/biblioteca?ler='+id,fav=ler('lux-favoritos',[]).some(f=>f.h===href),volta=document.activeElement;
   const q=document.createElement('div');q.className='bk-fim';
   q.innerHTML=`<div class="bk-quadro" role="group" aria-label="Guardar a leitura"><h3>Deseja guardar esta leitura?</h3><p>${esc(b.titulo)} · ${esc(c[cap].t)}</p>
   <div class="bk-op"><button data-salvar>💾 Salvar leitura</button><button data-favorito aria-pressed="${fav}">${fav?'★ Nos favoritos':'☆ Favoritar'}</button></div>
   <label for="bk-diario">Falar sobre ela no diário</label><textarea id="bk-diario" rows="4" placeholder="O que esta leitura lhe disse?"></textarea>
   <button data-diario>✍ Guardar no diário</button><p class="bk-ok" role="status"></p>
+  ${b.proximo?'<div class="bk-op"><button data-proximo>Ler o próximo livro ›</button></div>':''}
   <div class="bk-op"><button data-continuar>Continuar lendo</button><button data-sair>Fechar o livro</button></div></div>`;
   L.el.append(q);const $q=s=>q.querySelector(s),ok=t=>$q('.bk-ok').textContent=t;
   $q('[data-salvar]').onclick=()=>{const l=ler('lux-leituras',[]).filter(x=>x.id!==id);l.unshift({id,titulo:b.titulo,cap:c[cap].t,pct:Math.round((ler('lux-livro-'+id,{}).g||0)*100),data:new Date().toLocaleDateString('pt-BR')});gravar('lux-leituras',l.slice(0,50));ok('Leitura salva. Ela aparece em “Minhas leituras”, na Biblioteca.')};
@@ -259,7 +283,7 @@ function quadroFim(saindo){
     const d=new Date(),k='lux-diario-'+[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-'),antes=ler(k,'');
     gravar(k,(antes?antes+'\n\n':'')+`Leitura: ${b.titulo}, ${c[cap].t}\n${t}`);$q('textarea').value='';ok('Guardado no diário de hoje, em “Meu dia”.')};
   const sem=()=>{q.remove();volta?.isConnected&&volta.focus()};
-  $q('[data-continuar]').onclick=sem;$q('[data-sair]').onclick=remover;q.onkeydown=e=>{if(e.key==='Escape'){e.stopPropagation();saindo?remover():sem()}};
+  $q('[data-continuar]').onclick=sem;$q('[data-sair]').onclick=remover;if(b.proximo)$q('[data-proximo]').onclick=()=>{const p=b.proximo;b.aoFechar=null;remover();p()};q.onkeydown=e=>{if(e.key==='Escape'){e.stopPropagation();saindo?remover():sem()}};
   q.addEventListener('pointerup',e=>e.stopPropagation());$q('[data-salvar]').focus();
 }
 function tecla(e){
@@ -272,4 +296,5 @@ function tecla(e){
 document.addEventListener('click',e=>{const a=e.target.closest('[data-ler]');if(a){abrir(a.dataset.ler);return}const f=e.target.closest('[data-folhear]');if(f){folhear(f.dataset.folhear);return}const d=e.target.closest('[data-baixar]');if(d)baixar(d.dataset.baixar,d)});
 addEventListener('popstate',remover);
 window.LCB=catalogo;
+catalogo.ler=montarLeitor;
 })();

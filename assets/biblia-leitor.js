@@ -5,19 +5,16 @@
 const ler=(k,d)=>{try{return JSON.parse(localStorage.getItem('lux-'+k))??d}catch(e){return d}};
 const gravar=(k,v)=>{try{localStorage.setItem('lux-'+k,JSON.stringify(v))}catch(e){return false}return true};
 const CORES=[['am','Amarelo'],['vd','Verde'],['az','Azul'],['rs','Rosa']];
-const sel=new Set();let pagina=0,total=1,irFim=false,aqui='';
-const paginado=()=>ler('biblia-paginas',false);
+const sel=new Set();let aqui='';
 const chave=n=>`${bI}:${bC}:${n}`;
 const caixa=$('bvs');
 
 const topo=document.createElement('div');topo.className='btools';
-topo.innerHTML='<button type="button" class="btn2" id="bmodo" aria-pressed="false">📖 Modo páginas</button><button type="button" class="btn2" id="bmeus" aria-expanded="false" aria-controls="bmarc">🖍 Meus grifos e notas</button><a class="btn2" href="/meudia">✎ Abrir diário</a>';
+topo.innerHTML='<button type="button" class="btn2" id="bmodo">📖 Ler como livro</button><button type="button" class="btn2" id="bmeus" aria-expanded="false" aria-controls="bmarc">🖍 Meus grifos e notas</button><a class="btn2" href="/meudia">✎ Abrir diário</a>';
 const marc=document.createElement('div');marc.id='bmarc';marc.className='card';marc.hidden=true;
-const nav=document.createElement('div');nav.className='bpag';nav.hidden=true;
-nav.innerHTML='<button type="button" class="btn2" id="bpa" aria-label="página anterior">‹</button><span id="bpn" role="status"></span><button type="button" class="btn2" id="bpd" aria-label="próxima página">›</button>';
 const barra=document.createElement('div');barra.className='bbar';barra.hidden=true;barra.setAttribute('role','region');barra.setAttribute('aria-label','Ações do versículo');
 barra.innerHTML=`<div class="bbar-t"><b id="bsel-ref" role="status"></b><button type="button" class="btn2" data-a="fechar" aria-label="cancelar seleção">✕</button></div><div class="bbar-b">${CORES.map(([c,t])=>`<button type="button" class="cor g-${c}" data-cor="${c}" aria-label="grifar em ${t.toLowerCase()}" title="${t}"></button>`).join('')}<button type="button" class="btn2" data-a="limpar">Tirar grifo</button><button type="button" class="btn2" data-a="copiar">Copiar</button><button type="button" class="btn2" data-a="anotar">Anotar no diário</button></div><form class="bbar-n" hidden><label for="bnota">Sua anotação</label><textarea id="bnota" rows="4" maxlength="4000" placeholder="O que esta palavra diz a você hoje?"></textarea><button class="btn2">Salvar no diário</button></form>`;
-caixa.before(topo,marc);caixa.after(nav);/* Fica no body: a seção tem animação com transform, que prenderia o position:fixed. */
+caixa.before(topo,marc);/* Fica no body: a seção tem animação com transform, que prenderia o position:fixed. */
 document.body.append(barra);
 new MutationObserver(()=>{if(document.getElementById('biblia').hidden&&sel.size)limparSel()}).observe(document.getElementById('biblia'),{attributes:true,attributeFilter:['hidden']});
 const form=barra.querySelector('form'),nota=barra.querySelector('textarea');
@@ -37,37 +34,30 @@ function pintar(){const g=ler('grifos',{}),n=ler('notas',{});
   if(sel.size)$('bsel-ref').textContent=referencia()+(sel.size>1?` · ${sel.size} versículos`:'');else{form.hidden=true;nota.value=''}}
 const limparSel=()=>{sel.clear();pintar()};
 
-/* ── páginas ── */
-function paginar(manter){const pc=caixa.querySelector('.pc');nav.hidden=!pc;if(!pc)return;
-  const pj=pc.parentElement,W=pj.clientWidth;if(!W)return;const gap=40;pc.style.transform='none';pc.style.columnWidth=W+'px';pc.style.columnGap=gap+'px';
-  total=Math.max(1,Math.round((pc.scrollWidth+gap)/(W+gap)));
-  if(irFim){pagina=total-1;irFim=false}else if(!manter){const h=pc.querySelector('.hl');pagina=h?Math.floor((h.offsetLeft-pc.offsetLeft+1)/(W+gap)):0}
-  mostrar(Math.min(pagina,total-1))}
-function mostrar(p){const pc=caixa.querySelector('.pc');if(!pc)return;pagina=Math.max(0,Math.min(total-1,p));const W=pc.parentElement.clientWidth;
-  pc.parentElement.scrollLeft=0;pc.style.transform=`translateX(${-pagina*(W+40)}px)`;$('bpn').textContent=`Página ${pagina+1} de ${total}`}
-function virar(d){const p=pagina+d;if(p>=0&&p<total)return mostrar(p);
-  const b=BIB[bI];if(d>0){if(bC<b[3].length||bI<BIB.length-1)$('bnx').click()}else if(bC>1||bI>0){irFim=true;$('bpv').click()}
-  topo.scrollIntoView({block:'start'})}
-function montar(){const id=`${bI}:${bC}`;if(id!==aqui){aqui=id;sel.clear()}
-  const on=paginado();$('bmodo').setAttribute('aria-pressed',on);$('bmodo').textContent=on?'📜 Modo rolagem':'📖 Modo páginas';caixa.classList.toggle('pg',on);
-  if(on&&!caixa.querySelector('.pc')){const pj=document.createElement('div');pj.className='pj';const pc=document.createElement('div');pc.className='pc';pc.append(...versos());pj.append(pc);caixa.append(pj)}
-  else if(!on){const pj=caixa.querySelector('.pj');if(pj){pj.before(...versos());pj.remove()}}
-  pintar();paginar()}
+/* ── leitura como livro: o mesmo leitor da Biblioteca ── */
+async function comoLivro(i,cap){
+  try{await loadBible()}catch(e){alert('Não foi possível carregar a Bíblia agora.');return}
+  const bk=BIB[i];if(!bk||!window.LCB?.ler)return;
+  const modo=window.LuxLatim?LuxLatim.modo():'pt';let la=null;
+  if(modo!=='pt'){try{la=VULG[i]||await vulgata(i)}catch(e){}}
+  const c=bk[3].map((ch,k)=>({t:`${bk[0]} ${k+1}`,b:ch.map((v,j)=>{const [n,t]=bvt(v,j),l=la?.[k]?.[n-1];return ['p',modo==='la'&&l?l:t,n,modo==='2'&&l?l:'']})}));
+  const salvo=JSON.parse(localStorage.getItem('lux-livro-bib-'+i)||'null');
+  const pos=cap?{c:cap-1,f:salvo?.c===cap-1?salvo.f:0}:salvo||{c:0,f:0};
+  LCB.ler({id:'bib-'+i,biblia:i,titulo:bk[0],autor:'Bíblia Sagrada, tradução do Pe. Matos Soares',lingua:modo==='la'&&la?'la':'pt',v:'b',href:'/biblia?livro='+i,
+    proximo:i<BIB.length-1?()=>comoLivro(i+1,1):null,
+    aoFechar:k=>{if(!document.getElementById('biblia').hidden)bshow(i,k+1)}},c,pos);
+}
+window.LCBiblia=comoLivro;
+$('bmodo').onclick=()=>comoLivro(bI,bC);
+let pedido=new URLSearchParams(location.search).get('livro');
+document.addEventListener('lux-biblia',()=>{if(pedido===null)return;const i=+pedido;pedido=null;setTimeout(()=>comoLivro(i),0)});
+function montar(){const id=`${bI}:${bC}`;if(id!==aqui){aqui=id;sel.clear()}pintar()}
 document.addEventListener('lux-biblia',montar);
-document.addEventListener('focusin',e=>{const v=e.target.closest?.('#bvs .pc .vs');if(!v)return;const pc=v.parentElement,W=pc.parentElement.clientWidth;mostrar(Math.floor((v.offsetLeft-pc.offsetLeft+1)/(W+40)))});
-let tr=0;addEventListener('resize',()=>{clearTimeout(tr);tr=setTimeout(()=>paginar(true),150)});
-document.addEventListener('keydown',e=>{if(document.getElementById('biblia').hidden||!paginado()||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
-  if(e.key==='ArrowRight'){e.preventDefault();virar(1)}else if(e.key==='ArrowLeft'){e.preventDefault();virar(-1)}});
-let ini=null,arrastou=false;
-caixa.addEventListener('touchstart',e=>{ini=paginado()&&e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null;arrastou=false},{passive:true});
-caixa.addEventListener('touchend',e=>{if(!ini)return;const dx=e.changedTouches[0].clientX-ini[0],dy=e.changedTouches[0].clientY-ini[1];ini=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){arrastou=true;virar(dx<0?1:-1)}},{passive:true});
-$('bpa').onclick=()=>virar(-1);$('bpd').onclick=()=>virar(1);
-$('bmodo').onclick=()=>{gravar('biblia-paginas',!paginado());montar()};
 
 /* ── seleção e ações ── */
 function alternar(el){const v=el.closest?.('.vs');if(!v)return;const n=+v.dataset.v;sel.has(n)?sel.delete(n):sel.add(n);v.classList.remove('hl');pintar()}
 /* Substitui o antigo "toque para copiar" (app.js atribui onclick/onkeydown ao carregar a Bíblia). */
-function assumir(){caixa.onclick=e=>{if(arrastou){arrastou=false;return}alternar(e.target)};
+function assumir(){caixa.onclick=e=>{alternar(e.target)};
   caixa.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('.vs')){e.preventDefault();alternar(e.target)}}}
 document.addEventListener('lux-biblia',assumir);
 barra.onclick=e=>{const b=e.target.closest('button[data-a],button[data-cor]');if(!b)return;

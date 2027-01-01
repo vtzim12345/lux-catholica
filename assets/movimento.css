@@ -311,9 +311,6 @@ button#hs:hover{box-shadow:0 0 0 3px var(--ouro-brilho)}
 .bbar .cor{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);cursor:pointer}
 .bbar-n{display:flex;flex-direction:column;gap:.4rem;margin-top:.5rem}.bbar-n[hidden]{display:none}.bbar-n textarea{width:100%;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:.5rem}.bbar-n button{align-self:flex-start}
 #biblia.com-barra{padding-bottom:13rem}
-.pj{overflow:hidden;height:max(300px,62vh);touch-action:pan-y}.pc{height:100%;column-fill:auto;transition:transform .35s ease;position:relative}.pc .vs{margin:.3rem 2px}
-.bpag{display:flex;justify-content:center;align-items:center;gap:1rem;margin:.6rem 0}.bpag[hidden]{display:none}.bpag button{min-width:56px;min-height:44px;font-size:1.3rem}
-@media (prefers-reduced-motion:reduce){.pc{transition:none}}
 
 /* Biblioteca */
 .bk-filtros{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0 .4rem}
@@ -405,3 +402,15 @@ body.bk-aberto{overflow:hidden}
 .bk-quadro textarea{width:100%;box-sizing:border-box;font:inherit;background:transparent;color:inherit;border:1px solid var(--borda);border-radius:10px;padding:.6rem;margin-bottom:.4rem}
 .bk-op{display:flex;flex-wrap:wrap;gap:.5rem}.bk-op button{flex:1 1 9rem}
 @media(max-width:420px){.bk-topo{gap:.3rem;padding-left:.4rem;padding-right:.4rem}.bk-topo button{padding:.4rem .6rem}}
+
+/* leitor da Bíblia */
+.bk-biblia.bk-capitular .bk-fluxo p::first-letter{float:none;font:inherit;padding:0}
+.bk-fluxo .bk-vs{cursor:pointer;text-align:left}
+.bk-fluxo .bk-vs sup{font-size:.62em;opacity:.65;font-family:Inter,sans-serif}
+.bk-fluxo .bk-la{display:block;font-style:italic;opacity:.75;font-size:.92em}
+.bk-fluxo .bk-vs[class*=g-]{border-radius:4px;color:#1d160f;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .2em}
+.bk-leitor .g-am{background:#fbe38a}.bk-leitor .g-vd{background:#c3e8b0}.bk-leitor .g-az{background:#bcdcf7}.bk-leitor .g-rs{background:#f6c3d6}
+.bk-marca{position:absolute;left:50%;bottom:6.5rem;transform:translateX(-50%);z-index:8;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:center;width:max-content;max-width:94%;padding:.7rem .9rem;border-radius:16px;background:#241c14;color:#f6ecda;box-shadow:0 12px 32px #0006;font:500 .85rem Inter,sans-serif}
+.bk-marca b{width:100%;text-align:center}
+.bk-marca button{min-height:38px;min-width:38px;padding:.3rem .8rem;border-radius:99px;border:1px solid #f6ecda55;background:transparent;color:inherit;cursor:pointer;font:inherit}
+.bk-marca button[class^=g-]{color:#1d160f}

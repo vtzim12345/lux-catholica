@@ -132,9 +132,46 @@ SCANS=[
 ('meditaoensdaglo00quengoog','Meditações da gloriosa Ressurreição','Bartolomeu do Quental','Espiritualidade',1683),
 ('bub_gb_KAdCAAAAYAAJ','História da Egreja Catholica em Portugal e no Brasil','José de Sousa Amado','História',1870)]
 SCANS+=[('DELTA53587_2FA', 'Formulário de orações e devoções', 'Autor não indicado', 'Oração', 1824), ('devoamdosantis00branuoft', 'Devoção do Santíssimo Coração de Jesus', 'Francisco Brandão', 'Oração', 1734), ('vidadogloriosopa00castuoft', 'Vida do glorioso patriarca São José', 'João Baptista de Castro', 'Vidas de santos', 1761), ('vidaprodigiozaep00fran', 'Vida e milagres de São Francisco de Paula', 'Francisco de Paula Bossio', 'Vidas de santos', 1779), ('vidaemilagresde00biblgoog', 'Vida e milagres de Santo Antônio de Lisboa', 'Edição de Fortunato de São Boaventura', 'Vidas de santos', 1830), ('olivrodaslagrima00pime', 'O livro das lágrimas: legendas de Santo Antônio', 'Alberto Pimentel', 'Vidas de santos', 1874), ('bub_gb_-NwzgDXrRmIC', 'Cuidados da morte e descuidos da vida', 'Boaventura Maciel Aranha', 'Vidas de santos', 1761), ('1730estimuloprat00bernuoft', 'Estímulo prático para seguir o bem', 'Padre Manuel Bernardes', 'Espiritualidade', 1730), ('novaflorestaousy01bernuoft', 'Nova floresta (tomo 1)', 'Padre Manuel Bernardes', 'Espiritualidade', 1706), ('novaflorestaousy02bernuoft', 'Nova floresta (tomo 2)', 'Padre Manuel Bernardes', 'Espiritualidade', 1706), ('DELTA53662_1FA', 'Manuel Bernardes: excertos', 'Padre Manuel Bernardes', 'Espiritualidade', 1865), ('instrucesgeraese00poug', 'Instruções gerais em forma de catecismo', 'François-Aimé Pouget', 'Catequese', 1770), ('cartasdopadreant00viei', 'Cartas do Padre Antônio Vieira', 'Padre Antônio Vieira', 'Cartas', 1912), ('bub_gb_4qkDAAAAYAAJ', 'Cartas do Padre Vieira (edição de 1854)', 'Padre Antônio Vieira', 'Cartas', 1854), ('sermoensdopanton00viei', 'Sermões (tomo de 1699)', 'Padre Antônio Vieira', 'Pregação', 1699), ('xavierdormindoex00viei', 'Xavier dormindo e Xavier acordado', 'Padre Antônio Vieira', 'Pregação', 1694), ('historiadasorden01branuoft', 'História das ordens monásticas em Portugal (vol. 1)', 'Manuel Bernardes Branco', 'História', 1888), ('deimitationechri00thom', 'De imitatione Christi (edição de 1889)', 'Tomás de Kempis', 'Espiritualidade', 1889)]
+S.update({i:{**x,'paginas':True,'restrito':''} for i,x in json.load(open('tools/missais.json'))['scans'].items()})
+ML='Missais e liturgia';IR='Igreja Católica'
+LATIM={'deimitationechri00thom'}
+for i,t,a,tema,ano in [
+('missaleromanumex1889cath','Missale Romanum (1889)',IR,ML,1889),
+('missale-romanum-1862','Missale Romanum (1862)',IR,ML,1862),
+('missaleromanume00cath','Missale Romanum (1835)',IR,ML,1835),
+('missaleromanumes00cath','Missale Romanum (1772)',IR,ML,1772),
+('missaleromanumex00cath_0','Missale Romanum (1736)',IR,ML,1736),
+('missaleromanumex00cath','Missale Romanum (1690)',IR,ML,1690),
+('bub_gb_adC-aRGza70C','Missale Romanum de São Pio V (1570)',IR,ML,1570),
+('ritualeromanum00cath','Rituale Romanum (1903)',IR,ML,1903),
+('p1breviariumroma00cathuoft','Breviarium Romanum, parte 1 (1888)',IR,ML,1888),
+('p2breviariumroma00cathuoft','Breviarium Romanum, parte 2 (1888)',IR,ML,1888),
+('p3breviariumroma00cathuoft','Breviarium Romanum, parte 3 (1888)',IR,ML,1888),
+('p4breviariumroma00cathuoft','Breviarium Romanum, parte 4 (1888)',IR,ML,1888),
+('methododaliturgi00reis','Método da liturgia bracarense: como celebrar a Missa','António Tomás dos Reis',ML,1837),
+('gri_33125007759364','Catechismus do Concílio de Trento (1905)',IR,'Catequese',1905),
+('bub_gb_0KgukX-y27EC','Catechismus do Concílio de Trento (1855)',IR,'Catequese',1855),
+('compendiodadoutr00bett','Compêndio da doutrina cristã em português e língua brasílica','João Felipe Bettendorff','Catequese',1800),
+('catecismodadoutr00mami','Catecismo da doutrina cristã na língua kiriri','Luís Vincencio Mamiani','Catequese',1698),
+('novena-de-nossa-senhora-do-desterro','Novena de Nossa Senhora do Desterro','Padre Manoel José','Oração',1803),
+('wotb_6743637','Novena de Santa Rita de Cássia (1747)','Autor não indicado','Oração',1747),
+('NovenaDaLaMilagrosaProtectora','Novena de Santa Rita de Cássia (1756)','Autor não indicado','Oração',1756),
+('novaflorestaousy03bernuoft','Nova floresta (tomo 3)','Padre Manuel Bernardes','Espiritualidade',1706),
+('novaflorestaousy04bernuoft','Nova floresta (tomo 4)','Padre Manuel Bernardes','Espiritualidade',1706),
+('novaflorestaousy05bernuoft','Nova floresta (tomo 5)','Padre Manuel Bernardes','Espiritualidade',1706),
+('res-1301-v_0000_capa-lombada_t24-C-R0150','Vida da Rainha Santa Isabel','Frei Francisco Brandão','Vidas de santos',1672),
+('vida-do-patriarcha-sam-bruno-1649','Vida do patriarca São Bruno','Dom Basílio de Faria','Vidas de santos',1649),
+('wotb_8690881','Epítome da vida de Santa Joana, Princesa de Portugal','António da Silveira','Vidas de santos',1755),
+('wotb_6743690','Vida da venerável Madre Rosa Maria Serio','Giuseppe Gentili','Vidas de santos',1762),
+('historiadaporten00coim','Vida de Santa Genoveva de Brabante','Manuel de Coimbra','Vidas de santos',1815),
+('vidadesantasteph00amad','Vida de Santa Stephania','José de Sousa Amado','Vidas de santos',1858),
+('roque_gonzalez','Vida e obras do Padre Roque González','Carlos Teschauer','Vidas de santos',1928),
+('imagemdavirtudee02fran','Imagem da virtude: o noviciado jesuíta de Évora','António Franco','Vida religiosa',1714)]:
+    SCANS.append((i,t,a,tema,ano))
+    if t.startswith(('Missale','Rituale','Breviarium','Catechismus')): LATIM.add(i)
 for i,t,a,tema,ano in SCANS:
     x=S[i]; assert x['pdf'] and x['paginas'] and not x['restrito'],i
-    cat.append({'id':i,'titulo':t,'autor':a,'lingua':'la' if i=='deimitationechri00thom' else 'pt','tema':tema,'ano':ano,'tipo':'scan','pdf':x['pdf'],'mb':round(x['tam']/1e6)})
+    cat.append({'id':i,'titulo':t,'autor':a,'lingua':'la' if i in LATIM else 'pt','tema':tema,'ano':ano,'tipo':'scan','pdf':x['pdf'],'mb':round(x['tam']/1e6)})
 json.dump({'livros':cat},open('assets/dados/biblioteca.json','w'),ensure_ascii=False,separators=(',',':'))
 
 # Textos em latim que o servidor pode traduzir.
