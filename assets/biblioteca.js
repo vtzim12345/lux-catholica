@@ -6,7 +6,7 @@ const ler=(k,p)=>{try{return JSON.parse(localStorage.getItem(k))??p}catch(e){ret
 const LING={pt:'Português',la:'Latim'},TIPO={texto:'Leitor da Lux',scan:'Livro digitalizado'};
 const FONTES=[['lora','Lora','Lora, Georgia, serif'],['cormorant','Cormorant',"'Cormorant Garamond', Garamond, serif"],['inter','Inter','Inter, system-ui, sans-serif'],['georgia','Georgia',"Georgia, 'Times New Roman', serif"],['legivel','Sem serifa ampla','Verdana, Tahoma, sans-serif'],['garamond','EB Garamond',"'EB Garamond', Garamond, serif"],['merriweather','Merriweather','Merriweather, Georgia, serif'],['crimson','Crimson Pro',"'Crimson Pro', Georgia, serif"],['baskerville','Baskerville',"'Libre Baskerville', Georgia, serif"],['atkinson','Alta legibilidade',"'Atkinson Hyperlegible', Verdana, sans-serif"],['gotica','Gótica','UnifrakturMaguntia, serif']];
 const PADRAO={tema:'',fonte:'lora',tam:19,alt:1.7,letra:0,just:false,modo:'folha',papel:'liso',margem:'media',capitular:false};
-const cfg=()=>{const c={...PADRAO,...ler('lux-leitor',{})};if(!c.tema)c.tema=document.documentElement.dataset.tema==='escuro'||matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro';return c};
+const cfg=()=>{const c={...PADRAO,...ler('lux-leitor',{})};if(!c.tema)c.tema=document.documentElement.dataset.theme==='dark'?'escuro':'claro';return c};
 let dados,oficiais,L=null,filtro={q:'',tipo:'',tema:'',lingua:''};
 
 /* ───── catálogo ───── */
@@ -60,7 +60,7 @@ async function baixar(id,btn){
 
 /* ───── leitor ───── */
 const MODOS=[['folha','Uma folha','A folha vira da direita para a esquerda'],['dupla','Livro aberto','Duas páginas, como um livro de papel'],['deslizar','Deslizar','A página corre para o lado'],['cortina','Sobrepor','A nova página cobre a anterior'],['esmaecer','Esmaecer','Troca suave, sem movimento lateral'],['rolagem','Rolagem','Texto corrido, de cima para baixo'],['nenhuma','Sem efeito','Troca imediata']];
-const TEMAS=[['claro','Claro'],['sepia','Sépia'],['pergaminho','Pergaminho'],['oliva','Oliva'],['vinho','Vinho'],['noite','Azul noite'],['escuro','Escuro'],['preto','Preto']];
+const TEMAS=[['site','Cores do site'],['claro','Claro'],['sepia','Sépia'],['pergaminho','Pergaminho'],['oliva','Oliva'],['vinho','Vinho'],['noite','Azul noite'],['escuro','Escuro'],['preto','Preto']];
 const PAPEIS=[['liso','Liso'],['pautado','Pautado'],['moldura','Com moldura'],['envelhecido','Envelhecido']];
 const MARGENS={estreita:'.7rem',media:'clamp(1rem,5vw,2.6rem)',larga:'clamp(1.8rem,9vw,4.5rem)'};
 let fontesWeb=false;
