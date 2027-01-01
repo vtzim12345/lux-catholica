@@ -495,3 +495,17 @@ button.bk-pt:hover{background:color-mix(in srgb,#d9b25f 36%,transparent)}
 .meu-salvo{display:inline-flex;align-items:center;gap:.3rem}.meu-salvo i{display:inline-block;width:1rem;height:1rem;border-radius:50%;border:1px solid var(--line)}
 .bk-leitor[data-tema="site"]{--fundo:var(--bg);--papel:var(--card);--tinta:var(--ink);--borda:var(--line)}
 .bk-ajustes i[data-tema="site"]{background:linear-gradient(135deg,var(--card) 50%,var(--ter) 50%)}
+
+/* Lux AI: histórico */
+.lc-h #lx-h[aria-pressed="true"]{background:var(--beige);border-color:var(--ter)}
+#lx-f[hidden]{display:none}
+.lc-hist h2{font-size:1.15rem;margin:.2rem 0 .7rem}
+.lc-hist input{width:100%;min-height:44px;padding:.5rem .9rem;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.lc-hist ul{list-style:none;padding:0;margin:.7rem 0;display:flex;flex-direction:column;gap:.5rem}
+.lc-hist li{display:flex;gap:.4rem}.lc-hist li[hidden]{display:none}
+.lc-hist li button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font:inherit;cursor:pointer}
+.lc-hist li button:first-child{flex:1;min-width:0;display:flex;flex-direction:column;text-align:left;padding:.65rem .85rem;overflow-wrap:anywhere}
+.lc-hist li button:first-child[aria-current]{border-color:var(--ter);background:var(--beige)}
+.lc-hist li button:last-child{flex:none;width:44px}
+.lc-hist small{color:var(--mut)}
+@media (max-width:420px){.lc-h{gap:.4rem;padding:.6rem}.lc-h>.lc-av{display:none}.lc-h small{display:none}.lc-h b{white-space:nowrap}}
