@@ -16,7 +16,7 @@ function cartao(b){
   const acoes=b.tipo==='texto'
     ?`<button class="btn" data-ler="${esc(b.id)}">${prog?'Continuar':'Ler'}</button><button class="btn2" data-baixar="${esc(b.id)}">Baixar</button>`
     :`<button class="btn" data-folhear="${esc(b.id)}">Folhear</button><a class="btn2" href="https://archive.org/download/${esc(b.id)}/${encodeURIComponent(b.pdf)}" target="_blank" rel="noopener">Baixar PDF · ${b.mb} MB</a>`;
-  return `<article class="card bk">${capa(b)}<div class="bk-inf"><p class="bk-meta">${esc(b.tema)} · ${LING[b.lingua]}${b.ano?' · '+b.ano:''}</p><h3 aria-level="3">${esc(b.titulo)}</h3><p>${esc(b.autor)}</p><p class="bk-desc">${b.tipo==='texto'?esc(b.desc)+' Cerca de '+b.paginas+' páginas.':'Páginas do exemplar antigo, na grafia original.'}</p><div class="bk-ac">${acoes}</div></div></article>`;
+  return `<article class="card bk">${capa(b)}<div class="bk-inf"><p class="bk-meta">${esc(b.tema)}${b.ano?' · '+b.ano:''}</p><div class="bk-idiomas"><span class="bk-idi" title="Idioma original"><i aria-hidden="true">📜</i> Original: ${LING[b.lingua]}</span>${b.lingua==='la'&&b.tipo==='texto'?`<button type="button" class="bk-idi bk-pt" data-ler="${esc(b.id)}" data-pt title="Ler em português (tradução automática por IA)"><i aria-hidden="true">🌐</i> Tradução PT-BR</button>`:''}</div><h3 aria-level="3">${esc(b.titulo)}</h3><p>${esc(b.autor)}</p><p class="bk-desc">${b.tipo==='texto'?esc(b.desc)+' Cerca de '+b.paginas+' páginas.':'Páginas do exemplar antigo, na grafia original.'}</p><div class="bk-ac">${acoes}</div></div></article>`;
 }
 const oficial=d=>`<a class="card bk-of" href="${esc(d.sourceUrl)}" target="_blank" rel="noopener"><h3 aria-level="3">${esc(d.title)}</h3><p>${esc(d.author||'')}</p><span>Abrir no site oficial ↗</span></a>`;
 function lista(){
@@ -78,10 +78,11 @@ function folhear(id){
   const el=moldura(b.titulo,`<div class="bk-topo"><button data-fechar>× Fechar</button><b>${esc(b.titulo)}</b><a href="https://archive.org/details/${esc(id)}" target="_blank" rel="noopener">Archive.org ↗</a></div><iframe class="bk-scan" title="${esc(b.titulo)}" src="https://archive.org/embed/${esc(id)}" allowfullscreen></iframe>`);
   el.dataset.tema=cfg().tema;
 }
-async function abrir(id){
+async function abrir(id,pt){
   if(id.startsWith('bib-')){window.LCBiblia?.(+id.slice(4));return}
   if(!dados.livros.some(b=>b.id===id&&b.tipo==='texto'))return;
   let x;try{x=await livro(id)}catch(e){alert('Não foi possível abrir o livro. Verifique a conexão.');return}
+  if(pt)gravar('lux-lingua-'+id,'pt');
   montarLeitor(x.b,x.c,ler('lux-livro-'+id,{c:0,f:0}));
 }
 /* Serve para os livros da biblioteca e para os livros da Bíblia (montados na hora). */
@@ -92,7 +93,7 @@ function montarLeitor(b,c,pos){
   <div class="bk-rodape"><div class="bk-linha"><div class="bk-trilho" aria-hidden="true"><i></i></div><input type="range" min="0" max="1000" step="1" aria-label="Linha do tempo da leitura"><output hidden></output></div>
   <div class="bk-pe"><button data-ant aria-label="Página anterior">‹</button><span role="status"></span><button data-seg aria-label="Próxima página">›</button></div></div>`);
   const tam=c.map(k=>k.b.reduce((a,x)=>a+x[1].length,0)),total=tam.reduce((a,x)=>a+x,0),antes=tam.map((_,i)=>tam.slice(0,i).reduce((a,x)=>a+x,0));
-  Object.assign(L,{id,b,c,cap:Math.min(pos.c,c.length-1),pag:0,n:1,tam,total,antes,viradas:0,trad:false,textos:ler('lux-trad-'+id+'-'+b.v,{})});
+  Object.assign(L,{id,b,c,cap:Math.min(pos.c,c.length-1),pag:0,n:1,tam,total,antes,viradas:0,trad:b.lingua==='la'&&b.biblia===undefined&&ler('lux-lingua-'+id,'')==='pt',textos:ler('lux-trad-'+id+'-'+b.v,{})});
   el.classList.toggle('bk-biblia',b.biblia!==undefined);
   const $e=s=>el.querySelector(s);
   $e('.bk-trilho').insertAdjacentHTML('beforeend',c.length>1?antes.slice(1).map(a=>`<b style="left:${a/total*100}%"></b>`).join(''):'');
@@ -100,7 +101,7 @@ function montarLeitor(b,c,pos){
   $e('[data-ant]').onclick=()=>virar(-1);$e('[data-seg]').onclick=()=>virar(1);
   $e('[data-aa]').onclick=e=>{const a=$e('.bk-ajustes');a.hidden=!a.hidden;e.currentTarget.setAttribute('aria-expanded',!a.hidden)};
   $e('[data-fim]').onclick=()=>quadroFim(false);
-  if($e('[data-trad]'))$e('[data-trad]').onclick=alternarTraducao;
+  if($e('[data-trad]')){$e('[data-trad]').onclick=()=>traduzirLivro(!L.trad);$e('[data-trad]').setAttribute('aria-pressed',L.trad)}
   const faixa=$e('input[type=range]'),balao=$e('output');
   const onde=v=>{const alvo=v/1000*total;let i=c.length-1;while(i>0&&antes[i]>alvo)i--;return [i,Math.min(.999,Math.max(0,(alvo-antes[i])/(tam[i]||1)))]};
   faixa.oninput=()=>{const [i]=onde(+faixa.value);balao.hidden=false;balao.textContent=`${Math.round(faixa.value/10)}% · ${c[i].t}`;$e('.bk-trilho i').style.width=faixa.value/10+'%'};
@@ -122,7 +123,8 @@ function ajustes(){
   const a=L.el.querySelector('.bk-ajustes'),c=cfg();
   const bt=(k,v,t,extra='')=>`<button data-k="${k}" data-v="${v}" aria-pressed="${String(c[k])===String(v)}"${extra}>${t}</button>`;
   const grupo=(t,h,cl='')=>`<fieldset class="${cl}"><legend>${t}</legend>${h}</fieldset>`;
-  a.innerHTML=grupo('Modo de passar a página',MODOS.map(m=>bt('modo',m[0],`<b>${m[1]}</b><span>${m[2]}</span>`)).join(''),'bk-lista')
+  a.innerHTML=(L.b.lingua==='la'&&L.b.biblia===undefined?grupo('Idioma do livro',`<button data-idioma="" aria-pressed="${!L.trad}"><i aria-hidden="true">📜</i> Latim (original)</button><button data-idioma="pt" aria-pressed="${L.trad}"><i aria-hidden="true">🌐</i> Português (tradução)</button><p class="mini">A tradução é feita por IA, trecho a trecho. Pode conter erros e não passou por revisão da Igreja.</p>`):'')
+  +grupo('Modo de passar a página',MODOS.map(m=>bt('modo',m[0],`<b>${m[1]}</b><span>${m[2]}</span>`)).join(''),'bk-lista')
   +(c.modo==='dupla'&&innerWidth<700?'<p class="mini">Nesta tela estreita aparece uma página por vez. Vire o aparelho para ver as duas.</p>':'')
   +grupo('Tema',TEMAS.map(t=>bt('tema',t[0],`<i data-tema="${t[0]}"></i>${t[1]}`)).join(''))
   +grupo('Papel',PAPEIS.map(t=>bt('papel',t[0],t[1])).join(''))
@@ -133,6 +135,7 @@ function ajustes(){
   +grupo('Espaço entre linhas',bt('alt',1.45,'Justo')+bt('alt',1.7,'Normal')+bt('alt',2.05,'Amplo'))
   +grupo('Espaço entre letras',bt('letra',0,'Normal')+bt('letra',0.03,'Amplo')+bt('letra',0.07,'Maior'))
   +grupo('Alinhamento',bt('just',false,'À esquerda')+bt('just',true,'Justificado'));
+  a.querySelectorAll('button[data-idioma]').forEach(bt=>bt.onclick=()=>{const v=bt.dataset.idioma,topo=a.scrollTop;traduzirLivro(v==='pt');a.scrollTop=topo;a.querySelector(`[data-idioma="${v}"]`).focus({preventScroll:true})});
   a.querySelectorAll('button[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=b.dataset.v,n={...cfg(),[k]:['tam','alt','letra'].includes(k)?+v:['just','capitular'].includes(k)?v==='true':v};
     const f=L.n>1?L.pag/L.n:0,topo=a.scrollTop;gravar('lux-leitor',n);ajustes();a.scrollTop=topo;a.querySelector(`[data-k="${k}"][data-v="${v}"]`)?.focus({preventScroll:true});aplicar();medir(f)});
 }
@@ -224,8 +227,9 @@ function virar(d){
 }
 
 /* ───── tradução do latim ───── */
-function alternarTraducao(e){
-  L.trad=!L.trad;e.currentTarget.setAttribute('aria-pressed',L.trad);const f=L.n>1?L.pag/L.n:0;L.falhou=false;aviso('');pintar();medir(f);
+function traduzirLivro(sim){
+  const f=L.n>1?L.pag/L.n:0;L.trad=sim;L.falhou=false;gravar('lux-lingua-'+L.id,sim?'pt':'');
+  L.el.querySelector('[data-trad]').setAttribute('aria-pressed',sim);aviso('');pintar();medir(f);ajustes();
 }
 function aviso(t){const a=L.el.querySelector('.bk-aviso');a.hidden=!t;a.textContent=t}
 /* Primeiro elemento que aparece na página: serve de âncora quando o texto muda de tamanho. */
@@ -293,7 +297,7 @@ function tecla(e){
   if(!L.c||L.el.querySelector('.bk-fim')||/SELECT|INPUT|TEXTAREA/.test(e.target.tagName))return;
   if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();virar(1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();virar(-1)}
 }
-document.addEventListener('click',e=>{const a=e.target.closest('[data-ler]');if(a){abrir(a.dataset.ler);return}const f=e.target.closest('[data-folhear]');if(f){folhear(f.dataset.folhear);return}const d=e.target.closest('[data-baixar]');if(d)baixar(d.dataset.baixar,d)});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-ler]');if(a){abrir(a.dataset.ler,a.dataset.pt!==undefined);return}const f=e.target.closest('[data-folhear]');if(f){folhear(f.dataset.folhear);return}const d=e.target.closest('[data-baixar]');if(d)baixar(d.dataset.baixar,d)});
 addEventListener('popstate',remover);
 window.LCB=catalogo;
 catalogo.ler=montarLeitor;

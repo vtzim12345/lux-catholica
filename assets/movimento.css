@@ -414,3 +414,11 @@ body.bk-aberto{overflow:hidden}
 .bk-marca b{width:100%;text-align:center}
 .bk-marca button{min-height:38px;min-width:38px;padding:.3rem .8rem;border-radius:99px;border:1px solid #f6ecda55;background:transparent;color:inherit;cursor:pointer;font:inherit}
 .bk-marca button[class^=g-]{color:#1d160f}
+
+/* idioma do livro */
+.bk-idiomas{display:flex;flex-wrap:wrap;gap:.4rem;margin:.1rem 0 .45rem}
+.bk-idi{display:inline-flex;align-items:center;gap:.3rem;padding:.22rem .65rem;border-radius:99px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);background:transparent;color:inherit;font:500 .75rem Inter,sans-serif;line-height:1.3}
+.bk-idi i,.bk-ajustes button i{font-style:normal}
+button.bk-pt{cursor:pointer;min-height:32px;border-color:#b8912f;background:color-mix(in srgb,#d9b25f 20%,transparent)}
+button.bk-pt:hover{background:color-mix(in srgb,#d9b25f 36%,transparent)}
+.bk-ajustes fieldset>p.mini{flex-basis:100%;width:100%;margin:.3rem 0 0}
