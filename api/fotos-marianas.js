@@ -13,7 +13,7 @@ const AP = {
   'Nossa Senhora do Coração de Ouro': ['Our Lady of Beauraing', 'Sanctuaire de Beauraing', /beauraing/i],
   'Nossa Senhora dos Pobres': ['Our Lady of Banneux', 'Banneux sanctuaire Notre-Dame', /banneux/i],
   'Nossa Senhora de Akita': ['Our Lady of Akita', 'Seitai Hoshikai Akita Our Lady', /akita|seitai|yuzawadai/i],
-  'Nossa Senhora de Kibeho': ['Our Lady of Kibeho', 'Kibeho sanctuary', /kibeho/i]
+  'Nossa Senhora de Kibeho': ['Our Lady of Kibeho', 'Kibeho', /kibeho|nyaruguru/i]
 };
 const FORA = /\b(map|carte|locator|icon|logo|flag|coat of arms|blason|signature|symbol|wiki\w*|commons|ambox|question|edit|portal|disambig|plan)\b|\.svg$/i;
 const LIVRE = /^(public domain|pd|cc0|cc[ -]by([ -]sa)?[ -]?\d)/i;
@@ -22,7 +22,7 @@ const semTags = s => String(s || '').replace(/<[^>]*>/g, ' ').replace(/&amp;/g, 
 function filtrar(paginas, tema) {
   return paginas.flatMap(p => {
     const i = p.imageinfo?.[0];
-    if (!i || !/^image\/(jpeg|png)$/.test(i.mime) || i.width < 500 || i.height < 350) return [];
+    if (!i || !/^image\/(jpeg|png)$/.test(i.mime) || i.width < 400 || i.height < 300) return [];
     const nome = p.title.replace(/^[^:]+:/, '').replace(/_/g, ' '), m = i.extmetadata || {}, lic = semTags(m.LicenseShortName?.value);
     if (!tema.test(nome) || FORA.test(nome) || !LIVRE.test(lic) || /\bN[CD]\b/i.test(lic)) return [];
     if (!/^https:\/\/upload\.wikimedia\.org\//.test(i.thumburl || '') || !/^https:\/\/commons\.wikimedia\.org\//.test(i.descriptionurl || '')) return [];
