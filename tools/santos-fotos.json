@@ -196,5 +196,47 @@
     "autor": "Pietro da Cortona",
     "lic": "Public domain",
     "url": "https://commons.wikimedia.org/wiki/File:Pietro_da_Cortona_-_Saint_Constantia%27s_Vision_before_the_Tomb_of_Saints_Agnes_and_Emerentiana_-_Google_Art_Project.jpg"
+  },
+  "Torcato Félix (bispo)": {
+    "src": "/assets/img/santos/torcato-felix.webp",
+    "autor": "Autor desconhecido",
+    "lic": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Museu_Alberto_Sampaio-S%C3%A3o_Torcato.jpg",
+    "nota": "Pintura histórica de São Torcato."
+  },
+  "Bernardo Due Van Vu": {
+    "src": "/assets/img/santos/bernardo-due.webp",
+    "autor": "Greenknight dv",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Quan_Phuong,_Sts._Joseph_Hien_and_Bernard_Due.JPG",
+    "nota": "Estátuas de José Hien e Bernardo Vũ Văn Duệ."
+  },
+  "Pedro Sukeyiro": {
+    "src": "/assets/img/santos/pedro-sukeyiro.webp",
+    "autor": "Mestre japonês anônimo",
+    "lic": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Martyrdom-of-Paul-Miki-and-Companions-in-Nagasaki-(made-c1635).png",
+    "nota": "Cena coletiva dos 26 mártires do Japão."
+  },
+  "Santos Proto e Jacinto": {
+    "src": "/assets/img/santos/proto-e-jacinto.webp",
+    "autor": "Francesco Bini",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Lorenzo_ghiberti,_urna_dei_ss._proto,_giacinto_e_nemesio,_1426-28,_01.jpg",
+    "nota": "Relicário de Proto, Jacinto e Nemésio, de Lorenzo Ghiberti."
+  },
+  "São Geraldo de Potenza": {
+    "src": "/assets/img/santos/geraldo-potenza.webp",
+    "autor": "IlSistemone",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:SanGerardoPotenza2.jpg",
+    "nota": "Detalhe do relevo de São Geraldo na porta da catedral de Potenza."
+  },
+  "Simeão de Mântua": {
+    "src": "/assets/img/santos/simeao-mantua.webp",
+    "autor": "Bartolomeo Spani / National Gallery of Art",
+    "lic": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Bartolomeo_Spani,_Saint_Simeon_of_Polirone_in_Jerusalem,_Exorcising_Demons_from_Men_Possessed,_model_probably_c._1516;_cast_perhaps_later_(possibly_19th_century),_NGA_130750.jpg",
+    "nota": "Relevo de bronze com uma cena da vida de São Simeão."
   }
 }
