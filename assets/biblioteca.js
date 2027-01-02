@@ -65,7 +65,7 @@ const PAPEIS=[['liso','Liso'],['pautado','Pautado'],['moldura','Com moldura'],['
 const MARGENS={estreita:'.7rem',media:'clamp(1rem,5vw,2.6rem)',larga:'clamp(1.8rem,9vw,4.5rem)'};
 let fontesWeb=false;
 function carregarFontes(){if(fontesWeb)return;fontesWeb=true;const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=EB+Garamond&family=Merriweather&family=Crimson+Pro&family=Libre+Baskerville&family=Atkinson+Hyperlegible&family=UnifrakturMaguntia&display=swap';l.onload=()=>document.fonts?.ready.then(refazer);document.head.append(l)}
-function remover(){if(!L)return;const {el,volta,b,cap}=L;L=null;el.remove();document.body.classList.remove('bk-aberto');removeEventListener('resize',refazer);document.removeEventListener('keydown',tecla);if(volta?.isConnected)volta.focus();b?.aoFechar?.(cap)}
+function remover(){if(!L)return;window.LCVoz?.parar();const {el,volta,b,cap}=L;L=null;el.remove();document.body.classList.remove('bk-aberto');removeEventListener('resize',refazer);document.removeEventListener('keydown',tecla);if(volta?.isConnected)volta.focus();b?.aoFechar?.(cap)}
 /* Ao fechar depois de ler, pergunta se a pessoa quer guardar a leitura. */
 function fechar(){if(L?.c&&L.viradas>=2&&!L.perguntou){quadroFim(true);return}remover()}
 function moldura(titulo,miolo){
@@ -88,7 +88,7 @@ async function abrir(id,pt){
 /* Serve para os livros da biblioteca e para os livros da Bíblia (montados na hora). */
 function montarLeitor(b,c,pos){
   const id=b.id;carregarFontes();
-  const el=moldura(b.titulo,`<div class="bk-topo"><button data-fechar>× Fechar</button><select aria-label="Capítulo">${c.map((k,i)=>`<option value="${i}">${esc(k.t)}</option>`).join('')}</select>${b.lingua==='la'?'<button data-trad aria-pressed="false" title="Traduzir para português">PT</button>':''}<button data-fim title="Guardar a leitura" aria-label="Guardar a leitura">✓</button><button data-aa aria-expanded="false" aria-label="Ajustes">Aa</button></div>
+  const el=moldura(b.titulo,`<div class="bk-topo"><button data-fechar>× Fechar</button><select aria-label="Capítulo">${c.map((k,i)=>`<option value="${i}">${esc(k.t)}</option>`).join('')}</select>${b.lingua==='la'?'<button data-trad aria-pressed="false" title="Traduzir para português">PT</button>':''}<button data-ouvir title="Escutar a leitura" aria-label="Escutar a leitura">🎧</button><button data-fim title="Guardar a leitura" aria-label="Guardar a leitura">✓</button><button data-aa aria-expanded="false" aria-label="Ajustes">Aa</button></div>
   <div class="bk-ajustes" hidden></div><div class="bk-aviso" role="status" hidden></div><div class="bk-mesa"><div class="bk-folha"><div class="bk-caixa"><div class="bk-fluxo"></div></div></div></div>
   <div class="bk-rodape"><div class="bk-linha"><div class="bk-trilho" aria-hidden="true"><i></i></div><input type="range" min="0" max="1000" step="1" aria-label="Linha do tempo da leitura"><output hidden></output></div>
   <div class="bk-pe"><button data-ant aria-label="Página anterior">‹</button><span role="status"></span><button data-seg aria-label="Próxima página">›</button></div></div>`);
@@ -97,7 +97,9 @@ function montarLeitor(b,c,pos){
   el.classList.toggle('bk-biblia',b.biblia!==undefined);
   const $e=s=>el.querySelector(s);
   $e('.bk-trilho').insertAdjacentHTML('beforeend',c.length>1?antes.slice(1).map(a=>`<b style="left:${a/total*100}%"></b>`).join(''):'');
-  $e('select').onchange=e=>capitulo(+e.target.value,0);
+  $e('select').onchange=e=>{capitulo(+e.target.value,0);window.LCVoz?.reiniciar('inicio')};
+  $e('[data-ouvir]').onclick=()=>window.LCVoz?.abrir(adaptadorVoz());
+  if(!window.LCVoz)$e('[data-ouvir]').hidden=true;
   $e('[data-ant]').onclick=()=>virar(-1);$e('[data-seg]').onclick=()=>virar(1);
   $e('[data-aa]').onclick=e=>{const a=$e('.bk-ajustes');a.hidden=!a.hidden;e.currentTarget.setAttribute('aria-expanded',!a.hidden)};
   $e('[data-fim]').onclick=()=>quadroFim(false);
@@ -105,7 +107,7 @@ function montarLeitor(b,c,pos){
   const faixa=$e('input[type=range]'),balao=$e('output');
   const onde=v=>{const alvo=v/1000*total;let i=c.length-1;while(i>0&&antes[i]>alvo)i--;return [i,Math.min(.999,Math.max(0,(alvo-antes[i])/(tam[i]||1)))]};
   faixa.oninput=()=>{const [i]=onde(+faixa.value);balao.hidden=false;balao.textContent=`${Math.round(faixa.value/10)}% · ${c[i].t}`;$e('.bk-trilho i').style.width=faixa.value/10+'%'};
-  faixa.onchange=()=>{balao.hidden=true;const [i,f]=onde(+faixa.value);capitulo(i,f)};
+  faixa.onchange=()=>{balao.hidden=true;const [i,f]=onde(+faixa.value);capitulo(i,f);window.LCVoz?.reiniciar(null)};
   $e('.bk-caixa').addEventListener('scroll',()=>{if(cfg().modo!=='rolagem')return;clearTimeout(L?.rt);if(L)L.rt=setTimeout(()=>{if(!L?.c)return;const x=$e('.bk-caixa');L.pag=Math.min(L.n-1,Math.round(x.scrollTop/(x.clientHeight*.9)));indicar()},120)},{passive:true});
   const mesa=$e('.bk-mesa');let x0=null,y0=0;
   mesa.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY});
@@ -123,7 +125,8 @@ function ajustes(){
   const a=L.el.querySelector('.bk-ajustes'),c=cfg();
   const bt=(k,v,t,extra='')=>`<button data-k="${k}" data-v="${v}" aria-pressed="${String(c[k])===String(v)}"${extra}>${t}</button>`;
   const grupo=(t,h,cl='')=>`<fieldset class="${cl}"><legend>${t}</legend>${h}</fieldset>`;
-  a.innerHTML=(L.b.lingua==='la'&&L.b.biblia===undefined?grupo('Idioma do livro',`<button data-idioma="" aria-pressed="${!L.trad}"><i aria-hidden="true">📜</i> Latim (original)</button><button data-idioma="pt" aria-pressed="${L.trad}"><i aria-hidden="true">🌐</i> Português (tradução)</button><p class="mini">A tradução é feita por IA, trecho a trecho. Pode conter erros e não passou por revisão da Igreja.</p>`):'')
+  const voz=window.LCVoz?adaptadorVoz():null;
+  a.innerHTML=(voz?window.LCVoz.ajustes(voz):'')+(L.b.lingua==='la'&&L.b.biblia===undefined?grupo('Idioma do livro',`<button data-idioma="" aria-pressed="${!L.trad}"><i aria-hidden="true">📜</i> Latim (original)</button><button data-idioma="pt" aria-pressed="${L.trad}"><i aria-hidden="true">🌐</i> Português (tradução)</button><p class="mini">A tradução é feita por IA, trecho a trecho. Pode conter erros e não passou por revisão da Igreja.</p>`):'')
   +grupo('Modo de passar a página',MODOS.map(m=>bt('modo',m[0],`<b>${m[1]}</b><span>${m[2]}</span>`)).join(''),'bk-lista')
   +(c.modo==='dupla'&&innerWidth<700?'<p class="mini">Nesta tela estreita aparece uma página por vez. Vire o aparelho para ver as duas.</p>':'')
   +grupo('Tema',TEMAS.map(t=>bt('tema',t[0],`<i data-tema="${t[0]}"></i>${t[1]}`)).join(''))
@@ -135,6 +138,7 @@ function ajustes(){
   +grupo('Espaço entre linhas',bt('alt',1.45,'Justo')+bt('alt',1.7,'Normal')+bt('alt',2.05,'Amplo'))
   +grupo('Espaço entre letras',bt('letra',0,'Normal')+bt('letra',0.03,'Amplo')+bt('letra',0.07,'Maior'))
   +grupo('Alinhamento',bt('just',false,'À esquerda')+bt('just',true,'Justificado'));
+  if(voz)window.LCVoz.ligar(a,voz);
   a.querySelectorAll('button[data-idioma]').forEach(bt=>bt.onclick=()=>{const v=bt.dataset.idioma,topo=a.scrollTop;traduzirLivro(v==='pt');a.scrollTop=topo;a.querySelector(`[data-idioma="${v}"]`).focus({preventScroll:true})});
   a.querySelectorAll('button[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=b.dataset.v,n={...cfg(),[k]:['tam','alt','letra'].includes(k)?+v:['just','capitular'].includes(k)?v==='true':v};
     const f=L.n>1?L.pag/L.n:0,topo=a.scrollTop;gravar('lux-leitor',n);ajustes();a.scrollTop=topo;a.querySelector(`[data-k="${k}"][data-v="${v}"]`)?.focus({preventScroll:true});aplicar();medir(f)});
@@ -226,10 +230,35 @@ function virar(d){
     else{const nova=copia();antiga.classList.add('bk-baixo');por(antiga,nova);some(nova.animate([...quadros].reverse().map(q=>({...q,offset:1-q.offset})),op),nova,antiga)}}
 }
 
+/* ───── o que o narrador precisa saber do leitor ───── */
+function adaptadorVoz(){
+  const eu=L,folha='.bk-mesa>.bk-folha:not(.bk-giro) .bk-fluxo',caixa=()=>L.el.querySelector('.bk-caixa');
+  const painel=abre=>{const a=L.el.querySelector('.bk-ajustes');if(a.hidden===abre)L.el.querySelector('[data-aa]').click()};
+  return {raiz:eu.el,ler,gravar,vivo:()=>L===eu,capitulo:()=>L.cap,lingua:()=>L.trad?'pt':L.b.lingua||'pt',
+    itens(){const conta={};return [...L.el.querySelectorAll(folha+'>[data-q]')].map(el=>{const q=+el.dataset.q,t=el.cloneNode(true);t.querySelectorAll('sup,.bk-la').forEach(x=>x.remove());
+      const tit=/^H\d$/.test(el.tagName),k=(tit?'t':'')+q;conta[k]=(conta[k]||0)+1;return {el,q:k,ord:conta[k]-1,texto:t.textContent,titulo:tit,pendente:el.classList.contains('bk-pend')}})},
+    visivel(el){const r=caixa().getBoundingClientRect();return [...el.getClientRects()].some(x=>x.right>r.left+2&&x.left<r.right-2&&x.bottom>r.top+2&&x.top<r.bottom-2)},
+    /* Leva a página até o ponto que está sendo lido (frac vai de 0 a 1 dentro do trecho). */
+    seguir(els,frac){
+      if(!els.length||L.el.querySelector('.bk-fim')||!L.el.querySelector('.bk-ajustes').hidden)return;
+      const pedacos=els.flatMap(e=>[...e.getClientRects()]),soma=pedacos.reduce((a,x)=>a+x.height,0);if(!soma)return;
+      let falta=Math.min(.99,Math.max(0,frac))*soma,p=pedacos[0];for(p of pedacos){if(falta<=p.height)break;falta-=p.height}
+      const base=L.el.querySelector(folha).getBoundingClientRect(),c=caixa();
+      const rola=cfg().modo==='rolagem';
+      const alvo=rola?Math.round((p.top-base.top+falta)/(c.clientHeight*.9)-.4):Math.floor(Math.round((p.left-base.left)/L.col)/L.per);
+      const pag=Math.max(0,Math.min(L.n-1,alvo));
+      if(pag===L.pag)return;
+      if(pag===L.pag+1)virar(1);else{L.pag=pag;mostrar()}
+    },
+    proximoCapitulo(){if(L.cap>=L.c.length-1)return false;capitulo(L.cap+1,0);return true},
+    mudouAltura:refazer,abrirAjustes:()=>painel(true),fecharAjustes:()=>painel(false),
+    refazerAjustes(){const a=L.el.querySelector('.bk-ajustes'),t=a.scrollTop;ajustes();a.scrollTop=t}};
+}
+
 /* ───── tradução do latim ───── */
 function traduzirLivro(sim){
   const f=L.n>1?L.pag/L.n:0;L.trad=sim;L.falhou=false;gravar('lux-lingua-'+L.id,sim?'pt':'');
-  L.el.querySelector('[data-trad]').setAttribute('aria-pressed',sim);aviso('');pintar();medir(f);ajustes();
+  L.el.querySelector('[data-trad]').setAttribute('aria-pressed',sim);aviso('');pintar();medir(f);ajustes();window.LCVoz?.reiniciar(null);
 }
 function aviso(t){const a=L.el.querySelector('.bk-aviso');a.hidden=!t;a.textContent=t}
 /* Primeiro elemento que aparece na página: serve de âncora quando o texto muda de tamanho. */
