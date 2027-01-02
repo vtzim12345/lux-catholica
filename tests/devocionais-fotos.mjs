@@ -25,6 +25,7 @@ for(const [grupo,nomes] of [
   assert.deepEqual(Object.keys(fotos[grupo]).sort(),nomes.sort());
   for(const [nome,f] of Object.entries(fotos[grupo])){
     assert.ok(f.autor&&f.lic&&f.leg&&f.url.startsWith('https://commons.wikimedia.org/'),nome);
+    if(f.pendente)assert.match(f.leg,/referência/i,'Arte ilustrativa sem identificação: '+nome);
     const bytes=fs.readFileSync(path.join(root,f.src.slice(1)));
     assert.equal(bytes.toString('ascii',0,4),'RIFF',nome);
     assert.equal(bytes.toString('ascii',8,12),'WEBP',nome);

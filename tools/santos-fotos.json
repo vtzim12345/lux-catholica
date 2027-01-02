@@ -247,67 +247,67 @@
     "nota": "Fotografia da pintura na igreja de Santa Maria Nascente, Paderno Dugnano."
   },
   "Ardo Esmaragdo": {
-    "src": "/assets/img/santos/ardo-esmaragdo-referencia.webp",
-    "autor": "Michel Germain / Achille Peigné-Delacourt",
-    "lic": "Public domain",
-    "url": "https://commons.wikimedia.org/wiki/File:Abbaye_Saint-Sauveur_d%27Aniane_dans_Monasticon_Gallicanum.jpg",
-    "nota": "Abadia de Aniane, ligada à vida de Ardo.",
-    "tipo": "contexto",
-    "alteracoes": "Redimensionada e convertida para WebP."
+    "src": "/assets/img/acervo/todos-os-santos.webp",
+    "autor": "Fra Angelico",
+    "lic": "Domínio público",
+    "url": "https://commons.wikimedia.org/wiki/File:Schottm%C3%BCller_-_Angelico_-_Pala_di_Fiesole_predella_-_NG.jpg",
+    "tipo": "arte-ilustrativa",
+    "pendente": true,
+    "nota": "Pintura coletiva de referência, sem retrato individual desta ficha. Representação específica pendente."
   },
   "Aurélio e Natália": {
-    "src": "/assets/img/santos/aurelio-e-natalia-referencia.webp",
-    "autor": "José Luis Filpo Cabana",
-    "lic": "CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Portada_de_la_Bas%C3%ADlica_de_San_Pedro_(C%C3%B3rdoba).jpg",
-    "nota": "Basílica de São Pedro, em Córdoba, ligada à memória dos mártires locais.",
-    "tipo": "contexto",
-    "alteracoes": "Redimensionada e convertida para WebP."
+    "src": "/assets/img/acervo/martires.webp",
+    "autor": "Jean-Léon Gérôme",
+    "lic": "Domínio público",
+    "url": "https://commons.wikimedia.org/wiki/File:Jean-L%C3%A9on_G%C3%A9r%C3%B4me_-_The_Christian_Martyrs%27_Last_Prayer_-_Walters_37113.jpg",
+    "tipo": "arte-ilustrativa",
+    "pendente": true,
+    "nota": "Pintura coletiva de referência, sem retrato individual desta ficha. Representação específica pendente."
   },
   "Bento Biscop": {
-    "src": "/assets/img/santos/bento-biscop-referencia.webp",
-    "autor": "Mark Smiles",
-    "lic": "CC BY-SA 2.0",
-    "url": "https://commons.wikimedia.org/wiki/File:St_Pauls_Monastery_Jarrow.jpg",
-    "nota": "Mosteiro de Jarrow, fundado por Bento Biscop e Ceolfrido.",
-    "tipo": "contexto",
-    "alteracoes": "Redimensionada e convertida para WebP."
+    "src": "/assets/img/acervo/todos-os-santos.webp",
+    "autor": "Fra Angelico",
+    "lic": "Domínio público",
+    "url": "https://commons.wikimedia.org/wiki/File:Schottm%C3%BCller_-_Angelico_-_Pala_di_Fiesole_predella_-_NG.jpg",
+    "tipo": "arte-ilustrativa",
+    "pendente": true,
+    "nota": "Pintura coletiva de referência, sem retrato individual desta ficha. Representação específica pendente."
   },
   "Blatmaco": {
-    "src": "/assets/img/santos/blatmaco-referencia.webp",
-    "autor": "The Banner",
-    "lic": "CC BY-SA 3.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Church_of_Rath_Blaithmaic.jpg",
-    "nota": "Igreja tradicionalmente associada a Blathmac.",
-    "tipo": "contexto",
-    "alteracoes": "Redimensionada e convertida para WebP."
+    "src": "/assets/img/acervo/martires.webp",
+    "autor": "Jean-Léon Gérôme",
+    "lic": "Domínio público",
+    "url": "https://commons.wikimedia.org/wiki/File:Jean-L%C3%A9on_G%C3%A9r%C3%B4me_-_The_Christian_Martyrs%27_Last_Prayer_-_Walters_37113.jpg",
+    "tipo": "arte-ilustrativa",
+    "pendente": true,
+    "nota": "Pintura coletiva de referência, sem retrato individual desta ficha. Representação específica pendente."
   },
   "Derfel Gadarn": {
-    "src": "/assets/img/santos/derfel-gadarn-referencia.webp",
-    "autor": "Llywelyn2000",
-    "lic": "CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Llandderfel_-_Eglwys_Sant_Derfel;_Gwynedd,_Wales_02.jpg",
-    "nota": "Igreja de São Derfel em Llandderfel.",
-    "tipo": "contexto",
-    "alteracoes": "Redimensionada e convertida para WebP."
+    "src": "/assets/img/acervo/todos-os-santos.webp",
+    "autor": "Fra Angelico",
+    "lic": "Domínio público",
+    "url": "https://commons.wikimedia.org/wiki/File:Schottm%C3%BCller_-_Angelico_-_Pala_di_Fiesole_predella_-_NG.jpg",
+    "tipo": "arte-ilustrativa",
+    "pendente": true,
+    "nota": "Pintura coletiva de referência, sem retrato individual desta ficha. Representação específica pendente."
   },
   "Deruviano": {
-    "src": "/assets/img/santos/deruviano-referencia.webp",
-    "autor": "Snapshots Of The Past",
-    "lic": "CC BY-SA 2.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Abbey_Glastonbury_England.jpg",
-    "nota": "Abadia de Glastonbury, associada a Deruviano pela tradição.",
-    "tipo": "contexto",
-    "alteracoes": "Redimensionada e convertida para WebP."
+    "src": "/assets/img/acervo/martires.webp",
+    "autor": "Jean-Léon Gérôme",
+    "lic": "Domínio público",
+    "url": "https://commons.wikimedia.org/wiki/File:Jean-L%C3%A9on_G%C3%A9r%C3%B4me_-_The_Christian_Martyrs%27_Last_Prayer_-_Walters_37113.jpg",
+    "tipo": "arte-ilustrativa",
+    "pendente": true,
+    "nota": "Pintura coletiva de referência, sem retrato individual desta ficha. Representação específica pendente."
   },
   "Difano": {
-    "src": "/assets/img/santos/difano-referencia.webp",
-    "autor": "John Lord",
-    "lic": "CC BY-SA 2.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Church_of_St_Dyfan_%5E_St_Teilo,_Merthyr_Dyfan_-_geograph.org.uk_-_1874300.jpg",
-    "nota": "Igreja de São Dyfan e São Teilo, em Merthyr Dyfan.",
-    "tipo": "contexto",
-    "alteracoes": "Redimensionada e convertida para WebP."
+    "src": "/assets/img/acervo/martires.webp",
+    "autor": "Jean-Léon Gérôme",
+    "lic": "Domínio público",
+    "url": "https://commons.wikimedia.org/wiki/File:Jean-L%C3%A9on_G%C3%A9r%C3%B4me_-_The_Christian_Martyrs%27_Last_Prayer_-_Walters_37113.jpg",
+    "tipo": "arte-ilustrativa",
+    "pendente": true,
+    "nota": "Pintura coletiva de referência, sem retrato individual desta ficha. Representação específica pendente."
   },
   "Dula de Nicomédia": {
     "src": "/assets/img/santos/dula-de-nicomedia-referencia.webp",
@@ -319,31 +319,31 @@
     "alteracoes": "Recortada e redimensionada."
   },
   "Eansvida": {
-    "src": "/assets/img/santos/eansvida-referencia.webp",
-    "autor": "Edgepedia",
-    "lic": "CC BY-SA 3.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Church_of_St_Mary_and_St_Eanswythe,_Folkestone_01.JPG",
-    "nota": "Igreja de Santa Eansvida em Folkestone.",
-    "tipo": "contexto",
-    "alteracoes": "Redimensionada e convertida para WebP."
+    "src": "/assets/img/acervo/todos-os-santos.webp",
+    "autor": "Fra Angelico",
+    "lic": "Domínio público",
+    "url": "https://commons.wikimedia.org/wiki/File:Schottm%C3%BCller_-_Angelico_-_Pala_di_Fiesole_predella_-_NG.jpg",
+    "tipo": "arte-ilustrativa",
+    "pendente": true,
+    "nota": "Pintura coletiva de referência, sem retrato individual desta ficha. Representação específica pendente."
   },
   "Engrácia de Braga": {
-    "src": "/assets/img/santos/engracia-de-braga-referencia.webp",
-    "autor": "Hipersyl",
-    "lic": "CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Carbajales_de_Alba.jpg",
-    "nota": "Carbajales de Alba, local tradicional do martírio.",
-    "tipo": "contexto",
-    "alteracoes": "Redimensionada e convertida para WebP."
+    "src": "/assets/img/acervo/martires.webp",
+    "autor": "Jean-Léon Gérôme",
+    "lic": "Domínio público",
+    "url": "https://commons.wikimedia.org/wiki/File:Jean-L%C3%A9on_G%C3%A9r%C3%B4me_-_The_Christian_Martyrs%27_Last_Prayer_-_Walters_37113.jpg",
+    "tipo": "arte-ilustrativa",
+    "pendente": true,
+    "nota": "Pintura coletiva de referência, sem retrato individual desta ficha. Representação específica pendente."
   },
   "Heda": {
-    "src": "/assets/img/santos/heda-referencia.webp",
-    "autor": "Shlumble",
-    "lic": "CC0",
-    "url": "https://commons.wikimedia.org/wiki/File:Cathedral_of_the_Holy_Trinity,_Winchester,_Hants_(1).jpg",
-    "nota": "Catedral de Winchester, associada à memória de Heda.",
-    "tipo": "contexto",
-    "alteracoes": "Redimensionada e convertida para WebP."
+    "src": "/assets/img/acervo/todos-os-santos.webp",
+    "autor": "Fra Angelico",
+    "lic": "Domínio público",
+    "url": "https://commons.wikimedia.org/wiki/File:Schottm%C3%BCller_-_Angelico_-_Pala_di_Fiesole_predella_-_NG.jpg",
+    "tipo": "arte-ilustrativa",
+    "pendente": true,
+    "nota": "Pintura coletiva de referência, sem retrato individual desta ficha. Representação específica pendente."
   },
   "Jacobo Kyushei Tomonaga": {
     "src": "/assets/img/santos/jacobo-kyushei-tomonaga-referencia.webp",
@@ -355,85 +355,85 @@
     "alteracoes": "Redimensionada e convertida para WebP."
   },
   "Jaime Hilário": {
-    "src": "/assets/img/santos/jaime-hilario-referencia.webp",
-    "autor": "Xavllado",
-    "lic": "CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Esglesia_d%27Enviny.JPG",
-    "nota": "Igreja de Enviny, local de nascimento de Jaime Hilário.",
-    "tipo": "contexto",
-    "alteracoes": "Redimensionada e convertida para WebP."
+    "src": "/assets/img/acervo/martires.webp",
+    "autor": "Jean-Léon Gérôme",
+    "lic": "Domínio público",
+    "url": "https://commons.wikimedia.org/wiki/File:Jean-L%C3%A9on_G%C3%A9r%C3%B4me_-_The_Christian_Martyrs%27_Last_Prayer_-_Walters_37113.jpg",
+    "tipo": "arte-ilustrativa",
+    "pendente": true,
+    "nota": "Pintura coletiva de referência, sem retrato individual desta ficha. Representação específica pendente."
   },
   "José María Díaz Sanjurjo": {
-    "src": "/assets/img/santos/jose-maria-diaz-sanjurjo-referencia.webp",
-    "autor": "Hoangvantoanajc",
-    "lic": "CC BY-SA 3.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Cathedrale_Bui_Chu,_Nam_Dinh.jpg",
-    "nota": "Catedral de Bùi Chu, no território da missão de Díaz Sanjurjo.",
-    "tipo": "contexto",
-    "alteracoes": "Redimensionada e convertida para WebP."
+    "src": "/assets/img/acervo/martires.webp",
+    "autor": "Jean-Léon Gérôme",
+    "lic": "Domínio público",
+    "url": "https://commons.wikimedia.org/wiki/File:Jean-L%C3%A9on_G%C3%A9r%C3%B4me_-_The_Christian_Martyrs%27_Last_Prayer_-_Walters_37113.jpg",
+    "tipo": "arte-ilustrativa",
+    "pendente": true,
+    "nota": "Pintura coletiva de referência, sem retrato individual desta ficha. Representação específica pendente."
   },
   "João Francisco Burté": {
-    "src": "/assets/img/santos/joao-francisco-burte-referencia.webp",
-    "autor": "Parisette",
-    "lic": "CC BY-SA 3.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Escalier_des_martyrs,_%C3%89glise_Saint-Joseph-des-Carmes.jpg",
-    "nota": "Escada dos mártires na igreja dos Carmes, em Paris, local de sua morte.",
-    "tipo": "contexto",
-    "alteracoes": "Redimensionada e convertida para WebP."
+    "src": "/assets/img/acervo/todos-os-santos.webp",
+    "autor": "Fra Angelico",
+    "lic": "Domínio público",
+    "url": "https://commons.wikimedia.org/wiki/File:Schottm%C3%BCller_-_Angelico_-_Pala_di_Fiesole_predella_-_NG.jpg",
+    "tipo": "arte-ilustrativa",
+    "pendente": true,
+    "nota": "Pintura coletiva de referência, sem retrato individual desta ficha. Representação específica pendente."
   },
   "Louis Armand Adam": {
-    "src": "/assets/img/santos/louis-armand-adam-referencia.webp",
-    "autor": "Communication mairie",
-    "lic": "CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Croix_de_galets.jpg",
-    "nota": "Cruz memorial na ilha Madame, em memória dos deportados de Rochefort.",
-    "tipo": "contexto",
-    "alteracoes": "Redimensionada e convertida para WebP."
+    "src": "/assets/img/acervo/martires.webp",
+    "autor": "Jean-Léon Gérôme",
+    "lic": "Domínio público",
+    "url": "https://commons.wikimedia.org/wiki/File:Jean-L%C3%A9on_G%C3%A9r%C3%B4me_-_The_Christian_Martyrs%27_Last_Prayer_-_Walters_37113.jpg",
+    "tipo": "arte-ilustrativa",
+    "pendente": true,
+    "nota": "Pintura coletiva de referência, sem retrato individual desta ficha. Representação específica pendente."
   },
   "Maria Troncatti": {
-    "src": "/assets/img/santos/maria-troncatti-referencia.webp",
-    "autor": "David C. S.",
-    "lic": "CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Iglesia_Mar%C3%ADa_Auxiliadora,_Suc%C3%BAa.jpg",
-    "nota": "Igreja em Sucúa, cidade ligada à missão de Maria Troncatti.",
-    "tipo": "contexto",
-    "alteracoes": "Redimensionada e convertida para WebP."
+    "src": "/assets/img/acervo/todos-os-santos.webp",
+    "autor": "Fra Angelico",
+    "lic": "Domínio público",
+    "url": "https://commons.wikimedia.org/wiki/File:Schottm%C3%BCller_-_Angelico_-_Pala_di_Fiesole_predella_-_NG.jpg",
+    "tipo": "arte-ilustrativa",
+    "pendente": true,
+    "nota": "Pintura coletiva de referência, sem retrato individual desta ficha. Representação específica pendente."
   },
   "Nicolas Savouret": {
-    "src": "/assets/img/santos/nicolas-savouret-referencia.webp",
-    "autor": "The original uploader was Pep.per at French Wikipedia .",
-    "lic": "CC BY-SA 1.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Ile_madame_croix_galets.jpg",
-    "nota": "Memorial da ilha Madame, ligado aos deportados de Rochefort.",
-    "tipo": "contexto",
-    "alteracoes": "Redimensionada e convertida para WebP."
+    "src": "/assets/img/acervo/todos-os-santos.webp",
+    "autor": "Fra Angelico",
+    "lic": "Domínio público",
+    "url": "https://commons.wikimedia.org/wiki/File:Schottm%C3%BCller_-_Angelico_-_Pala_di_Fiesole_predella_-_NG.jpg",
+    "tipo": "arte-ilustrativa",
+    "pendente": true,
+    "nota": "Pintura coletiva de referência, sem retrato individual desta ficha. Representação específica pendente."
   },
   "Oderisio de Monte Cassino": {
-    "src": "/assets/img/santos/oderisio-de-monte-cassino-referencia.webp",
-    "autor": "Adrian104",
-    "lic": "Public domain",
-    "url": "https://commons.wikimedia.org/wiki/File:Monte_Cassino_Abbey_(view_from_Polish_cemetery).jpg",
-    "nota": "Abadia de Monte Cassino, da qual Oderísio foi abade.",
-    "tipo": "contexto",
-    "alteracoes": "Redimensionada e convertida para WebP."
+    "src": "/assets/img/acervo/todos-os-santos.webp",
+    "autor": "Fra Angelico",
+    "lic": "Domínio público",
+    "url": "https://commons.wikimedia.org/wiki/File:Schottm%C3%BCller_-_Angelico_-_Pala_di_Fiesole_predella_-_NG.jpg",
+    "tipo": "arte-ilustrativa",
+    "pendente": true,
+    "nota": "Pintura coletiva de referência, sem retrato individual desta ficha. Representação específica pendente."
   },
   "Paulo, Cirilo e companheiro mártir": {
-    "src": "/assets/img/santos/paulo-cirilo-e-companheiro-martir-referencia.webp",
-    "autor": "Dosseman",
-    "lic": "CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Antakya_Church_of_St._Peter_exterior_from_distance_%C4%B1n_2019_01.jpg",
-    "nota": "Antioquia, atual Antakya, local tradicional do martírio.",
-    "tipo": "contexto",
-    "alteracoes": "Redimensionada e convertida para WebP."
+    "src": "/assets/img/acervo/martires.webp",
+    "autor": "Jean-Léon Gérôme",
+    "lic": "Domínio público",
+    "url": "https://commons.wikimedia.org/wiki/File:Jean-L%C3%A9on_G%C3%A9r%C3%B4me_-_The_Christian_Martyrs%27_Last_Prayer_-_Walters_37113.jpg",
+    "tipo": "arte-ilustrativa",
+    "pendente": true,
+    "nota": "Pintura coletiva de referência, sem retrato individual desta ficha. Representação específica pendente."
   },
   "Severo de Vienne": {
-    "src": "/assets/img/santos/severo-de-vienne-referencia.webp",
-    "autor": "Meunier, Antoine (1765-1808). Dessinateur",
-    "lic": "Public domain",
-    "url": "https://commons.wikimedia.org/wiki/File:Vue_de_l%27ancienne_Eglise_de_St_Sev%C3%AAre_(de_Vienne)_prise_dans_le_cimeti%C3%A8re_..._-_dessin_-_a_vienne_meunier_fecit_1788_-_btv1b7743311f_(2_of_2).jpg",
-    "nota": "Desenho histórico da antiga igreja de São Severo, em Vienne.",
-    "tipo": "contexto",
-    "alteracoes": "Redimensionada e convertida para WebP."
+    "src": "/assets/img/acervo/todos-os-santos.webp",
+    "autor": "Fra Angelico",
+    "lic": "Domínio público",
+    "url": "https://commons.wikimedia.org/wiki/File:Schottm%C3%BCller_-_Angelico_-_Pala_di_Fiesole_predella_-_NG.jpg",
+    "tipo": "arte-ilustrativa",
+    "pendente": true,
+    "nota": "Pintura coletiva de referência, sem retrato individual desta ficha. Representação específica pendente."
   },
   "Sidônio de Aix": {
     "src": "/assets/img/santos/sidonio-de-aix-referencia.webp",
@@ -445,49 +445,49 @@
     "alteracoes": "Redimensionada e convertida para WebP."
   },
   "São Pio Mártir": {
-    "src": "/assets/img/santos/sao-pio-martir-referencia.webp",
-    "autor": "Josue Marinho",
-    "lic": "CC BY 3.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Santu%C3%A1rio_do_Cara%C3%A7a_MG_Brasil_-_Igreja_N._S._M%C3%A3e_dos_Homens_-_panoramio_(1).jpg",
-    "nota": "Igreja do Santuário do Caraça, ligada à veneração das relíquias de São Pio.",
-    "tipo": "contexto",
-    "alteracoes": "Redimensionada e convertida para WebP."
+    "src": "/assets/img/acervo/martires.webp",
+    "autor": "Jean-Léon Gérôme",
+    "lic": "Domínio público",
+    "url": "https://commons.wikimedia.org/wiki/File:Jean-L%C3%A9on_G%C3%A9r%C3%B4me_-_The_Christian_Martyrs%27_Last_Prayer_-_Walters_37113.jpg",
+    "tipo": "arte-ilustrativa",
+    "pendente": true,
+    "nota": "Pintura coletiva de referência, sem retrato individual desta ficha. Representação específica pendente."
   },
   "Tomás de Tolentino": {
-    "src": "/assets/img/santos/tomas-de-tolentino-referencia.webp",
-    "autor": "Geobia",
-    "lic": "CC BY-SA 3.0",
-    "url": "https://commons.wikimedia.org/wiki/File:267TolentinoCattedrale.JPG",
-    "nota": "Catedral de São Catervo, em Tolentino, onde se conservam relíquias do beato.",
-    "tipo": "contexto",
-    "alteracoes": "Redimensionada e convertida para WebP."
+    "src": "/assets/img/acervo/martires.webp",
+    "autor": "Jean-Léon Gérôme",
+    "lic": "Domínio público",
+    "url": "https://commons.wikimedia.org/wiki/File:Jean-L%C3%A9on_G%C3%A9r%C3%B4me_-_The_Christian_Martyrs%27_Last_Prayer_-_Walters_37113.jpg",
+    "tipo": "arte-ilustrativa",
+    "pendente": true,
+    "nota": "Pintura coletiva de referência, sem retrato individual desta ficha. Representação específica pendente."
   },
   "Vitorino (mártir)": {
-    "src": "/assets/img/santos/vitorino-martir-referencia.webp",
-    "autor": "Félix Marie Charles Texier",
-    "lic": "Public domain",
-    "url": "https://commons.wikimedia.org/wiki/File:Grande_rue_de_Nicom%C3%A9die_-_Texier_Charles_F%C3%A9lix_Marie_-_1882.jpg",
-    "nota": "Gravura histórica de Nicomédia, local tradicional do martírio.",
-    "tipo": "contexto",
-    "alteracoes": "Redimensionada e convertida para WebP."
+    "src": "/assets/img/acervo/martires.webp",
+    "autor": "Jean-Léon Gérôme",
+    "lic": "Domínio público",
+    "url": "https://commons.wikimedia.org/wiki/File:Jean-L%C3%A9on_G%C3%A9r%C3%B4me_-_The_Christian_Martyrs%27_Last_Prayer_-_Walters_37113.jpg",
+    "tipo": "arte-ilustrativa",
+    "pendente": true,
+    "nota": "Pintura coletiva de referência, sem retrato individual desta ficha. Representação específica pendente."
   },
   "Beato Pedro Crisci": {
-    "src": "/assets/img/santos/beato-pedro-crisci-referencia.webp",
-    "autor": "trolvag",
-    "lic": "CC BY-SA 3.0",
-    "url": "https://commons.wikimedia.org/wiki/File:San_Feliciano_Cathedral,_Foligno,_Province_of_Perugia,_Italy.jpg",
-    "nota": "Catedral de São Feliciano em Foligno, ligada à memória de Pedro Crisci.",
-    "tipo": "contexto",
-    "alteracoes": "Redimensionada e convertida para WebP."
+    "src": "/assets/img/acervo/todos-os-santos.webp",
+    "autor": "Fra Angelico",
+    "lic": "Domínio público",
+    "url": "https://commons.wikimedia.org/wiki/File:Schottm%C3%BCller_-_Angelico_-_Pala_di_Fiesole_predella_-_NG.jpg",
+    "tipo": "arte-ilustrativa",
+    "pendente": true,
+    "nota": "Pintura coletiva de referência, sem retrato individual desta ficha. Representação específica pendente."
   },
   "São Paulo Chong Hasang": {
-    "src": "/assets/img/santos/sao-paulo-chong-hasang-referencia.webp",
-    "autor": "Jeoldusan.jpg : Matthew smith 254 derivative work: Rabanus Flavus",
-    "lic": "CC BY-SA 3.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Jeoldusan_Shrine.jpg",
-    "nota": "Santuário dos mártires coreanos em Jeoldusan, Seul.",
-    "tipo": "contexto",
-    "alteracoes": "Redimensionada e convertida para WebP."
+    "src": "/assets/img/acervo/martires.webp",
+    "autor": "Jean-Léon Gérôme",
+    "lic": "Domínio público",
+    "url": "https://commons.wikimedia.org/wiki/File:Jean-L%C3%A9on_G%C3%A9r%C3%B4me_-_The_Christian_Martyrs%27_Last_Prayer_-_Walters_37113.jpg",
+    "tipo": "arte-ilustrativa",
+    "pendente": true,
+    "nota": "Pintura coletiva de referência, sem retrato individual desta ficha. Representação específica pendente."
   },
   "Todos os Santos da Ordem Franciscana": {
     "src": "/assets/img/santos/todos-os-santos-da-ordem-franciscana-referencia.webp",
@@ -499,39 +499,39 @@
     "alteracoes": "Redimensionada e convertida para WebP."
   },
   "Beata Chiara Luce Badano": {
-    "src": "/assets/img/santos/beata-chiara-luce-badano-referencia.webp",
-    "autor": "Al*from*Lig",
-    "lic": "CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Sassello_SV.jpg",
-    "nota": "Túmulo de Chiara Luce Badano em Sassello.",
-    "tipo": "contexto",
-    "alteracoes": "Redimensionada e convertida para WebP."
+    "src": "/assets/img/acervo/martires.webp",
+    "autor": "Jean-Léon Gérôme",
+    "lic": "Domínio público",
+    "url": "https://commons.wikimedia.org/wiki/File:Jean-L%C3%A9on_G%C3%A9r%C3%B4me_-_The_Christian_Martyrs%27_Last_Prayer_-_Walters_37113.jpg",
+    "tipo": "arte-ilustrativa",
+    "pendente": true,
+    "nota": "Pintura coletiva de referência, sem retrato individual desta ficha. Representação específica pendente."
   },
   "Beata Albertina Berkenbrock": {
-    "src": "/assets/img/santos/beata-albertina-berkenbrock-referencia.webp",
-    "autor": "Alessandrocbs",
-    "lic": "CC BY-SA 3.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Amanhecer_no_Imaru%C3%AD_-_panoramio.jpg",
-    "nota": "Imaruí, município natal de Albertina Berkenbrock.",
-    "tipo": "contexto",
-    "alteracoes": "Redimensionada e convertida para WebP."
+    "src": "/assets/img/acervo/todos-os-santos.webp",
+    "autor": "Fra Angelico",
+    "lic": "Domínio público",
+    "url": "https://commons.wikimedia.org/wiki/File:Schottm%C3%BCller_-_Angelico_-_Pala_di_Fiesole_predella_-_NG.jpg",
+    "tipo": "arte-ilustrativa",
+    "pendente": true,
+    "nota": "Pintura coletiva de referência, sem retrato individual desta ficha. Representação específica pendente."
   },
   "Beata Lindalva Justo de Oliveira": {
-    "src": "/assets/img/santos/beata-lindalva-justo-de-oliveira-referencia.webp",
-    "autor": "Dossantostheu",
-    "lic": "CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Capela_das_Rel%C3%ADquias_da_Beata_Lindalva.jpg",
-    "nota": "Capela das Relíquias da Beata Lindalva.",
-    "tipo": "contexto",
-    "alteracoes": "Redimensionada e convertida para WebP."
+    "src": "/assets/img/acervo/todos-os-santos.webp",
+    "autor": "Fra Angelico",
+    "lic": "Domínio público",
+    "url": "https://commons.wikimedia.org/wiki/File:Schottm%C3%BCller_-_Angelico_-_Pala_di_Fiesole_predella_-_NG.jpg",
+    "tipo": "arte-ilustrativa",
+    "pendente": true,
+    "nota": "Pintura coletiva de referência, sem retrato individual desta ficha. Representação específica pendente."
   },
   "Beata Benigna Cardoso da Silva": {
-    "src": "/assets/img/santos/beata-benigna-cardoso-da-silva-referencia.webp",
-    "autor": "Andrew Comings from Same, USA",
-    "lic": "CC BY 2.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Church_and_Clouds_(2708046731).jpg",
-    "nota": "Igreja em Santana do Cariri, cidade ligada à memória de Benigna.",
-    "tipo": "contexto",
-    "alteracoes": "Redimensionada e convertida para WebP."
+    "src": "/assets/img/acervo/todos-os-santos.webp",
+    "autor": "Fra Angelico",
+    "lic": "Domínio público",
+    "url": "https://commons.wikimedia.org/wiki/File:Schottm%C3%BCller_-_Angelico_-_Pala_di_Fiesole_predella_-_NG.jpg",
+    "tipo": "arte-ilustrativa",
+    "pendente": true,
+    "nota": "Pintura coletiva de referência, sem retrato individual desta ficha. Representação específica pendente."
   }
 }

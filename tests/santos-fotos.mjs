@@ -12,6 +12,7 @@ vm.createContext(ctx);
 for(const name of ['data','santos-img','santos-mais'])vm.runInContext(read('assets/'+name+'.js'),ctx);
 const data=ctx.window.DATA;
 for(const [name,credit] of Object.entries(manifest)){
+  assert.notEqual(credit.tipo,'contexto','Imagem de lugar não permitida: '+name);
   const saint=data.SAN.find(s=>s[0]===name);
   assert.ok(saint,'Ficha ausente: '+name);
   assert.equal(data.SIMG[saint[9]],credit.src,'Imagem não associada: '+name);
