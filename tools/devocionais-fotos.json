@@ -1,0 +1,284 @@
+{
+  "aparicoes": {
+    "Nossa Senhora de Guadalupe": {
+      "src": "/assets/img/acervo/guadalupe.webp",
+      "autor": "Juan Carlos Fonseca Mata",
+      "lic": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Virgen_de_Guadalupe_en_el_Tepeyac.jpg",
+      "leg": "Nossa Senhora de Guadalupe"
+    },
+    "Nossa Senhora de Laus": {
+      "src": "/assets/img/aparicoes/nossa-senhora-de-laus.webp",
+      "autor": "Octave 444",
+      "lic": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:La_v%C3%A9n%C3%A9rable_visionnaire_Beno%C3%AEte_Rencurel.jpg",
+      "leg": "Pintura da aparição a Benoîte Rencurel",
+      "alteracoes": "Redimensionada e convertida para WebP."
+    },
+    "Nossa Senhora da Medalha Milagrosa": {
+      "src": "/assets/img/aparicoes/nossa-senhora-da-medalha-milagrosa.webp",
+      "autor": "HelgeRieder",
+      "lic": "CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:Miraculous_medal_(4).jpg",
+      "leg": "Frente e verso da Medalha Milagrosa",
+      "alteracoes": "Redimensionada e convertida para WebP."
+    },
+    "Nossa Senhora de La Salette": {
+      "src": "/assets/img/aparicoes/nossa-senhora-de-la-salette.webp",
+      "autor": "Tylwyth Eldar",
+      "lic": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Sanctuaire_de_Notre-Dame_de_La_Salette_-_Statue_01.jpg",
+      "leg": "Nossa Senhora de La Salette",
+      "alteracoes": "Redimensionada e convertida para WebP."
+    },
+    "Nossa Senhora de Lourdes": {
+      "src": "/assets/img/acervo/imagem-lourdes.webp",
+      "autor": "Dennis G. Jarvis · obra: Joseph-Hugues Fabisch (a estátua)",
+      "lic": "CC BY-SA 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:France-002009_-_Our_Lady_of_Lourdes_(15774765182).jpg",
+      "leg": "Nossa Senhora de Lourdes"
+    },
+    "Nossa Senhora de Champion": {
+      "src": "/assets/img/aparicoes/nossa-senhora-de-champion.webp",
+      "autor": "Michael Barera",
+      "lic": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:National_Shrine_of_Our_Lady_of_Champion_July_2025_4_(Apparition_Chapel).jpg",
+      "leg": "Capela das aparições em Champion",
+      "alteracoes": "Redimensionada e convertida para WebP."
+    },
+    "Nossa Senhora de Pontmain": {
+      "src": "/assets/img/aparicoes/nossa-senhora-de-pontmain.webp",
+      "autor": "GO69",
+      "lic": "CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:Pontmain_(53)_Statue_de_la_Vierge_sur_le_parvis_de_la_basilique.jpg",
+      "leg": "Nossa Senhora de Pontmain",
+      "alteracoes": "Redimensionada e convertida para WebP."
+    },
+    "Nossa Senhora de Knock": {
+      "src": "/assets/img/aparicoes/nossa-senhora-de-knock.webp",
+      "autor": "Michael McLaughlin Photography",
+      "lic": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Statue_of_Our_Lady_Knock_Shrine.jpg",
+      "leg": "Nossa Senhora de Knock",
+      "alteracoes": "Redimensionada e convertida para WebP."
+    },
+    "Nossa Senhora de Fátima": {
+      "src": "/assets/img/acervo/imagem-fatima.webp",
+      "autor": "Bingar1234 · obra: José Ferreira Thedim (a escultura)",
+      "lic": "Domínio público",
+      "url": "https://commons.wikimedia.org/wiki/File:Fatima_(3_%E2%80%93_cropped).jpg",
+      "leg": "Nossa Senhora de Fátima"
+    },
+    "Nossa Senhora do Coração de Ouro": {
+      "src": "/assets/img/aparicoes/nossa-senhora-do-coracao-de-ouro.webp",
+      "autor": "FredSeiller",
+      "lic": "CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:%C3%89glise_de_Beauraing_(int%C3%A9rieur)07.jpg",
+      "leg": "Nossa Senhora do Coração de Ouro",
+      "alteracoes": "Redimensionada e convertida para WebP."
+    },
+    "Nossa Senhora dos Pobres": {
+      "src": "/assets/img/aparicoes/nossa-senhora-dos-pobres.webp",
+      "autor": "Johfrael",
+      "lic": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Banneux_Maagd_der_armen.jpg",
+      "leg": "Estátua e fonte de Banneux",
+      "alteracoes": "Redimensionada e convertida para WebP."
+    },
+    "Nossa Senhora de Akita": {
+      "src": "/assets/img/aparicoes/nossa-senhora-de-akita.webp",
+      "autor": "SICDAMNOME",
+      "lic": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Virgin_Mary_of_Akita_Japan.jpg",
+      "leg": "Nossa Senhora de Akita",
+      "alteracoes": "Redimensionada e convertida para WebP."
+    },
+    "Nossa Senhora de Kibeho": {
+      "src": "/assets/img/aparicoes/nossa-senhora-de-kibeho.webp",
+      "autor": "Magallican",
+      "lic": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Our_Lady_of_Kibeho.jpg",
+      "leg": "Capela do santuário de Kibeho",
+      "alteracoes": "Redimensionada e convertida para WebP."
+    }
+  },
+  "milagres": {
+    "Lanciano": {
+      "src": "/assets/img/acervo/lanciano.webp",
+      "autor": "Luca Aless",
+      "lic": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Lanciano_-_Chiesa_di_San_Francesco,_altare_del_miracolo_eucaristico.JPG",
+      "leg": "Altar do santuário de Lanciano"
+    },
+    "Meerssen": {
+      "src": "/assets/img/milagres/meerssen.webp",
+      "autor": "Michielverbeek",
+      "lic": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Meerssen,_de_basiliek_van_het_Heilig_Sacrament_RM28446_IMG_8284_2021-02-21_14.51.jpg",
+      "leg": "Basílica do Santíssimo Sacramento",
+      "alteracoes": "Redimensionada e convertida para WebP."
+    },
+    "Santarém": {
+      "src": "/assets/img/acervo/santarem.webp",
+      "autor": "Threeohsix",
+      "lic": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Fachada_principal_da_Igreja_de_Santo_Est%C3%AAv%C3%A3o_(Santo_Milagre).jpg",
+      "leg": "Igreja do Santíssimo Milagre"
+    },
+    "Bolsena": {
+      "src": "/assets/img/acervo/bolsena.webp",
+      "autor": "Rafael",
+      "lic": "Domínio público",
+      "url": "https://commons.wikimedia.org/wiki/File:Raphael_-_The_Mass_at_Bolsena.jpg",
+      "leg": "A Missa de Bolsena, de Rafael"
+    },
+    "Puerto Eten": {
+      "src": "/assets/img/milagres/puerto-eten.webp",
+      "autor": "Marliu",
+      "lic": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Antigua_Iglesia_Et%C3%A9n.jpg",
+      "leg": "Igreja histórica em Etén",
+      "alteracoes": "Redimensionada e convertida para WebP."
+    },
+    "Buenos Aires": {
+      "src": "/assets/img/milagres/buenos-aires.webp",
+      "autor": "Nicolasrnphoto",
+      "lic": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:ParroquiaSantaMaria_Caballito_BsAs.jpg",
+      "leg": "Paróquia de Santa María, Buenos Aires",
+      "alteracoes": "Redimensionada e convertida para WebP."
+    },
+    "Tixtla": {
+      "src": "/assets/img/milagres/tixtla.webp",
+      "autor": "Kelbraer",
+      "lic": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Mart%C3%ADn_de_Tixtla,_Guerrero,_M%C3%A9xico.jpg",
+      "leg": "Igreja de São Martín de Tours, Tixtla",
+      "alteracoes": "Redimensionada e convertida para WebP."
+    },
+    "Sokółka": {
+      "src": "/assets/img/milagres/sokoka.webp",
+      "autor": "migjan",
+      "lic": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:,Sok%C3%B3%C5%82ka_%C5%9Aw.Antoniego_cud_eucharystyczny.jpg",
+      "leg": "Igreja de Santo Antônio, Sokółka",
+      "alteracoes": "Redimensionada e convertida para WebP."
+    },
+    "Legnica": {
+      "src": "/assets/img/acervo/legnica.webp",
+      "autor": "Emilia Ernst",
+      "lic": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw_Jacka_w_Legnicy.jpg",
+      "leg": "Igreja de São Jacinto, Legnica"
+    },
+    "Siena": {
+      "src": "/assets/img/acervo/siena.webp",
+      "autor": "Sailko",
+      "lic": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Siena,_san_francesco,_ext._01.JPG",
+      "leg": "Basílica de São Francisco, Siena"
+    },
+    "Ivorra": {
+      "src": "/assets/img/milagres/ivorra.webp",
+      "autor": "Isidre blanc",
+      "lic": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:SANTUARI_DE_SANTA_MARIA_-_IVORRA.JPG",
+      "leg": "Santuário de Santa Maria, Ivorra",
+      "alteracoes": "Redimensionada e convertida para WebP."
+    },
+    "Ferrara": {
+      "src": "/assets/img/milagres/ferrara.webp",
+      "autor": "Lungoleno",
+      "lic": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:10_Via_Scandiana._Santa_Maria_in_Vado._Ferrara.jpg",
+      "leg": "Basílica de Santa Maria in Vado",
+      "alteracoes": "Redimensionada e convertida para WebP."
+    },
+    "Alatri": {
+      "src": "/assets/img/milagres/alatri.webp",
+      "autor": "Abbiccì",
+      "lic": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Concattedrale_Alatri.jpg",
+      "leg": "Catedral de Alatri",
+      "alteracoes": "Redimensionada e convertida para WebP."
+    },
+    "Daroca": {
+      "src": "/assets/img/milagres/daroca.webp",
+      "autor": "Juanedc from Zaragoza, España",
+      "lic": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Colegiata_de_Santa_Mar%C3%ADa_de_los_Corporales_(8584563207).jpg",
+      "leg": "Colegiata dos Sagrados Corporais",
+      "alteracoes": "Redimensionada e convertida para WebP."
+    },
+    "Offida": {
+      "src": "/assets/img/milagres/offida.webp",
+      "autor": "Cristiano Marchegiani",
+      "lic": "CC BY-SA 2.5",
+      "url": "https://commons.wikimedia.org/wiki/File:S_Agostino_interno_Offida.jpg",
+      "leg": "Interior da igreja de Santo Agostinho",
+      "alteracoes": "Redimensionada e convertida para WebP."
+    },
+    "Walldürn": {
+      "src": "/assets/img/milagres/walldurn.webp",
+      "autor": "Martin Hahn",
+      "lic": "CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:Landappbw_983835_1820_Wallfahrtskirche_St._Georg_Walld%C3%BCrn.jpg",
+      "leg": "Basílica de São Jorge, Walldürn",
+      "alteracoes": "Redimensionada e convertida para WebP."
+    },
+    "Amsterdã": {
+      "src": "/assets/img/milagres/amsterda.webp",
+      "autor": "Unknown",
+      "lic": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Mirakel_van_Amsterdam_Hostie_1345_Schilderij.jpg",
+      "leg": "Pintura do milagre de Amsterdã",
+      "alteracoes": "Redimensionada e convertida para WebP."
+    },
+    "Ludbreg": {
+      "src": "/assets/img/milagres/ludbreg.webp",
+      "autor": "Andres rus",
+      "lic": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Church_Ludbreg.JPG",
+      "leg": "Igreja da Santíssima Trindade, Ludbreg",
+      "alteracoes": "Redimensionada e convertida para WebP."
+    },
+    "Turim": {
+      "src": "/assets/img/milagres/turim.webp",
+      "autor": "Geobia",
+      "lic": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:3152TorinoCorpusDomini.jpg",
+      "leg": "Basílica do Corpus Domini, Turim",
+      "alteracoes": "Redimensionada e convertida para WebP."
+    },
+    "Faverney": {
+      "src": "/assets/img/milagres/faverney.webp",
+      "autor": "Ginette Mathis",
+      "lic": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Faverney_-_Abbaye_28.JPG",
+      "leg": "Abadia de Faverney",
+      "alteracoes": "Redimensionada e convertida para WebP."
+    },
+    "Betânia": {
+      "src": "/assets/img/milagres/betania.webp",
+      "autor": "María Auxiliadora Ramírez Prato",
+      "lic": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Virgen_Mar%C3%ADa,_Plaza_del_Santuario_de_la_Virgen_de_Betania.jpg",
+      "leg": "Santuário de Betânia, Venezuela",
+      "alteracoes": "Redimensionada e convertida para WebP."
+    },
+    "Chirattakonam": {
+      "src": "/assets/img/acervo/eucaristia.webp",
+      "autor": "Nicolas Poussin",
+      "lic": "Domínio público",
+      "url": "https://commons.wikimedia.org/wiki/File:Seven_Sacraments_-_Holy_Eucharist_II_(1647)_-_Poussin_-_NGofScotland.jpg",
+      "leg": "Pintura eucarística de Nicolas Poussin, sem relação direta com o episódio"
+    },
+    "Vilakkannur": {
+      "src": "/assets/img/acervo/eucaristia.webp",
+      "autor": "Nicolas Poussin",
+      "lic": "Domínio público",
+      "url": "https://commons.wikimedia.org/wiki/File:Seven_Sacraments_-_Holy_Eucharist_II_(1647)_-_Poussin_-_NGofScotland.jpg",
+      "leg": "Pintura eucarística de Nicolas Poussin, sem relação direta com o episódio"
+    }
+  }
+}
