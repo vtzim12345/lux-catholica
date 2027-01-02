@@ -24,5 +24,5 @@ D.SAN.push(...${JSON.stringify(linhas)});Object.assign(D.SCRED,I);
 D.SAN.forEach(s=>{const x=I[s[0]];if(x){s[9]='wm:'+s[0];D.SIMG[s[9]]=x.src}})})();
 `);
 fs.appendFileSync(new URL('../assets/santos-mais.js',import.meta.url),gerarFotos());
-console.log('acrescentados',linhas.length,'com imagem',Object.keys(img).length,'sem:',linhas.filter(l=>!img[l[0]]).map(l=>l[0]).join('; '))
+console.log('Registros adicionais:',linhas.length);
 import {gerarFotos} from './santos-fotos.mjs';

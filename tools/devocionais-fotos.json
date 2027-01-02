@@ -274,11 +274,12 @@
       "leg": "Pintura eucarística de Nicolas Poussin, sem relação direta com o episódio"
     },
     "Vilakkannur": {
-      "src": "/assets/img/acervo/eucaristia.webp",
-      "autor": "Nicolas Poussin",
-      "lic": "Domínio público",
-      "url": "https://commons.wikimedia.org/wiki/File:Seven_Sacraments_-_Holy_Eucharist_II_(1647)_-_Poussin_-_NGofScotland.jpg",
-      "leg": "Pintura eucarística de Nicolas Poussin, sem relação direta com o episódio"
+      "src": "/assets/img/milagres/vilakkannur.webp",
+      "autor": "Internet mission",
+      "lic": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Eucharist_Vilakannur.jpg",
+      "leg": "Eucaristia em Vilakkannur",
+      "alteracoes": "Redimensionada e convertida para WebP."
     }
   }
 }

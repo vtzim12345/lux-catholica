@@ -18,4 +18,5 @@ for(const [name,credit] of Object.entries(manifest)){
   assert.ok(fs.statSync(path.join(root,credit.src.slice(1))).size>0,'Arquivo vazio: '+name);
   assert.ok(credit.autor&&credit.lic&&credit.url.startsWith('https://commons.wikimedia.org/'),'Crédito incompleto: '+name);
 }
+assert.deepEqual(Array.from(data.SAN).filter(s=>!s[9]||!data.SIMG[s[9]]).map(s=>s[0]),[],'Há fichas de santos sem imagem.');
 console.log(Object.keys(manifest).length+' imagens locais de santos validadas.');
