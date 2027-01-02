@@ -403,7 +403,7 @@ $('gs').oninput=async e=>{const q=norm(e.target.value);if(q.length<2){$('gr').hi
 const antigoClique=$('gr').onclick;$('gr').onclick=e=>{const a=e.target.closest('a');if(!a)return;if(a.dataset.i!=null)antigoClique(e);else{$('gr').hidden=true;$('gs').value=''}};
 
 /* ───── roteador ───── */
-const R={configuracoes:el=>{window.LCC(el);return 'Configurações'},luxai:el=>{window.LCA(el);return 'Lux AI'},oracoes,novenas,jejuns,quaresmas,devocoes,tercos,misericordia,saobento,horas,tempos,sacramentos,latim,cursos,documentos,biblioteca:(el,q)=>window.LCB(el,q),ordens,historia,papa,meudia,favoritos,santos,calendario,fontes,rosario,arte};
+const R={noticias:(el,q)=>{window.LCN(el,q);return 'Notícias do Vaticano'},configuracoes:el=>{window.LCC(el);return 'Configurações'},luxai:el=>{window.LCA(el);return 'Lux AI'},oracoes,novenas,jejuns,quaresmas,devocoes,tercos,misericordia,saobento,horas,tempos,sacramentos,latim,cursos,documentos,biblioteca:(el,q)=>window.LCB(el,q),ordens,historia,papa,meudia,favoritos,santos,calendario,fontes,rosario,arte};
 let vez=0,chaveAnt='';
 async function abrir(k){const minha=++vez,sec_=$(k);if(!sec_)return;
   const chave=k+location.search;if(chave!==chaveAnt){chaveAnt=chave;sec_.classList.remove('entrando');void sec_.offsetWidth;sec_.classList.add('entrando');clearTimeout(sec_._t);sec_._t=setTimeout(()=>sec_.classList.remove('entrando'),900)}
