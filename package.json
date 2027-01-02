@@ -6,6 +6,6 @@
   "license": "GPL-3.0-or-later",
   "scripts": {
     "dev": "node tools/dev-server.mjs",
-    "test": "node tests/lux-api.mjs"
+    "test": "node tests/lux-api.mjs && node tests/santos-fotos.mjs"
   }
 }
