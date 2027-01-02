@@ -1,3 +1,18 @@
+// Mantém a ficha legível se uma imagem externa ficar indisponível.
+document.addEventListener('error',e=>{
+  const img=e.target;
+  if(!(img instanceof HTMLImageElement)||!img.src.startsWith('https://upload.wikimedia.org/'))return;
+  const santo=window.DATA?.SAN.find(s=>s[0]===img.alt);
+  if(!santo)return;
+  const substituto=document.createElement('div');
+  substituto.className=img.id==='sfi'?'sfp':'';
+  substituto.innerHTML=portrait(santo);
+  img.replaceWith(substituto);
+  if(img.id==='sfi'){
+    const aviso=substituto.parentElement?.querySelector('figcaption i');
+    if(aviso)aviso.textContent='Ilustração simbólica. Imagem externa indisponível.';
+  }
+},true);
 if(window.MAPD){const l=document.querySelector('.land'),b=document.querySelector('.bord');if(l)l.setAttribute('d',MAPD.land);if(b)b.setAttribute('d',MAPD.bord)}
 const BIBLE_GZ="";
 const HP=window.PATHMODE?'/':'#';
