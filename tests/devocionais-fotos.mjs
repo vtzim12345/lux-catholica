@@ -26,6 +26,9 @@ for(const [grupo,nomes] of [
   for(const [nome,f] of Object.entries(fotos[grupo])){
     assert.ok(f.autor&&f.lic&&f.leg&&f.url.startsWith('https://commons.wikimedia.org/'),nome);
     if(f.pendente)assert.match(f.leg,/referência/i,'Arte ilustrativa sem identificação: '+nome);
+    if(grupo==='aparicoes')assert.ok(['imagem','pintura','escultura','medalha'].includes(f.tipo),'Aparição deve mostrar a Virgem ou uma representação: '+nome);
+    if(grupo==='milagres'&&f.tipo==='local')assert.match(f.leg,/local relacionado ao milagre/i,nome);
+    if(f.tipo==='regiao')assert.match(f.leg,/regional/i,nome);
     const bytes=fs.readFileSync(path.join(root,f.src.slice(1)));
     assert.equal(bytes.toString('ascii',0,4),'RIFF',nome);
     assert.equal(bytes.toString('ascii',8,12),'WEBP',nome);

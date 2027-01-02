@@ -1,7 +1,7 @@
 function licencaImagem(lic){
   if(lic==='CC0')return '<a target="_blank" rel="noopener" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>';
-  const m=/^CC (BY(?:-SA)?) (\d\.\d)$/.exec(lic);
-  return m?`<a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}/">${esc(lic)}</a>`:esc(lic);
+  const m=/^CC (BY(?:-SA)?) (\d\.\d)(?: ([a-z]{2}))?$/.exec(lic);
+  return m?`<a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}/${m[3]?m[3]+'/':''}">${esc(lic)}</a>`:esc(lic);
 }
 // Mantém a ficha legível se uma imagem externa ficar indisponível.
 document.addEventListener('error',e=>{

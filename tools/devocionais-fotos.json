@@ -5,7 +5,8 @@
       "autor": "Juan Carlos Fonseca Mata",
       "lic": "CC BY-SA 4.0",
       "url": "https://commons.wikimedia.org/wiki/File:Virgen_de_Guadalupe_en_el_Tepeyac.jpg",
-      "leg": "Nossa Senhora de Guadalupe"
+      "leg": "Nossa Senhora de Guadalupe",
+      "tipo": "imagem"
     },
     "Nossa Senhora de Laus": {
       "src": "/assets/img/aparicoes/nossa-senhora-de-laus.webp",
@@ -13,7 +14,8 @@
       "lic": "CC BY-SA 4.0",
       "url": "https://commons.wikimedia.org/wiki/File:La_v%C3%A9n%C3%A9rable_visionnaire_Beno%C3%AEte_Rencurel.jpg",
       "leg": "Pintura da aparição a Benoîte Rencurel",
-      "alteracoes": "Redimensionada e convertida para WebP."
+      "alteracoes": "Redimensionada e convertida para WebP.",
+      "tipo": "pintura"
     },
     "Nossa Senhora da Medalha Milagrosa": {
       "src": "/assets/img/aparicoes/nossa-senhora-da-medalha-milagrosa.webp",
@@ -21,7 +23,8 @@
       "lic": "CC0",
       "url": "https://commons.wikimedia.org/wiki/File:Miraculous_medal_(4).jpg",
       "leg": "Frente e verso da Medalha Milagrosa",
-      "alteracoes": "Redimensionada e convertida para WebP."
+      "alteracoes": "Redimensionada e convertida para WebP.",
+      "tipo": "medalha"
     },
     "Nossa Senhora de La Salette": {
       "src": "/assets/img/aparicoes/la-salette-detalhe.webp",
@@ -29,7 +32,8 @@
       "lic": "CC BY-SA 4.0",
       "url": "https://commons.wikimedia.org/wiki/File:Sanctuaire_de_Notre-Dame_de_La_Salette_-_Statue_01.jpg",
       "leg": "Nossa Senhora de La Salette",
-      "alteracoes": "Detalhe recortado e convertido para WebP."
+      "alteracoes": "Detalhe recortado e convertido para WebP.",
+      "tipo": "escultura"
     },
     "Nossa Senhora de Lourdes": {
       "src": "/assets/img/aparicoes/lourdes-detalhe.webp",
@@ -37,7 +41,8 @@
       "lic": "CC BY-SA 2.0",
       "url": "https://commons.wikimedia.org/wiki/File:France-002009_-_Our_Lady_of_Lourdes_(15774765182).jpg",
       "leg": "Nossa Senhora de Lourdes",
-      "alteracoes": "Detalhe recortado e convertido para WebP."
+      "alteracoes": "Detalhe recortado e convertido para WebP.",
+      "tipo": "escultura"
     },
     "Nossa Senhora de Champion": {
       "src": "/assets/img/acervo/maria-em-oracao.webp",
@@ -45,7 +50,8 @@
       "lic": "Domínio público",
       "url": "https://commons.wikimedia.org/wiki/File:Sassoferrato_-_Jungfrun_i_b%C3%B6n.jpg",
       "leg": "Pintura mariana de referência, de Sassoferrato. A aparição específica ainda não está representada.",
-      "pendente": true
+      "pendente": true,
+      "tipo": "pintura"
     },
     "Nossa Senhora de Pontmain": {
       "src": "/assets/img/aparicoes/nossa-senhora-de-pontmain.webp",
@@ -53,7 +59,8 @@
       "lic": "CC0",
       "url": "https://commons.wikimedia.org/wiki/File:Pontmain_(53)_Statue_de_la_Vierge_sur_le_parvis_de_la_basilique.jpg",
       "leg": "Nossa Senhora de Pontmain",
-      "alteracoes": "Redimensionada e convertida para WebP."
+      "alteracoes": "Redimensionada e convertida para WebP.",
+      "tipo": "escultura"
     },
     "Nossa Senhora de Knock": {
       "src": "/assets/img/aparicoes/nossa-senhora-de-knock.webp",
@@ -61,14 +68,16 @@
       "lic": "CC BY-SA 4.0",
       "url": "https://commons.wikimedia.org/wiki/File:Statue_of_Our_Lady_Knock_Shrine.jpg",
       "leg": "Nossa Senhora de Knock",
-      "alteracoes": "Redimensionada e convertida para WebP."
+      "alteracoes": "Redimensionada e convertida para WebP.",
+      "tipo": "escultura"
     },
     "Nossa Senhora de Fátima": {
       "src": "/assets/img/acervo/imagem-fatima.webp",
       "autor": "Bingar1234 · obra: José Ferreira Thedim (a escultura)",
       "lic": "Domínio público",
       "url": "https://commons.wikimedia.org/wiki/File:Fatima_(3_%E2%80%93_cropped).jpg",
-      "leg": "Nossa Senhora de Fátima"
+      "leg": "Nossa Senhora de Fátima",
+      "tipo": "escultura"
     },
     "Nossa Senhora do Coração de Ouro": {
       "src": "/assets/img/aparicoes/coração-de-ouro-detalhe.webp",
@@ -76,7 +85,8 @@
       "lic": "CC0",
       "url": "https://commons.wikimedia.org/wiki/File:%C3%89glise_de_Beauraing_(int%C3%A9rieur)07.jpg",
       "leg": "Nossa Senhora do Coração de Ouro",
-      "alteracoes": "Detalhe recortado e convertido para WebP."
+      "alteracoes": "Detalhe recortado e convertido para WebP.",
+      "tipo": "escultura"
     },
     "Nossa Senhora dos Pobres": {
       "src": "/assets/img/aparicoes/pobres-detalhe.webp",
@@ -84,7 +94,8 @@
       "lic": "CC BY-SA 3.0",
       "url": "https://commons.wikimedia.org/wiki/File:Banneux_Maagd_der_armen.jpg",
       "leg": "Estátua e fonte de Banneux",
-      "alteracoes": "Detalhe recortado e convertido para WebP."
+      "alteracoes": "Detalhe recortado e convertido para WebP.",
+      "tipo": "escultura"
     },
     "Nossa Senhora de Akita": {
       "src": "/assets/img/aparicoes/nossa-senhora-de-akita.webp",
@@ -92,15 +103,17 @@
       "lic": "CC BY-SA 4.0",
       "url": "https://commons.wikimedia.org/wiki/File:Virgin_Mary_of_Akita_Japan.jpg",
       "leg": "Nossa Senhora de Akita",
-      "alteracoes": "Redimensionada e convertida para WebP."
+      "alteracoes": "Redimensionada e convertida para WebP.",
+      "tipo": "escultura"
     },
     "Nossa Senhora de Kibeho": {
-      "src": "/assets/img/acervo/maria-em-oracao.webp",
-      "autor": "Sassoferrato",
-      "lic": "Domínio público",
-      "url": "https://commons.wikimedia.org/wiki/File:Sassoferrato_-_Jungfrun_i_b%C3%B6n.jpg",
-      "leg": "Pintura mariana de referência, de Sassoferrato. A aparição específica ainda não está representada.",
-      "pendente": true
+      "src": "/assets/img/devocionais/kibeho-especifica.webp",
+      "autor": "Celestin KANUMA",
+      "lic": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Ishusho_ya_Bikira_Mariya_Nyina_wa_Jambo.jpg",
+      "leg": "Representação de Nossa Senhora de Kibeho",
+      "alteracoes": "Redimensionada e convertida para WebP.",
+      "tipo": "escultura"
     }
   },
   "milagres": {
@@ -113,12 +126,13 @@
       "alteracoes": "Redimensionada e convertida para WebP."
     },
     "Meerssen": {
-      "src": "/assets/img/acervo/eucaristia.webp",
-      "autor": "Nicolas Poussin",
-      "lic": "Domínio público",
-      "url": "https://commons.wikimedia.org/wiki/File:Seven_Sacraments_-_Holy_Eucharist_II_(1647)_-_Poussin_-_NGofScotland.jpg",
-      "leg": "Pintura eucarística de referência, de Nicolas Poussin. O episódio específico ainda não está representado.",
-      "pendente": true
+      "src": "/assets/img/devocionais/meerssen-local.webp",
+      "autor": "Cumulus at nl.wikipedia",
+      "lic": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Basiliek_van_Meerssen.jpg",
+      "leg": "Fotografia do local relacionado ao milagre: Basílica do Santíssimo Sacramento, Meerssen.",
+      "alteracoes": "Redimensionada e convertida para WebP.",
+      "tipo": "local"
     },
     "Santarém": {
       "src": "/assets/img/milagres/santarem-reliquia.webp",
@@ -136,28 +150,31 @@
       "leg": "A Missa de Bolsena, de Rafael"
     },
     "Puerto Eten": {
-      "src": "/assets/img/acervo/eucaristia.webp",
-      "autor": "Nicolas Poussin",
-      "lic": "Domínio público",
-      "url": "https://commons.wikimedia.org/wiki/File:Seven_Sacraments_-_Holy_Eucharist_II_(1647)_-_Poussin_-_NGofScotland.jpg",
-      "leg": "Pintura eucarística de referência, de Nicolas Poussin. O episódio específico ainda não está representado.",
-      "pendente": true
+      "src": "/assets/img/devocionais/puerto-eten-local.webp",
+      "autor": "Marliu",
+      "lic": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Capilla_Divino_Ni%C3%B1o_del_Milagro.jpg",
+      "leg": "Fotografia do local relacionado ao milagre: Capela do Divino Niño del Milagro, Puerto Eten.",
+      "alteracoes": "Redimensionada e convertida para WebP.",
+      "tipo": "local"
     },
     "Buenos Aires": {
-      "src": "/assets/img/acervo/eucaristia.webp",
-      "autor": "Nicolas Poussin",
-      "lic": "Domínio público",
-      "url": "https://commons.wikimedia.org/wiki/File:Seven_Sacraments_-_Holy_Eucharist_II_(1647)_-_Poussin_-_NGofScotland.jpg",
-      "leg": "Pintura eucarística de referência, de Nicolas Poussin. O episódio específico ainda não está representado.",
-      "pendente": true
+      "src": "/assets/img/devocionais/buenos-aires-local.webp",
+      "autor": "Nicolasrnphoto",
+      "lic": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:ParroquiaSantaMaria_Caballito_BsAs.jpg",
+      "leg": "Fotografia do local relacionado ao milagre: Paróquia Santa María, Buenos Aires.",
+      "alteracoes": "Redimensionada e convertida para WebP.",
+      "tipo": "local"
     },
     "Tixtla": {
-      "src": "/assets/img/acervo/eucaristia.webp",
-      "autor": "Nicolas Poussin",
-      "lic": "Domínio público",
-      "url": "https://commons.wikimedia.org/wiki/File:Seven_Sacraments_-_Holy_Eucharist_II_(1647)_-_Poussin_-_NGofScotland.jpg",
-      "leg": "Pintura eucarística de referência, de Nicolas Poussin. O episódio específico ainda não está representado.",
-      "pendente": true
+      "src": "/assets/img/devocionais/tixtla-local.webp",
+      "autor": "Kelbraer",
+      "lic": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Mart%C3%ADn_de_Tixtla,_Guerrero,_M%C3%A9xico.jpg",
+      "leg": "Fotografia do local relacionado ao milagre: Igreja de São Martín, Tixtla.",
+      "alteracoes": "Redimensionada e convertida para WebP.",
+      "tipo": "local"
     },
     "Sokółka": {
       "src": "/assets/img/milagres/sokołka-detalhe.webp",
@@ -168,60 +185,67 @@
       "alteracoes": "Detalhe recortado e convertido para WebP."
     },
     "Legnica": {
-      "src": "/assets/img/acervo/eucaristia.webp",
-      "autor": "Nicolas Poussin",
-      "lic": "Domínio público",
-      "url": "https://commons.wikimedia.org/wiki/File:Seven_Sacraments_-_Holy_Eucharist_II_(1647)_-_Poussin_-_NGofScotland.jpg",
-      "leg": "Pintura eucarística de referência, de Nicolas Poussin. O episódio específico ainda não está representado.",
-      "pendente": true
+      "src": "/assets/img/devocionais/legnica-local.webp",
+      "autor": "Emilia Ernst (changes by Rabanus Flavus )",
+      "lic": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw_Jacka_w_Legnicy.jpg",
+      "leg": "Fotografia do local relacionado ao milagre: Igreja de São Jacinto, Legnica.",
+      "alteracoes": "Redimensionada e convertida para WebP.",
+      "tipo": "local"
     },
     "Siena": {
-      "src": "/assets/img/acervo/eucaristia.webp",
-      "autor": "Nicolas Poussin",
-      "lic": "Domínio público",
-      "url": "https://commons.wikimedia.org/wiki/File:Seven_Sacraments_-_Holy_Eucharist_II_(1647)_-_Poussin_-_NGofScotland.jpg",
-      "leg": "Pintura eucarística de referência, de Nicolas Poussin. O episódio específico ainda não está representado.",
-      "pendente": true
+      "src": "/assets/img/devocionais/siena-local.webp",
+      "autor": "sailko",
+      "lic": "CC BY 2.5",
+      "url": "https://commons.wikimedia.org/wiki/File:Basilica_di_San_Francesco_(Siena).JPG",
+      "leg": "Fotografia do local relacionado ao milagre: Basílica de São Francisco, Siena.",
+      "alteracoes": "Redimensionada e convertida para WebP.",
+      "tipo": "local"
     },
     "Ivorra": {
-      "src": "/assets/img/acervo/eucaristia.webp",
-      "autor": "Nicolas Poussin",
-      "lic": "Domínio público",
-      "url": "https://commons.wikimedia.org/wiki/File:Seven_Sacraments_-_Holy_Eucharist_II_(1647)_-_Poussin_-_NGofScotland.jpg",
-      "leg": "Pintura eucarística de referência, de Nicolas Poussin. O episódio específico ainda não está representado.",
-      "pendente": true
+      "src": "/assets/img/devocionais/ivorra-local.webp",
+      "autor": "Isidre blanc ( talk )",
+      "lic": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:SANTUARI_DE_SANTA_MARIA_-_IVORRA_-_IB-001.JPG",
+      "leg": "Fotografia do local relacionado ao milagre: Santuário do Sant Dubte, Ivorra.",
+      "alteracoes": "Redimensionada e convertida para WebP.",
+      "tipo": "local"
     },
     "Ferrara": {
-      "src": "/assets/img/acervo/eucaristia.webp",
-      "autor": "Nicolas Poussin",
-      "lic": "Domínio público",
-      "url": "https://commons.wikimedia.org/wiki/File:Seven_Sacraments_-_Holy_Eucharist_II_(1647)_-_Poussin_-_NGofScotland.jpg",
-      "leg": "Pintura eucarística de referência, de Nicolas Poussin. O episódio específico ainda não está representado.",
-      "pendente": true
+      "src": "/assets/img/devocionais/ferrara-local.webp",
+      "autor": "sailko",
+      "lic": "CC BY 2.5",
+      "url": "https://commons.wikimedia.org/wiki/File:Ferrara,_santa_maria_in_vado,_facciata.JPG",
+      "leg": "Fotografia do local relacionado ao milagre: Basílica de Santa Maria in Vado, Ferrara.",
+      "alteracoes": "Redimensionada e convertida para WebP.",
+      "tipo": "local"
     },
     "Alatri": {
-      "src": "/assets/img/acervo/eucaristia.webp",
-      "autor": "Nicolas Poussin",
-      "lic": "Domínio público",
-      "url": "https://commons.wikimedia.org/wiki/File:Seven_Sacraments_-_Holy_Eucharist_II_(1647)_-_Poussin_-_NGofScotland.jpg",
-      "leg": "Pintura eucarística de referência, de Nicolas Poussin. O episódio específico ainda não está representado.",
-      "pendente": true
+      "src": "/assets/img/devocionais/alatri-local.webp",
+      "autor": "Abbiccì",
+      "lic": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Concattedrale_Alatri.jpg",
+      "leg": "Fotografia do local relacionado ao milagre: Catedral de São Paulo, Alatri.",
+      "alteracoes": "Redimensionada e convertida para WebP.",
+      "tipo": "local"
     },
     "Daroca": {
-      "src": "/assets/img/acervo/eucaristia.webp",
-      "autor": "Nicolas Poussin",
-      "lic": "Domínio público",
-      "url": "https://commons.wikimedia.org/wiki/File:Seven_Sacraments_-_Holy_Eucharist_II_(1647)_-_Poussin_-_NGofScotland.jpg",
-      "leg": "Pintura eucarística de referência, de Nicolas Poussin. O episódio específico ainda não está representado.",
-      "pendente": true
+      "src": "/assets/img/devocionais/daroca-local.webp",
+      "autor": "PMRMaeyaert",
+      "lic": "CC BY-SA 3.0 es",
+      "url": "https://commons.wikimedia.org/wiki/File:Daroca,_Iglesia_colegial_de_Sa._Maria-PM_65832.jpg",
+      "leg": "Fotografia do local relacionado ao milagre: Basílica dos Sagrados Corporais, Daroca.",
+      "alteracoes": "Redimensionada e convertida para WebP.",
+      "tipo": "local"
     },
     "Offida": {
-      "src": "/assets/img/acervo/eucaristia.webp",
-      "autor": "Nicolas Poussin",
-      "lic": "Domínio público",
-      "url": "https://commons.wikimedia.org/wiki/File:Seven_Sacraments_-_Holy_Eucharist_II_(1647)_-_Poussin_-_NGofScotland.jpg",
-      "leg": "Pintura eucarística de referência, de Nicolas Poussin. O episódio específico ainda não está representado.",
-      "pendente": true
+      "src": "/assets/img/devocionais/offida-local.webp",
+      "autor": "Cristiano Marchegiani",
+      "lic": "CC BY-SA 2.5",
+      "url": "https://commons.wikimedia.org/wiki/File:S_Agostino_interno_Offida.jpg",
+      "leg": "Fotografia do local relacionado ao milagre: Interior da igreja de Santo Agostinho, Offida.",
+      "alteracoes": "Redimensionada e convertida para WebP.",
+      "tipo": "local"
     },
     "Walldürn": {
       "src": "/assets/img/milagres/walldurn-relevo.webp",
@@ -240,12 +264,13 @@
       "alteracoes": "Redimensionada e convertida para WebP."
     },
     "Ludbreg": {
-      "src": "/assets/img/acervo/eucaristia.webp",
-      "autor": "Nicolas Poussin",
-      "lic": "Domínio público",
-      "url": "https://commons.wikimedia.org/wiki/File:Seven_Sacraments_-_Holy_Eucharist_II_(1647)_-_Poussin_-_NGofScotland.jpg",
-      "leg": "Pintura eucarística de referência, de Nicolas Poussin. O episódio específico ainda não está representado.",
-      "pendente": true
+      "src": "/assets/img/devocionais/ludbreg-local.webp",
+      "autor": "Miroslav.vajdic",
+      "lic": "CC BY 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Sveti%C5%A1te_Predragocjene_Krvi_Kristove_u_Ludbregu.jpg",
+      "leg": "Fotografia do local relacionado ao milagre: Santuário do Preciosíssimo Sangue, Ludbreg.",
+      "alteracoes": "Redimensionada e convertida para WebP.",
+      "tipo": "local"
     },
     "Turim": {
       "src": "/assets/img/milagres/turim-gravura.webp",
@@ -264,20 +289,22 @@
       "alteracoes": "Redimensionada e convertida para WebP."
     },
     "Betânia": {
-      "src": "/assets/img/acervo/eucaristia.webp",
-      "autor": "Nicolas Poussin",
-      "lic": "Domínio público",
-      "url": "https://commons.wikimedia.org/wiki/File:Seven_Sacraments_-_Holy_Eucharist_II_(1647)_-_Poussin_-_NGofScotland.jpg",
-      "leg": "Pintura eucarística de referência, de Nicolas Poussin. O episódio específico ainda não está representado.",
-      "pendente": true
+      "src": "/assets/img/devocionais/betania-local.webp",
+      "autor": "RodolfoBarboza",
+      "lic": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Santuario_de_Betania_Virgen.jpg",
+      "leg": "Fotografia do local relacionado ao milagre: Santuário de Betânia, Cúa.",
+      "alteracoes": "Redimensionada e convertida para WebP.",
+      "tipo": "local"
     },
     "Chirattakonam": {
-      "src": "/assets/img/acervo/eucaristia.webp",
-      "autor": "Nicolas Poussin",
-      "lic": "Domínio público",
-      "url": "https://commons.wikimedia.org/wiki/File:Seven_Sacraments_-_Holy_Eucharist_II_(1647)_-_Poussin_-_NGofScotland.jpg",
-      "leg": "Pintura eucarística de referência, de Nicolas Poussin. O episódio específico ainda não está representado.",
-      "pendente": true
+      "src": "/assets/img/devocionais/chirattakonam-local.webp",
+      "autor": "Ryan",
+      "lic": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Kerala_landscape.jpg",
+      "leg": "Paisagem de Kerala, região do milagre (imagem regional).",
+      "alteracoes": "Redimensionada e convertida para WebP.",
+      "tipo": "regiao"
     },
     "Vilakkannur": {
       "src": "/assets/img/milagres/vilakkannur.webp",
